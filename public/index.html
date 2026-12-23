@@ -169,7 +169,7 @@
     #features {
       max-width: 820px;
       margin: 0 auto;
-      padding: 8px 24px 64px;
+      padding: 8px 24px 24px;
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       background: transparent !important;
@@ -178,6 +178,19 @@
     .feature + .feature { border-left: 1px solid rgba(127, 85, 57, .12); }
     .feature h2 { margin: 0 0 6px; font-size: 16px !important; font-weight: 600; color: #7F5539; letter-spacing: -.01em; }
     .feature p { margin: 0; font-size: 14px; line-height: 1.5; color: #6e6e73; }
+    .intro-link-row { text-align: center; padding: 0 20px 44px; }
+    .intro-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 8px;
+      font-size: 14px;
+      font-weight: 500;
+      color: #7F5539;
+      text-decoration: none;
+      transition: color .2s ease;
+    }
+    .intro-link:hover { color: #B08968; }
 
     /* ── 页脚 ── */
     .footer {
@@ -262,9 +275,10 @@
       #hero { padding: 40px 20px 36px; }
       #hero .logo-float { margin-bottom: 22px; }
       .cta { margin-top: 28px; max-width: 330px; }
-      #features { grid-template-columns: 1fr; padding: 0 20px 44px; max-width: 420px; }
+      #features { grid-template-columns: 1fr; padding: 0 20px 12px; max-width: 420px; }
       .feature { padding: 18px 0; }
       .feature + .feature { border-left: none; border-top: 1px solid rgba(127, 85, 57, .10); }
+      .intro-link-row { padding: 0 20px 36px; }
       .footer-links { gap: 0 22px; }
     }
 
@@ -315,6 +329,10 @@
         <p>扫码绑定，它会主动找你</p>
       </div>
     </section>
+
+    <div class="intro-link-row">
+      <a class="intro-link" href="/intro.html">了解小白 →</a>
+    </div>
 
     <section id="contact" aria-label="联系我们与反馈">
       <div class="contact-card">
