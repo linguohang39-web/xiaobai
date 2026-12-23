@@ -20,7 +20,7 @@
  *    sender + 内容 + 短窗（≤60s）。**用户故意连发两句"在吗"是合法行为**
  *    （发送时间不同），绝不能吞——这就是键里必须带微信侧时间戳的原因。
  *
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 
 /** 默认"本轮窗口"：history 行早于它就不可能属于本轮 */

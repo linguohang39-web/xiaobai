@@ -1,4 +1,4 @@
-/* vendored·发布内置（原为停板A harness·无 PII）。Copyright (c) 2026 溪语 AI Contributors. MIT License. */
+/* vendored·发布内置（原为停板A harness·无 PII）。Copyright (c) 2026 Xiaobai Contributors. MIT License. */
 
 /**
  * d3_batch2_pairs —— D3 批2 改写对（⑤照片条件化 / ⑤身份硬化条件化 / ⑨初恋阶段化）。

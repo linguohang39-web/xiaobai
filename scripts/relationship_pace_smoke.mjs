@@ -2,7 +2,7 @@
  * v1.x 关系节奏 + 表白闸门冒烟测试（偏真实节奏）
  * 验证：好感降速/单条封顶、动态每日上限(新人期快)、55+衰减、亲近→信赖(表白+5天)、
  *       信赖→家人(当恋人30天)、只拦升级不动存量、canAcceptConfession。
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 process.env.DB_PATH = '/tmp/relpace_test.db';
 

@@ -4,7 +4,7 @@
  * 读取 assets/stickers/manifest.json，按 tag/emotion 查图。
  * 启动时一次加载，文件变更需要 systemctl restart 才会重读。
   *
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 
 import { readFileSync, existsSync } from 'node:fs';

@@ -5,11 +5,11 @@
  * 六对（design_D3_batch1.md / harness/d3_batch1_pairs.mjs·n=40 A/B 语义等价基线）落码到 companion.mjs 后，
  * 本 smoke 建 prompt 断言：每处**新文本在场（neu）· 旧文本消失（old）**——防落码回退/漂移。
  *   P1 §18 长度块字数单一化 / P2 §9 反例瘦身 / P3 §18 语气+节奏两块并一块 /
- *   P4 §18 名字硬编码「溪语」→${c.name} 插值 / P5a 演足规则从 §重要规则删 / P5b 并入 §16 定界块尾。
+ *   P4 §18 名字硬编码「小白」→${c.name} 插值 / P5a 演足规则从 §重要规则删 / P5b 并入 §16 定界块尾。
  * 🔴 坏版本验红：任一 old 文本重现（落码回退）→ 红；neu 缺失 → 红。
  * 🔴 DB_PATH 硬闸。跑：DB_PATH=/tmp/b1.db PERSONA_PROMPT_HARDEN=1 node scripts/d3_batch1_dedup_smoke.mjs
  *
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 if (process.env.DB_PATH && !process.env.DB_PATH.startsWith('/tmp/')) {
   console.error('🔴 拒绝运行：DB_PATH 显式指向非 /tmp'); process.exit(2);
@@ -39,9 +39,9 @@ console.log('── P3 §18 语气示范+节奏两块→一块（类别全保留
 ok(sys.includes('【真人语气与节奏】'), 'P3 neu 合并块在');
 ok(!sys.includes('【真人语气示范】') && !sys.includes('【参考真实聊天节奏】'), '🔴 P3 old 两块头消（合一）');
 
-console.log('── P4 §18 名字硬编码「溪语」→${c.name} 插值（绝不字面写死·D1 审①）──');
+console.log('── P4 §18 名字硬编码「小白」→${c.name} 插值（绝不字面写死·D1 审①）──');
 ok(sys.includes('"星禾觉得..." ← 自指太诡异'), 'P4 neu 名字插值渲染（c.name=星禾）');
-ok(!sys.includes('溪语觉得') && !sys.includes('我溪语就是'), '🔴 P4 old 硬编码「溪语」消（+⑦示例瘦身 2→1）');
+ok(!sys.includes('小白觉得') && !sys.includes('我小白就是'), '🔴 P4 old 硬编码「小白」消（+⑦示例瘦身 2→1）');
 
 console.log('── P5a/b 演足规则从 §重要规则移到 §16 定界块尾（去 L2⑧ 双注入·单处）──');
 ok(sys.includes('</角色性格资料>\n资料里是给她设定的性格，把它【演足】'), 'P5b neu 演足在 §16 定界块尾（贴 </角色性格资料>）');

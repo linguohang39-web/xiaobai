@@ -9,7 +9,7 @@
  * 🔴 长度描述保各自原字节：自我日记用 en-dash「80–180」·关系日记用 hyphen「80-200」——照搬不统一（统一=改文本）。
  * 纯常量模块，零 IO、零依赖。
  *
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 
 // 自我日记（diary.mjs·buildDiaryPrompt / 生成 maxTokens）

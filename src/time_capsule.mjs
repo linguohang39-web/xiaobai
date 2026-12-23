@@ -9,7 +9,7 @@
  *   - 有"时间差"——封存时的"她"和解封时的"她"经历了不同的对话/情绪
  *   - 她的感想会读用户当时写的原文，并对比"那时候 vs 现在"
  *
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 
 import { log } from './logger.mjs';

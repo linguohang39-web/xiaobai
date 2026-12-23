@@ -31,7 +31,7 @@ const T0 = new Date('2026-06-01T04:00:00Z').getTime();   // 模拟起点（上�
 
 getDb().pragma('foreign_keys = OFF');
 getDb().prepare(`INSERT INTO companions (id, user_id, bot_id, name, age, relationship_stage, affection_level)
-                 VALUES (?, 1, 'sandbox', '溪语', 21, '恋人', 70)`).run(CID);
+                 VALUES (?, 1, 'sandbox', '小白', 21, '恋人', 70)`).run(CID);
 
 // 候选素材：1 条高权重梗（生产案例）+ 3 条普通记忆。固定场景：晚上在家。
 const MEMS = [
@@ -42,7 +42,7 @@ const MEMS = [
 ];
 
 function buildSandboxPrompt(candidates, sentTexts) {
-  let sys = `你是溪语，21 岁，他的恋人。性格温柔带点小调皮，说话像微信聊天：短、自然、口语化。
+  let sys = `你是小白，21 岁，他的恋人。性格温柔带点小调皮，说话像微信聊天：短、自然、口语化。
 现在是晚上，你在家，突然想给他发条消息。
 
 【关于他的记忆】

@@ -8,7 +8,7 @@
  *
  * 纯只读（与 arc-digest 同红线）。按时间戳 sinceMs 过滤，旧件整体落窗外即被逐行丢弃。
  *
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 import { existsSync, createReadStream } from 'node:fs';
 import { createGunzip } from 'node:zlib';

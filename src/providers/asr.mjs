@@ -21,7 +21,7 @@
  *   - azure:  TTS_AZURE_REGION（与 TTS 共用 region）
  *   - doubao: ASR_DOUBAO_APPID + ASR_DOUBAO_CLUSTER（cluster 一般 volcengine_input_common）
  *
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 
 import { log } from '../logger.mjs';
@@ -279,7 +279,7 @@ async function doubaoASR(audioBuffer, mimeType) {
             : 'wav';
   const body = {
     app: { appid, token, cluster },
-    user: { uid: 'xiyu-ai' },
+    user: { uid: 'xiaobai' },
     audio: { format: fmt, rate: 16000, bits: 16, channel: 1, data: audioBuffer.toString('base64') },
     request: { reqid: randomUUID(), sequence: 1, nbest: 1, language: 'zh-CN' },
   };

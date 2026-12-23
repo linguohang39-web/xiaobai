@@ -17,7 +17,7 @@
  *
  * 跑：DB_PATH=/tmp/rrg.db node scripts/reply_reach_guard_smoke.mjs
  *
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 if (process.env.DB_PATH && !process.env.DB_PATH.startsWith('/tmp/')) {
   console.error('🔴 拒绝运行：DB_PATH 显式指向非 /tmp（疑真实库）。设 DB_PATH=/tmp/rrg.db');

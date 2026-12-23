@@ -7,9 +7,9 @@ import Database from 'better-sqlite3';
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const ENV_PATH = path.join(ROOT, '.env');
 const DB_PATH = process.env.DB_PATH || path.join(ROOT, 'data', 'bot.db');
-// systemd service name — override via env var XIYU_SERVICE_NAME for your deployment.
+// systemd service name — override via env var XIAOBAI_SERVICE_NAME for your deployment.
 // Defaults to a generic name; this script gracefully degrades when not running under systemd.
-const SERVICE = process.env.XIYU_SERVICE_NAME || 'xiyu-ai.service';
+const SERVICE = process.env.XIAOBAI_SERVICE_NAME || 'xiaobai.service';
 
 function readEnvFile(file) {
   const env = {};

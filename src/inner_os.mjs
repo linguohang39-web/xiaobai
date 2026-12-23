@@ -9,7 +9,7 @@
  *
  * 成本：约 2x token，建议短消息 skip + 可全局关闭。
  *
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 
 import { generateReply } from './ai.mjs';

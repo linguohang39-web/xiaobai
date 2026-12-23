@@ -18,7 +18,7 @@ let pass = 0, fail = 0;
 const ok = (c, n) => { if (c) { pass++; } else { fail++; console.log('  ✗', n); } };
 const db = getDb();
 db.pragma('foreign_keys = OFF');
-db.prepare("INSERT INTO companions (id, user_id, bot_id, name) VALUES (1,1,'b','溪语')").run();
+db.prepare("INSERT INTO companions (id, user_id, bot_id, name) VALUES (1,1,'b','小白')").run();
 const comp = () => getCompanionById(1);
 
 // ── ① applySceneUpdate：事件驱动 + 跨轮持久 + 失败回落 ──────────────────────────

@@ -8,7 +8,7 @@
  * 城市固定（她的人设城市，**不是用户定位**）；env PHOTO_CITY_LAT/LON 覆盖。
  * 精度分钟级——对"现在算不算黄昏"这种粗判足够，不做天文级计算。
  *
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 
 const RAD = Math.PI / 180;

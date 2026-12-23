@@ -26,7 +26,7 @@ db.pragma('foreign_keys = OFF');
 
 let seq = 9400;
 const mkComp = (id) => {
-  db.prepare("INSERT INTO companions (id, user_id, bot_id, name, attachment_style, safe_mode) VALUES (?, 1, 'b', '溪语', 'avoidant', 0)").run(id);
+  db.prepare("INSERT INTO companions (id, user_id, bot_id, name, attachment_style, safe_mode) VALUES (?, 1, 'b', '小白', 'avoidant', 0)").run(id);
   upsertPreference({ companionId: id, type: 'taboo', target: '催婚', intensity: 5 });
   return { id, user_id: 1, bot_id: 'b', attachment_style: 'avoidant', safe_mode: 0,
     last_user_reply_at: new Date().toISOString(), wechat_user_id: null };

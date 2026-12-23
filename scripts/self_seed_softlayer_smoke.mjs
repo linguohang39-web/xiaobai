@@ -18,7 +18,7 @@ import { seedMetaToFactItems, selectSelfSeedSoftItems } from '../src/character_s
 let pass = 0, fail = 0;
 const ok = (c, n) => { if (c) { pass++; } else { fail++; console.log('  ✗', n); } };
 
-const baseC = { id: 1, name: '溪语', age: 21, relationship_stage: '信赖', affection_level: 70 };
+const baseC = { id: 1, name: '小白', age: 21, relationship_stage: '信赖', affection_level: 70 };
 const SOFT_HEADER = '【关于你自己';
 
 // 模拟 commit B 生成的 meta（father 含职业 cue「开出租」→ family.father_occupation；work→profile.occupation）
@@ -42,7 +42,7 @@ const meta = {
   ok(sys.includes('在咖啡馆做咖啡师'), '① reply：她自己职业真值在场');
   ok(sys.includes('别临时编') || sys.includes('别每次说不一样'), '① reply：★ 开放问句按真答不编 在场（治乙核心）');
   ok(sys.includes('聊到时自然说'), '① reply：软框架措辞（非 C2 硬 canonical）');
-  ok(sys.indexOf(SOFT_HEADER) > sys.indexOf('你叫溪语'), '① 软段非头插（在核心身份之后）');
+  ok(sys.indexOf(SOFT_HEADER) > sys.indexOf('你叫小白'), '① 软段非头插（在核心身份之后）');
 }
 
 // ── 2. 默认安全：不传 flag → 不含软段（即便 items 漏传也不渲染=双保险）───────────

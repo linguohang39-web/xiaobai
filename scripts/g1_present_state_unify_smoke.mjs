@@ -11,7 +11,7 @@
  *      ⑥reply 不碰主体(band 锚不变去 stale 括号·fresh 时主语变具体=改善) ⑦冻结存量未成年 排除 ⑧闸关零变更。
  *
  * 跑：DB_PATH=/tmp/g1.db node scripts/g1_present_state_unify_smoke.mjs
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 if (process.env.DB_PATH && !process.env.DB_PATH.startsWith('/tmp/')) {
   console.error('🔴 拒绝运行：DB_PATH 非 /tmp。设 DB_PATH=/tmp/g1.db'); process.exit(2);

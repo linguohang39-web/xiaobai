@@ -15,7 +15,7 @@
  * 范围注意：本过滤只管**长期记忆层**。原始聊天记录有 60 天保留策略另行兜底。
  * 零依赖纯函数（不 import db/ai），可被任何层引用无环。
  *
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 
 // ── 绝不入库：密码句式 / API key / token ───────────────────────────────────

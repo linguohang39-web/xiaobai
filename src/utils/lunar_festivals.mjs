@@ -10,7 +10,7 @@
  * 精度：Meeus 新月主项 ~分钟级，中气复用 solar_terms（~0.01°）→ 农历日定到「日」（上海时区）
  * 足够。fixture 用权威农历节日公历日锚定（春节/中秋/端午）。
  *
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 
 import { termMomentUTC } from './solar_terms.mjs';

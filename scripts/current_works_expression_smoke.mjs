@@ -22,7 +22,7 @@ import { buildSystemPrompt } from '../src/companion.mjs';
 let pass = 0, fail = 0;
 const ok = (c, n) => { if (c) { pass++; } else { fail++; console.log('  ✗', n); } };
 
-const baseC = { id: 1, name: '溪语', age: 21, relationship_stage: '信赖', affection_level: 70 };
+const baseC = { id: 1, name: '小白', age: 21, relationship_stage: '信赖', affection_level: 70 };
 const verifiedBook = { id: 11, kind: 'book', title: '活着', creator: '余华', verify_status: 'verified', progress_note: '看到一半，挺压抑' };
 const craftWork = { id: 12, kind: 'craft', title: '给外婆织围巾', verify_status: 'skip', progress_note: '快收尾了' };
 const genericBook = { id: 13, kind: 'book', title: '推理小说', creator: null, verify_status: 'generic', progress_note: null };
@@ -59,7 +59,7 @@ const genericBook = { id: 13, kind: 'book', title: '推理小说', creator: null
   ok(assembled.indexOf('【手头的事】') < assembled.indexOf('当前主导语气'),
      'works 注入结构上在 arc 指令之前（arc 在最后=最高优先，cold 不被 works 冲淡）');
   // works 注入落在生活背景带：在【今日日程】族之后、不在身份/规则段最前（非头插）
-  ok(sys.indexOf('【手头的事】') > sys.indexOf('你叫溪语'), 'works 非头插（在核心身份之后）');
+  ok(sys.indexOf('【手头的事】') > sys.indexOf('你叫小白'), 'works 非头插（在核心身份之后）');
 }
 
 // ── 4. 静态钉死：worksHint 走参数注入，绝不拼在 arcCtx.directive 之后 ──────────

@@ -17,7 +17,7 @@
  * 绝不挂这个过滤——她主动不提是克制，他聊起来接不住是失忆。
  * （静态断言在 scripts/proactive_material_smoke.mjs）
  *
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 
 import { normalizeForSim } from './text_similarity.mjs';

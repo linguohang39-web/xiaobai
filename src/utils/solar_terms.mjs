@@ -9,7 +9,7 @@
  * 精度：太阳黄经公式（中心方程前三项）误差 ~arcmin 级 → 节气时刻误差分钟级，定到「日」
  * （上海时区）足够。fixture 用权威节气日期锚定验证（冬至/夏至/二分点）。
  *
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 
 const RAD = Math.PI / 180;

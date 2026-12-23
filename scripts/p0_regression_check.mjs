@@ -6,7 +6,7 @@
  * Does NOT require a running server or real .env — uses file checks and
  * node --check style imports only.
  *
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 
 import { existsSync } from 'node:fs';

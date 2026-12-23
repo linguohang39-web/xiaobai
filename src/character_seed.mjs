@@ -16,7 +16,7 @@
  *  🔴 child safety「成人职业」= age 与职业【强不合理】(5岁外科医生拦·16岁兼职店员放)，不一刀切未成年+职业。
  *  🔴 关系隔离只剥「指向用户」的关系，她自己的家人朋友(她和妈妈/朋友阿宁)进 self 不误剥。
  *
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 
 // ═══ 常量区 ═══════════════════════════════════════════════════════════════════

@@ -11,7 +11,7 @@
  *   2. 其次读取 SQLite app_settings（通过 /app/setup.html 写入）
  *   3. 两者都没有时 provider disabled，聊天时返回友好错误
  *
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 
 import OpenAI from 'openai';

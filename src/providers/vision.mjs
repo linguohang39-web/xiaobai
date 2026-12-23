@@ -13,7 +13,7 @@
  *   2. app_settings 同名 key（由 /app/setup.html 写入）
  *   3. 默认值或抛错
  *
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 
 import { log } from '../logger.mjs';

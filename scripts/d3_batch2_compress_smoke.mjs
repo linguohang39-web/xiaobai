@@ -6,7 +6,7 @@
  * 🔴 :196 焊死软化句(两"绝不"+俏皮留白)一字不碰=决胜臂底线独立守护。🔴 亲近档 FIRSTLOVE 逐字===main(⑨字节一致)。
  * 🔴 坏版本验红：任一 old 重现(压缩回退)/neu 缺失/:196 被改/亲近档压缩泄漏 → 红。
  * 🔴 DB_PATH 硬闸。跑：DB_PATH=/tmp/b2z.db node scripts/d3_batch2_compress_smoke.mjs
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 if (process.env.DB_PATH && !process.env.DB_PATH.startsWith('/tmp/')) { console.error('🔴 DB_PATH 须 /tmp'); process.exit(2); }
 process.env.DB_PATH = process.env.DB_PATH || `/tmp/b2z_${process.pid}.db`;

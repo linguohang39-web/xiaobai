@@ -11,7 +11,7 @@
  *  · 独立气泡发送（绕过出站 scrub 不被剥离），但发送前跑运行时红线 assert（护栏挂发送动作·H6）。
  *  · 全 fail-open：任何异常→不提示、绝不吞主 reply。闸关(ANTI_ADDICTION_GUARD)=字节一致旧行为。
  *
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 import * as clock from './clock.mjs';
 import { patchCompanion } from './db.mjs';

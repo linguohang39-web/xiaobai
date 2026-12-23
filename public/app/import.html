@@ -83,9 +83,9 @@
 </main>
 
 <script>
-  const token = localStorage.getItem('xiyu_token') || '';
+  const token = localStorage.getItem('xiaobai_token') || '';
   const TYPE_LABEL = { fact:'事实', preference:'偏好', event:'事件', emotion:'情感' };
-  let companionId = new URLSearchParams(location.search).get('id') || localStorage.getItem('xiyu_companion_id');
+  let companionId = new URLSearchParams(location.search).get('id') || localStorage.getItem('xiaobai_companion_id');
   let previewMemories = [];
 
   function showMsg(text, kind='info') {

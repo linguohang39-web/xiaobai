@@ -6,7 +6,7 @@
  *   2) 单条消息 → 照常回一次，原文不变
  *   3) 持续 sub-window 连发超过上限 → 被强制冲刷（不会永不回），且每条都进入某次回复
  *
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 process.env.COALESCE_ENABLED = 'true';
 process.env.COALESCE_WINDOW_MS = '100';

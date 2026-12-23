@@ -4,12 +4,12 @@
 # 用法：
 #   bash scripts/backup-db.sh                      # 默认备份到 data/backups/，保留 7 天
 #   KEEP_DAYS=30 bash scripts/backup-db.sh         # 保留 30 天
-#   BACKUP_DIR=/mnt/nas/xiyu bash scripts/backup-db.sh   # 备份到异机挂载点
+#   BACKUP_DIR=/mnt/nas/xiaobai bash scripts/backup-db.sh   # 备份到异机挂载点
 #
 # 定时任务（cron / systemd timer 两种接法）见 deploy/README.md「定时备份」。
 # 恢复：bash scripts/restore-db.sh --list / --latest / <file>
 #
-# Copyright (c) 2026 溪语 AI Contributors. MIT License.
+# Copyright (c) 2026 Xiaobai Contributors. MIT License.
 
 set -euo pipefail
 

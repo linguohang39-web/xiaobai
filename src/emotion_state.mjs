@@ -15,7 +15,7 @@
  * 把 affection 顶到 100。这才是真正"参考之前情绪"——前一次刚加过，
  * 这次同向再加就乏力。
  *
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 
 import { log } from './logger.mjs';

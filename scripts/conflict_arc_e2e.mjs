@@ -14,7 +14,7 @@ const { runArcSignalTick, getArcProactivePolicy, runArcTimeTickBatch } = await i
 
 const db = getDb();
 db.pragma('foreign_keys = OFF');
-db.prepare("INSERT INTO companions (id, user_id, bot_id, name, attachment_style) VALUES (9001, 1, 'b', '溪语', 'avoidant')").run();
+db.prepare("INSERT INTO companions (id, user_id, bot_id, name, attachment_style) VALUES (9001, 1, 'b', '小白', 'avoidant')").run();
 upsertPreference({ companionId: 9001, type: 'taboo', target: '催婚', intensity: 5 });
 const comp = {
   id: 9001, user_id: 1, bot_id: 'b', attachment_style: 'avoidant', safe_mode: 0,

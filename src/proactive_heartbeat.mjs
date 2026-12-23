@@ -5,7 +5,7 @@
  * arc-digest 读(parse)。两头共享同一处格式防 regex 漂移——否则心跳静默退化成「永远无心跳」
  * 假警报（监控自造盲区=最讽刺的 bug）。proactive_heartbeat_smoke 用 round-trip 钉死契约。
  *
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 
 /** 三桶分桶快照 → cycle 心跳行核心串（proactive_deadman 再前缀 `[Deadman] `）。 */

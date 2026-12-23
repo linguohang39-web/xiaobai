@@ -79,7 +79,7 @@ console.log('── ⑤ 铁线（无 contempt·时间只衰减不产情绪）─
 const db = getDb();
 db.pragma('foreign_keys = OFF');
 const mkComp = (id, state, changedIso) => {
-  db.prepare("INSERT INTO companions (id, user_id, bot_id, name) VALUES (?, 1, 'b', '溪语')").run(id);
+  db.prepare("INSERT INTO companions (id, user_id, bot_id, name) VALUES (?, 1, 'b', '小白')").run(id);
   setArcState(id, state, changedIso);
 };
 

@@ -16,7 +16,7 @@ import { buildSystemPrompt } from '../src/companion.mjs';
 let pass = 0, fail = 0;
 const ok = (c, m) => { c ? pass++ : (fail++, console.log('  🔴 FAIL', m)); };
 const iso = (days) => new Date(Date.now() - days * 86400000).toISOString();
-const baseC = { id: 1, name: '溪语', age: 22, relationship_stage: '信赖', affection_level: 70 };
+const baseC = { id: 1, name: '小白', age: 22, relationship_stage: '信赖', affection_level: 70 };
 const sysOf = (memories) => buildSystemPrompt(baseC, { memories, promptMode: 'reply' });
 
 console.log('── ①②③ 三层渲染 ──');

@@ -11,7 +11,7 @@
  * 🔴 child-safety：block② 证未成年严禁词黑名单仍在；block③ 证 safe_mode=1（疑似未成年）仍强制 SCENERY（不自拍/不出脸）。
  *
  * 跑：DB_PATH=/tmp/pp.db node scripts/photo_planner_china_mirror_smoke.mjs
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 if (process.env.DB_PATH && !process.env.DB_PATH.startsWith('/tmp/')) {
   console.error('🔴 拒绝运行：DB_PATH 非 /tmp。设 DB_PATH=/tmp/pp.db'); process.exit(2);

@@ -14,7 +14,7 @@
  *
  * 坏版本验红=多条 🔴 断言：改一处忘改另一处（COPY≠key / 去掉 gate / 漏 EN / 数值混进 2 档）任一即红。
  *
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 import fs from 'node:fs';
 
@@ -29,11 +29,11 @@ let synOk = false, synErr = '';
 try { new Function(mainScript); synOk = true; } catch (e) { synErr = e.message; }
 ok(synOk, `主 inline script 语法有效（编辑没破坏括号/语句${synOk ? '' : '·SyntaxError: ' + synErr}）`);
 
-// ── 抽 XIYU_I18N_TEXT map ──
+// ── 抽 XIAOBAI_I18N_TEXT map ──
 let MAP = {};
-const mapText = HTML.match(/window\.XIYU_I18N_TEXT\s*=\s*(\{[\s\S]*?\n\s*\});/);
+const mapText = HTML.match(/window\.XIAOBAI_I18N_TEXT\s*=\s*(\{[\s\S]*?\n\s*\});/);
 try { MAP = new Function('return ' + mapText[1])(); } catch (e) { console.log('  (map 解析失败: ' + e.message + ')'); }
-ok(Object.keys(MAP).length > 10, `XIYU_I18N_TEXT 解析成功（${Object.keys(MAP).length} 条）`);
+ok(Object.keys(MAP).length > 10, `XIAOBAI_I18N_TEXT 解析成功（${Object.keys(MAP).length} 条）`);
 
 // ── density-row markup 区块 ──
 const densityBlock = HTML.match(/id="proactive-density-row"[\s\S]*?id="proactive-quota"/)?.[0] || '';

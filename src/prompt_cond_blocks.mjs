@@ -11,7 +11,7 @@
  * 🔴 底线独立：A/B new-miss 0/52 已证——条件块漏注入=安全降级到压缩底线（可接受·fail-safe），只加不减安全。
  *
  * 纯文本，零 IO、零依赖。
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 
 // ⑤b 身份直问/套设定轮·应对手法细则（常驻底线 :197-199 压缩版的触发轮补充）

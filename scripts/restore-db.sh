@@ -12,10 +12,10 @@
 #   3. 用备份替换 DB
 #   4. 跑 npm run doctor 验证恢复后能起来
 #
-# 强烈建议：恢复前先停掉应用（systemctl stop xiyu-ai 或 docker compose stop）。
+# 强烈建议：恢复前先停掉应用（systemctl stop xiaobai 或 docker compose stop）。
 # 在应用运行中直接覆盖 SQLite 文件会导致 WAL 不一致。
 #
-# Copyright (c) 2026 溪语 AI Contributors. MIT License.
+# Copyright (c) 2026 Xiaobai Contributors. MIT License.
 
 set -euo pipefail
 
@@ -119,10 +119,10 @@ green "文件已复制"
 # ── 7. 跑 doctor 验证 ────────────────────────────────────────────────────────
 step "运行 npm run doctor 验证"
 cd "$ROOT"
-if npm run doctor 2>&1 | tee /tmp/xiyu_restore_doctor.log | tail -n 20; then
+if npm run doctor 2>&1 | tee /tmp/xiaobai_restore_doctor.log | tail -n 20; then
   green "doctor 跑通"
 else
-  yellow "doctor 退出非 0，请人工查看 /tmp/xiyu_restore_doctor.log"
+  yellow "doctor 退出非 0，请人工查看 /tmp/xiaobai_restore_doctor.log"
 fi
 
 echo

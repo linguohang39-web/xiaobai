@@ -5,7 +5,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        提议前建议扫一眼 [CONTRIBUTING.md 的产品调性一节](https://github.com/xiyuailove/xiyuai/blob/main/CONTRIBUTING.md#产品调性重要)——
+        提议前建议扫一眼 [CONTRIBUTING.md 的产品调性一节](https://github.com/linguohang39-web/xiaobai/blob/main/CONTRIBUTING.md#产品调性重要)——
         真人感 = 减法；与调性红线冲突的提议（NSFW / 病娇 / 多角色后宫等）不会被接受。
   - type: textarea
     id: problem

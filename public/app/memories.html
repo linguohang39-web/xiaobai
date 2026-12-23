@@ -198,11 +198,11 @@ function disableInteractions(reasonHtml) {
 }
 
 async function init() {
-  token = localStorage.getItem('xiyu_token');
+  token = localStorage.getItem('xiaobai_token');
   if (!token) { location.href = '/app/auth.html'; return; }
 
-  // 用户对象（兼容老 setup wizard 漏存 xiyu_user 的场景）
-  const userObj = JSON.parse(localStorage.getItem('xiyu_user') || 'null');
+  // 用户对象（兼容老 setup wizard 漏存 xiaobai_user 的场景）
+  const userObj = JSON.parse(localStorage.getItem('xiaobai_user') || 'null');
   const userId = userObj?.id;
   const query = userId ? `?user_id=${encodeURIComponent(userId)}` : '';
 
@@ -227,7 +227,7 @@ async function apiFetch(url, opts = {}) {
     headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json', ...opts.headers },
     ...opts,
   });
-  if (res.status === 401) { localStorage.removeItem('xiyu_token'); location.href = '/app/auth.html'; return null; }
+  if (res.status === 401) { localStorage.removeItem('xiaobai_token'); location.href = '/app/auth.html'; return null; }
   return res.json().catch(() => null);
 }
 

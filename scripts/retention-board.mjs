@@ -18,7 +18,7 @@
  *   (runHourlyCleanup)，>100 turn 的高量用户**真开场可能已被裁**，per-user 表会标 [turn 满100·开场或已裁]。
  *
  * 红线：只读连接 + 不写任何东西 + 不碰 prompt/proactive/arc/emotion/persona。纯算数出表。
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 import Database from 'better-sqlite3';
 import { normalizeForSim, findCollision } from '../src/text_similarity.mjs';

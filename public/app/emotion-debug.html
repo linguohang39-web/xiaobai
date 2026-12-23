@@ -125,14 +125,14 @@
     const fmtT = (s) => { if (!s) return '—'; const d = new Date(String(s).replace(' ', 'T')); return isNaN(d) ? esc(s) : d.toLocaleString('zh-CN', { hour12: false }); };
 
     // ─── 鉴权（admin token 从 localStorage 拿，同 admin-user-profile 范式）───
-    const token = localStorage.getItem('xiyu_admin_token') || '';
+    const token = localStorage.getItem('xiaobai_admin_token') || '';
     if (!token) location.href = '/app/admin.html';
 
     async function load(id) {
       $('#hint').textContent = '加载中…';
       try {
         const r = await fetch(`/api/admin/companions/${id}/arc-debug`, { headers: { 'Authorization': 'Bearer ' + token } });
-        if (r.status === 401) { localStorage.removeItem('xiyu_admin_token'); location.href = '/app/admin.html'; return; }
+        if (r.status === 401) { localStorage.removeItem('xiaobai_admin_token'); location.href = '/app/admin.html'; return; }
         const j = await r.json();
         if (!j.ok) { $('#hint').textContent = j.message || '加载失败'; return; }
         render(j.data || j);

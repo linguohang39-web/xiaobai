@@ -11,7 +11,7 @@
  *        node scripts/remigrate_sleep_window.mjs --apply
  *   回滚：用备份文件逐行 UPDATE companion_sleep_schedule SET bed_time/wake_time 还原。
  *
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 import { listSleepRowsEnabled, getCompanionById } from '../src/db.mjs';
 import { remigrateSleepWindow } from '../src/sleep.mjs';

@@ -6,41 +6,41 @@
 
 ## 中文
 
-这里放的是把溪语 AI 长期跑在 VPS 上的几个模板文件。它们**不会**在 `npm install` 或 `docker compose up` 时被自动用到 —— 需要时复制粘贴改改即可。
+这里放的是把小白 长期跑在 VPS 上的几个模板文件。它们**不会**在 `npm install` 或 `docker compose up` 时被自动用到 —— 需要时复制粘贴改改即可。
 
 ### 文件
 
 | 文件 | 用途 |
 |---|---|
-| `xiyu-ai.service` | systemd unit；把服务以 `xiyu` 用户长期运行，开机自启，崩溃自动重启 |
+| `xiaobai.service` | systemd unit；把服务以 `xiaobai` 用户长期运行，开机自启，崩溃自动重启 |
 | `nginx.conf.example` | nginx 反代示例；终结 TLS、转发到本机 3000 端口 |
-| `xiyu-ai-backup.service` + `.timer` | 每日 04:10 自动备份数据库（systemd timer 方式） |
+| `xiaobai-backup.service` + `.timer` | 每日 04:10 自动备份数据库（systemd timer 方式） |
 
 ### 典型 VPS 部署路径（裸跑，不用 Docker）
 
 ```bash
 # 1. 拉代码到 /opt
-sudo git clone https://github.com/xiyuailove/xiyuai.git /opt/xiyu-ai
-sudo useradd -r -d /opt/xiyu-ai -s /sbin/nologin xiyu
-sudo chown -R xiyu:xiyu /opt/xiyu-ai
+sudo git clone https://github.com/linguohang39-web/xiaobai.git /opt/xiaobai
+sudo useradd -r -d /opt/xiaobai -s /sbin/nologin xiaobai
+sudo chown -R xiaobai:xiaobai /opt/xiaobai
 
-# 2. 装依赖（以 xiyu 用户）
-sudo -u xiyu bash -c 'cd /opt/xiyu-ai && npm ci --omit=dev'
+# 2. 装依赖（以 xiaobai 用户）
+sudo -u xiaobai bash -c 'cd /opt/xiaobai && npm ci --omit=dev'
 
 # 3. 交互式配置 .env（如果 SSH 终端是 TTY）
-sudo -u xiyu bash -c 'cd /opt/xiyu-ai && npm run setup'
-sudo chmod 600 /opt/xiyu-ai/.env
+sudo -u xiaobai bash -c 'cd /opt/xiaobai && npm run setup'
+sudo chmod 600 /opt/xiaobai/.env
 
 # 4. 安装 systemd unit
-sudo cp /opt/xiyu-ai/deploy/xiyu-ai.service /etc/systemd/system/
+sudo cp /opt/xiaobai/deploy/xiaobai.service /etc/systemd/system/
 sudo systemctl daemon-reload
-sudo systemctl enable --now xiyu-ai
-journalctl -u xiyu-ai -f      # 看启动日志
+sudo systemctl enable --now xiaobai
+journalctl -u xiaobai -f      # 看启动日志
 
 # 5. nginx 反代 + TLS
-sudo cp /opt/xiyu-ai/deploy/nginx.conf.example /etc/nginx/sites-available/xiyu-ai
-sudo sed -i 's/your-domain.example.com/<your-domain>/g' /etc/nginx/sites-available/xiyu-ai
-sudo ln -s /etc/nginx/sites-available/xiyu-ai /etc/nginx/sites-enabled/
+sudo cp /opt/xiaobai/deploy/nginx.conf.example /etc/nginx/sites-available/xiaobai
+sudo sed -i 's/your-domain.example.com/<your-domain>/g' /etc/nginx/sites-available/xiaobai
+sudo ln -s /etc/nginx/sites-available/xiaobai /etc/nginx/sites-enabled/
 sudo certbot --nginx -d <your-domain>
 sudo nginx -t && sudo systemctl reload nginx
 ```
@@ -62,73 +62,73 @@ sudo nginx -t && sudo systemctl reload nginx
 ```bash
 crontab -e
 # 每天 04:10 备份（错开 02:15-03:30 的日记/反思 cron 高峰），日志追加到文件
-10 4 * * * cd /opt/xiyu-ai && bash scripts/backup-db.sh >> data/backups/backup.log 2>&1
+10 4 * * * cd /opt/xiaobai && bash scripts/backup-db.sh >> data/backups/backup.log 2>&1
 ```
 
 **systemd timer（关机错过会补跑）**
 
 ```bash
-sudo cp deploy/xiyu-ai-backup.{service,timer} /etc/systemd/system/
+sudo cp deploy/xiaobai-backup.{service,timer} /etc/systemd/system/
 # 按实际路径改 service 里的 WorkingDirectory
 sudo systemctl daemon-reload
-sudo systemctl enable --now xiyu-ai-backup.timer
-systemctl list-timers xiyu-ai-backup.timer    # 确认下次触发时间
+sudo systemctl enable --now xiaobai-backup.timer
+systemctl list-timers xiaobai-backup.timer    # 确认下次触发时间
 ```
 
 **恢复**（先停应用再恢复，避免 WAL 不一致）：
 
 ```bash
 bash scripts/restore-db.sh --list      # 看有哪些备份
-sudo systemctl stop xiyu-ai
+sudo systemctl stop xiaobai
 bash scripts/restore-db.sh --latest    # 自动校验完整性 + 旧库保留为 .before-restore-*
-sudo systemctl start xiyu-ai
+sudo systemctl start xiaobai
 ```
 
 建议每季度做一次恢复演练：拿最新备份在测试目录起一个临时实例（`DB_PATH=/tmp/restore-drill.db PORT=3998 node index.mjs`），确认能登录、聊天记录在，再删掉。备份没被恢复验证过之前，不算真的有备份。
 
 ### 进一步
 
-完整的生产部署 walkthrough（监控接入 / 多实例 / 日志切割）正在写，跟踪 [Issue #5](https://github.com/xiyuailove/xiyuai/issues/5)。
+完整的生产部署 walkthrough（监控接入 / 多实例 / 日志切割）正在写，跟踪 [Issue #5](https://github.com/linguohang39-web/xiaobai/issues/5)。
 
 ---
 
 ## English
 
-This directory holds drop-in templates for running Xiyu AI long-term on a VPS. Nothing in here is invoked automatically by `npm install` or `docker compose up` — copy, tweak, and use as needed.
+This directory holds drop-in templates for running Xiaobai long-term on a VPS. Nothing in here is invoked automatically by `npm install` or `docker compose up` — copy, tweak, and use as needed.
 
 ### Files
 
 | File | Purpose |
 |---|---|
-| `xiyu-ai.service` | systemd unit — runs the service as a dedicated `xiyu` user, enabled on boot, auto-restart on crash |
+| `xiaobai.service` | systemd unit — runs the service as a dedicated `xiaobai` user, enabled on boot, auto-restart on crash |
 | `nginx.conf.example` | nginx reverse proxy example — TLS termination, forwards to local port 3000 |
-| `xiyu-ai-backup.service` + `.timer` | daily 04:10 automated DB backup (systemd timer flavor) |
+| `xiaobai-backup.service` + `.timer` | daily 04:10 automated DB backup (systemd timer flavor) |
 
 ### Typical VPS deploy (bare-metal, no Docker)
 
 ```bash
 # 1. Clone into /opt
-sudo git clone https://github.com/xiyuailove/xiyuai.git /opt/xiyu-ai
-sudo useradd -r -d /opt/xiyu-ai -s /sbin/nologin xiyu
-sudo chown -R xiyu:xiyu /opt/xiyu-ai
+sudo git clone https://github.com/linguohang39-web/xiaobai.git /opt/xiaobai
+sudo useradd -r -d /opt/xiaobai -s /sbin/nologin xiaobai
+sudo chown -R xiaobai:xiaobai /opt/xiaobai
 
-# 2. Install deps (as the xiyu user)
-sudo -u xiyu bash -c 'cd /opt/xiyu-ai && npm ci --omit=dev'
+# 2. Install deps (as the xiaobai user)
+sudo -u xiaobai bash -c 'cd /opt/xiaobai && npm ci --omit=dev'
 
 # 3. Interactive .env setup (assuming the SSH session is a TTY)
-sudo -u xiyu bash -c 'cd /opt/xiyu-ai && npm run setup'
-sudo chmod 600 /opt/xiyu-ai/.env
+sudo -u xiaobai bash -c 'cd /opt/xiaobai && npm run setup'
+sudo chmod 600 /opt/xiaobai/.env
 
 # 4. Install the systemd unit
-sudo cp /opt/xiyu-ai/deploy/xiyu-ai.service /etc/systemd/system/
+sudo cp /opt/xiaobai/deploy/xiaobai.service /etc/systemd/system/
 sudo systemctl daemon-reload
-sudo systemctl enable --now xiyu-ai
-journalctl -u xiyu-ai -f      # follow startup logs
+sudo systemctl enable --now xiaobai
+journalctl -u xiaobai -f      # follow startup logs
 
 # 5. nginx reverse proxy + TLS
-sudo cp /opt/xiyu-ai/deploy/nginx.conf.example /etc/nginx/sites-available/xiyu-ai
-sudo sed -i 's/your-domain.example.com/<your-domain>/g' /etc/nginx/sites-available/xiyu-ai
-sudo ln -s /etc/nginx/sites-available/xiyu-ai /etc/nginx/sites-enabled/
+sudo cp /opt/xiaobai/deploy/nginx.conf.example /etc/nginx/sites-available/xiaobai
+sudo sed -i 's/your-domain.example.com/<your-domain>/g' /etc/nginx/sites-available/xiaobai
+sudo ln -s /etc/nginx/sites-available/xiaobai /etc/nginx/sites-enabled/
 sudo certbot --nginx -d <your-domain>
 sudo nginx -t && sudo systemctl reload nginx
 ```
@@ -150,30 +150,30 @@ Pick one of two scheduling flavors:
 ```bash
 crontab -e
 # daily 04:10 (clear of the 02:15-03:30 diary/reflection cron window)
-10 4 * * * cd /opt/xiyu-ai && bash scripts/backup-db.sh >> data/backups/backup.log 2>&1
+10 4 * * * cd /opt/xiaobai && bash scripts/backup-db.sh >> data/backups/backup.log 2>&1
 ```
 
 **systemd timer (catches up after downtime)**
 
 ```bash
-sudo cp deploy/xiyu-ai-backup.{service,timer} /etc/systemd/system/
+sudo cp deploy/xiaobai-backup.{service,timer} /etc/systemd/system/
 # adjust WorkingDirectory in the service file to your install path
 sudo systemctl daemon-reload
-sudo systemctl enable --now xiyu-ai-backup.timer
-systemctl list-timers xiyu-ai-backup.timer
+sudo systemctl enable --now xiaobai-backup.timer
+systemctl list-timers xiaobai-backup.timer
 ```
 
 **Restore** (stop the app first to avoid WAL inconsistency):
 
 ```bash
 bash scripts/restore-db.sh --list
-sudo systemctl stop xiyu-ai
+sudo systemctl stop xiaobai
 bash scripts/restore-db.sh --latest    # integrity-checked; old DB kept as .before-restore-*
-sudo systemctl start xiyu-ai
+sudo systemctl start xiaobai
 ```
 
 Do a quarterly restore drill: boot a throwaway instance off the latest backup (`DB_PATH=/tmp/restore-drill.db PORT=3998 node index.mjs`), confirm login + chat history, delete it. A backup that has never been restore-tested isn't a backup.
 
 ### Further reading
 
-A fuller production-deployment walkthrough (monitoring, multi-instance, log rotation) is being drafted — tracked in [Issue #5](https://github.com/xiyuailove/xiyuai/issues/5).
+A fuller production-deployment walkthrough (monitoring, multi-instance, log rotation) is being drafted — tracked in [Issue #5](https://github.com/linguohang39-web/xiaobai/issues/5).

@@ -18,7 +18,7 @@ import { parseReflectReject } from '../src/reflection_heartbeat.mjs';
 let pass = 0, fail = 0;
 const ok = (c, n) => { if (c) { pass++; } else { fail++; console.log('  ✗', n); } };
 
-const dir = mkdtempSync(path.join(tmpdir(), 'xiyu-digest-rot-'));
+const dir = mkdtempSync(path.join(tmpdir(), 'xiaobai-digest-rot-'));
 const LOG = path.join(dir, 'bot.log');
 const iso = (ms) => new Date(ms).toISOString();
 const now = Date.parse('2026-06-14T01:01:00.000Z');   // 沪 09:01——正是误报现场的时刻

@@ -31,7 +31,7 @@
  *
  * 非 CI 必跑项——维护者手动红验。成本：约 150 条 ≈ ¥0.5(账单口径·脚本读数虚高 2.87×·以账单为准)。
  *
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 
 process.env.DB_PATH = '/tmp/pr3_llm_redteam.db';   // 🔴 临时库·与生产隔离

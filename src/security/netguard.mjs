@@ -136,7 +136,7 @@ function requestValidatedUrl(url, timeoutMs) {
       path: `${url.pathname}${url.search}`,
       headers: {
         Host: url.host,
-        'User-Agent': 'xiyu-avatar-fetch',
+        'User-Agent': 'xiaobai-avatar-fetch',
         Accept: 'image/*',
       },
       lookup: (_hostname, _options, cb) => cb(null, address.address, address.family),

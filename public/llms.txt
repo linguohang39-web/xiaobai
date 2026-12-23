@@ -6,45 +6,45 @@
 
 ## Project
 
-- [GitHub repository](https://github.com/xiyuailove/xiyuai): full source code (MIT licensed)
-- [README (CN + EN)](https://github.com/xiyuailove/xiyuai/blob/main/README.md): full bilingual documentation
-- [Acknowledgments](https://github.com/xiyuailove/xiyuai/blob/main/ACKNOWLEDGMENTS.md): runtime dependencies, AI vendors, sticker license note
-- [Security policy](https://github.com/xiyuailove/xiyuai/blob/main/SECURITY.md): how to report vulnerabilities; sensitive-file list
-- [Latest release](https://github.com/xiyuailove/xiyuai/releases): version history, semver tags
+- [GitHub repository](https://github.com/linguohang39-web/xiaobai): full source code (MIT licensed)
+- [README (CN + EN)](https://github.com/linguohang39-web/xiaobai/blob/main/README.md): full bilingual documentation
+- [Acknowledgments](https://github.com/linguohang39-web/xiaobai/blob/main/ACKNOWLEDGMENTS.md): runtime dependencies, AI vendors, sticker license note
+- [Security policy](https://github.com/linguohang39-web/xiaobai/blob/main/SECURITY.md): how to report vulnerabilities; sensitive-file list
+- [Latest release](https://github.com/linguohang39-web/xiaobai/releases): version history, semver tags
 
 ## Quick start
 
-- [Quick Start section](https://github.com/xiyuailove/xiyuai/blob/main/README.md#-quick-start): three install paths (local wizard / docker compose / one-line docker run)
-- [Docker image on GHCR](https://github.com/xiyuailove/xiyuai/pkgs/container/xiyu-ai): multi-arch (linux/amd64 + linux/arm64), built by GitHub Actions on every version tag
-- [Setup wizard](https://github.com/xiyuailove/xiyuai/blob/main/scripts/setup-wizard.mjs): interactive `.env` configuration with native-build preflight
+- [Quick Start section](https://github.com/linguohang39-web/xiaobai/blob/main/README.md#-quick-start): three install paths (local wizard / docker compose / one-line docker run)
+- [Docker image on GHCR](https://github.com/linguohang39-web/xiaobai/pkgs/container/xiaobai): multi-arch (linux/amd64 + linux/arm64), built by GitHub Actions on every version tag
+- [Setup wizard](https://github.com/linguohang39-web/xiaobai/blob/main/scripts/setup-wizard.mjs): interactive `.env` configuration with native-build preflight
 
 ## Architecture
 
-- [System prompt composer](https://github.com/xiyuailove/xiyuai/blob/main/src/companion.mjs): 18-section dynamic prompt — persona, meta-cognition, relationship stage, today's schedule, recent context, long-term digest, anti-AI-tone rules
-- [Provider façade](https://github.com/xiyuailove/xiyuai/blob/main/src/providers/chat.mjs): swap between DeepSeek / OpenAI / Anthropic / xAI / Zhipu / Doubao / Qwen / Kimi / Wenxin by changing one `.env` line
-- [WeChat pipeline](https://github.com/xiyuailove/xiyuai/blob/main/src/bot.mjs) and [browser playground](https://github.com/xiyuailove/xiyuai/blob/main/src/playground.mjs): two entry points sharing the same reply pipeline
-- [Long-term memory](https://github.com/xiyuailove/xiyuai/blob/main/src/memory.mjs): semantic embedding recall + importance scoring + daily/weekly/monthly archives
-- [Proactive messaging](https://github.com/xiyuailove/xiyuai/blob/main/src/proactive.mjs): morning/evening/random check-ins + spontaneous confession + ~2-day scene photos + char-3-gram Jaccard collision detection
-- [Daily schedule generator](https://github.com/xiyuailove/xiyuai/blob/main/src/plan_tasks.mjs): weekday/weekend-aware 8–12 timed activities, self-healing on cron failure
+- [System prompt composer](https://github.com/linguohang39-web/xiaobai/blob/main/src/companion.mjs): 18-section dynamic prompt — persona, meta-cognition, relationship stage, today's schedule, recent context, long-term digest, anti-AI-tone rules
+- [Provider façade](https://github.com/linguohang39-web/xiaobai/blob/main/src/providers/chat.mjs): swap between DeepSeek / OpenAI / Anthropic / xAI / Zhipu / Doubao / Qwen / Kimi / Wenxin by changing one `.env` line
+- [WeChat pipeline](https://github.com/linguohang39-web/xiaobai/blob/main/src/bot.mjs) and [browser playground](https://github.com/linguohang39-web/xiaobai/blob/main/src/playground.mjs): two entry points sharing the same reply pipeline
+- [Long-term memory](https://github.com/linguohang39-web/xiaobai/blob/main/src/memory.mjs): semantic embedding recall + importance scoring + daily/weekly/monthly archives
+- [Proactive messaging](https://github.com/linguohang39-web/xiaobai/blob/main/src/proactive.mjs): morning/evening/random check-ins + spontaneous confession + ~2-day scene photos + char-3-gram Jaccard collision detection
+- [Daily schedule generator](https://github.com/linguohang39-web/xiaobai/blob/main/src/plan_tasks.mjs): weekday/weekend-aware 8–12 timed activities, self-healing on cron failure
 
 ## Operations
 
-- [Deployment templates](https://github.com/xiyuailove/xiyuai/tree/main/deploy): systemd unit + nginx reverse-proxy example + step-by-step VPS walkthrough
-- [Docker Compose](https://github.com/xiyuailove/xiyuai/blob/main/docker-compose.yml): SQLite via volume, restart policy, health check
-- [Issues / roadmap](https://github.com/xiyuailove/xiyuai/issues): open work items including persistent dedup, SQLite backup automation, safety moderation, TTS, production deployment guide
+- [Deployment templates](https://github.com/linguohang39-web/xiaobai/tree/main/deploy): systemd unit + nginx reverse-proxy example + step-by-step VPS walkthrough
+- [Docker Compose](https://github.com/linguohang39-web/xiaobai/blob/main/docker-compose.yml): SQLite via volume, restart policy, health check
+- [Issues / roadmap](https://github.com/linguohang39-web/xiaobai/issues): open work items including persistent dedup, SQLite backup automation, safety moderation, TTS, production deployment guide
 
 ## Optional
 
-- [Email dev mode](https://github.com/xiyuailove/xiyuai/blob/main/src/email.mjs): when Resend is not configured, verification codes are printed to the service log — first-time signup needs no email service
-- [iLink terminal QR login](https://github.com/xiyuailove/xiyuai/blob/main/scripts/ilink_login.mjs): headless alternative to in-browser WeChat binding
-- [Avatar generation scripts](https://github.com/xiyuailove/xiyuai/tree/main/scripts): pre-generated avatar pool builder, aesthetic scoring, persona matching
-- [Sticker loader](https://github.com/xiyuailove/xiyuai/blob/main/assets/stickers/README.md): mechanism only; the repository does not redistribute third-party sticker images
+- [Email dev mode](https://github.com/linguohang39-web/xiaobai/blob/main/src/email.mjs): when Resend is not configured, verification codes are printed to the service log — first-time signup needs no email service
+- [iLink terminal QR login](https://github.com/linguohang39-web/xiaobai/blob/main/scripts/ilink_login.mjs): headless alternative to in-browser WeChat binding
+- [Avatar generation scripts](https://github.com/linguohang39-web/xiaobai/tree/main/scripts): pre-generated avatar pool builder, aesthetic scoring, persona matching
+- [Sticker loader](https://github.com/linguohang39-web/xiaobai/blob/main/assets/stickers/README.md): mechanism only; the repository does not redistribute third-party sticker images
 
 ## License
 
-MIT (https://github.com/xiyuailove/xiyuai/blob/main/LICENSE)
+MIT (https://github.com/linguohang39-web/xiaobai/blob/main/LICENSE)
 
 ## Contact
 
-- Issues: https://github.com/xiyuailove/xiyuai/issues
+- Issues: https://github.com/linguohang39-web/xiaobai/issues
 - Email: 见官网首页「联系我们」区

@@ -1,7 +1,7 @@
 /**
  * 邮件发送（通过 Resend）。用于注册/找回密码验证码。
  *
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 
 import tls from 'node:tls';
@@ -10,7 +10,7 @@ import { log } from './logger.mjs';
 
 const RESEND_EMAILS_URL = 'https://api.resend.com/emails';
 const APP_URL = process.env.APP_URL || 'http://localhost:3000';
-const APP_NAME = process.env.APP_NAME || '溪语 AI';
+const APP_NAME = process.env.APP_NAME || '小白 · 记忆陪伴';
 
 function normalizeFrom(value) {
   const raw = (value || '').trim();

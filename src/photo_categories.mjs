@@ -14,7 +14,7 @@
  * 全程 fail-open：配置读不到/损坏/采样异常 → 返回 null = 退回现状（decideShotMode），
  * 绝不阻断照片链路。
  *
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 
 import { readFileSync } from 'node:fs';

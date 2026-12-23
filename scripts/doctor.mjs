@@ -11,7 +11,7 @@
  *
  * 注意：本脚本不输出任何 API key / token 内容。
  *
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 
 import fs from 'node:fs';
@@ -284,7 +284,7 @@ try {
   const lsof = spawnSync('sh', ['-c', `lsof -ti :${port} 2>/dev/null | head -1`], { encoding: 'utf8', timeout: 2000 });
   const pid  = lsof.stdout?.trim();
   if (pid && !serviceRunning) {
-    warn(`端口 ${port} 已被 PID ${pid} 占用（且非溪语服务）`);
+    warn(`端口 ${port} 已被 PID ${pid} 占用（且非小白服务）`);
     warnings++;
   }
 } catch {}

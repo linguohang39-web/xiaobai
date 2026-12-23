@@ -1,0 +1,24 @@
+# 小白 · 数据库定时备份 service（配合 xiaobai-backup.timer 使用）
+#
+# 安装：
+#   sudo cp deploy/xiaobai-backup.{service,timer} /etc/systemd/system/
+#   按实际路径改下面的 WorkingDirectory / ExecStart
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now xiaobai-backup.timer
+# 验证：
+#   systemctl list-timers xiaobai-backup.timer
+#   sudo systemctl start xiaobai-backup.service && journalctl -u xiaobai-backup -n 5
+
+[Unit]
+Description=Xiaobai SQLite backup
+After=network.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/xiaobai
+ExecStart=/usr/bin/bash scripts/backup-db.sh
+# 备份保留天数 / 异机目录按需打开：
+# Environment=KEEP_DAYS=30
+# Environment=BACKUP_DIR=/mnt/nas/xiaobai-backups
+NoNewPrivileges=true
+PrivateTmp=true

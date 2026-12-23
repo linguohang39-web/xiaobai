@@ -10,7 +10,7 @@
  * 🔴 红基线（旧版本必失败）：旧 canNsfw(age16)=true / canNsfw(age17)=true（block① 红）。
  *
  * 跑：DB_PATH=/tmp/una.db node scripts/user_nsfw_age_gate_smoke.mjs
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 if (process.env.DB_PATH && !process.env.DB_PATH.startsWith('/tmp/')) {
   console.error('🔴 拒绝运行：DB_PATH 非 /tmp。设 DB_PATH=/tmp/una.db'); process.exit(2);

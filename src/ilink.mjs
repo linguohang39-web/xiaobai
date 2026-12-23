@@ -8,7 +8,7 @@
  * 仍然导出 readLegacyCredentials() 让 main loop 可以把 .weixin-credentials.json
  * 当成一个 fallback account 加进池里。
   *
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 
 import { createHash, randomBytes } from 'crypto';

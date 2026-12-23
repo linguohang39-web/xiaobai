@@ -6,7 +6,7 @@
  *
  * 用法：node scripts/import_smoke.mjs
  *
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 
 import 'dotenv/config';

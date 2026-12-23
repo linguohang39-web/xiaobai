@@ -5,7 +5,7 @@
  * 所有 extract* 函数调用 DeepSeek，应在回复发送后异步执行（非阻塞）。
  * 所有 update* 规则函数是同步的，可直接调用。
   *
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 
 import { log } from './logger.mjs';

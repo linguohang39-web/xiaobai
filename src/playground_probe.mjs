@@ -10,7 +10,7 @@
  * 零污染：合成 companion id<0（永不撞真实数据·便于过滤排除）+ probe 模式跳过全部写——双保险。
  * 红线：纯探针零副作用、fail-open（探针自身 bug 不阻塞 plan_tasks 批）。
  *
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 import { log } from './logger.mjs';
 import { sendOpsAlertEmail } from './email.mjs';
@@ -81,7 +81,7 @@ async function emitProbeAlert({ failureKind, now, alert }) {
     await alert(to, 'playground 对外通道探针失败',
       `每日合成对话探针在默认配置（INNER_OS_MODE=always）下失败，形态=${failureKind}（接线类）。\n\n`
       + `这与 #310 形态一致（playground inner-OS 返回结构错配→裸 500，网页通道 ≥8 字消息静默断供）。\n`
-      + `请查服务日志（journalctl -u xiyu-ai 或 docker compose logs）看 [PlaygroundProbe]/[Playground] 报错，并跑 playground_probe_smoke。\n\n`
+      + `请查服务日志（journalctl -u xiaobai 或 docker compose logs）看 [PlaygroundProbe]/[Playground] 报错，并跑 playground_probe_smoke。\n\n`
       + `本告警纯报警零自愈：未做任何重启/配置变更。检查时间：${now.toISOString()}`);
     log('info', '[PlaygroundProbe] 告警邮件已发出 通道=ops(sendOpsAlertEmail)');
     return true;

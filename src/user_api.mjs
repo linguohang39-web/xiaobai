@@ -13,7 +13,7 @@
  *     ai.mjs 的 chatCompleteWithRetry 读当前上下文决定走谁的配置。
  *     ALS 天然按异步链隔离，A 用户的请求绝不会串到 B 的 Key。
  *
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 
 import crypto from 'node:crypto';

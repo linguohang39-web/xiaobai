@@ -32,7 +32,7 @@ db.pragma('foreign_keys = OFF');
 let seq = 9400;
 function mkConflict(now = T0) {
   const id = seq++;
-  db.prepare("INSERT INTO companions (id, user_id, bot_id, name, attachment_style, safe_mode) VALUES (?, 1, 'b', '溪语', 'secure', 0)").run(id);
+  db.prepare("INSERT INTO companions (id, user_id, bot_id, name, attachment_style, safe_mode) VALUES (?, 1, 'b', '小白', 'secure', 0)").run(id);
   db.prepare('UPDATE companions SET emotion_migrated_at = ? WHERE id = ?').run(now.toISOString(), id);   // 防 lazy 迁移干扰
   setArcState(id, 'hurt', now.toISOString());
   const evId = db.prepare(`INSERT INTO companion_relationship_events (companion_id, type, severity, state_before, state_after, repair_status, created_at)

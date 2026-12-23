@@ -13,7 +13,7 @@
  *   2. <DATA_DIR>/user_memories/<companion_id>/{daily|weekly|monthly}/<date>.md
  *      供运维/审阅/备份；同时 buildLongTermDigest() 也会从这里读取
   *
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 
 import { mkdir, writeFile } from 'node:fs/promises';

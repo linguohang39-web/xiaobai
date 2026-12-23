@@ -1,25 +1,25 @@
 /**
  * 全局中英切换 i18n（v1.13）—— 默认中文，可切英文
  *
- * - localStorage `xiyu_lang` = 'zh' | 'en'，默认 'zh'（老用户/默认无感）
+ * - localStorage `xiaobai_lang` = 'zh' | 'en'，默认 'zh'（老用户/默认无感）
  * - HTML 里中文为默认文案；要翻译的元素加属性：
  *     data-i18n="key"        → 替换 textContent
  *     data-i18n-html="key"   → 替换 innerHTML（文案含标签时用）
  *     data-i18n-ph="key"     → 替换 placeholder
  *     data-i18n-title="key"  → 替换 title
  *     data-i18n-aria="key"   → 替换 aria-label
- *   英文文案由各页在引入本脚本「之前」定义：window.XIYU_I18N = { key: 'English …' }
+ *   英文文案由各页在引入本脚本「之前」定义：window.XIAOBAI_I18N = { key: 'English …' }
  *   （中文 = 首次捕获的原始 DOM 文案，切回 zh 自动还原，无需写 zh 字典）
  * - 右下角注入「中 / EN」浮动开关
- * - 暴露 window.XiyuI18n = { lang, t(key, zhFallback), set(lang), apply(), onChange(cb) }
- * - 切换时广播 window 事件 'xiyu:langchange'，聊天页据此把 AI 也切成英文
+ * - 暴露 window.XiaobaiI18n = { lang, t(key, zhFallback), set(lang), apply(), onChange(cb) }
+ * - 切换时广播 window 事件 'xiaobai:langchange'，聊天页据此把 AI 也切成英文
  *
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 (function () {
-  const KEY = 'xiyu_lang';
-  const DICT = Object.assign({}, window.XIYU_I18N_BASE || {}, window.XIYU_I18N || {});
-  const TEXT_MAP = window.XIYU_I18N_TEXT || {};   // 「中文原文 → English」整页批量翻译（大页面用，免逐元素加 data-i18n）
+  const KEY = 'xiaobai_lang';
+  const DICT = Object.assign({}, window.XIAOBAI_I18N_BASE || {}, window.XIAOBAI_I18N || {});
+  const TEXT_MAP = window.XIAOBAI_I18N_TEXT || {};   // 「中文原文 → English」整页批量翻译（大页面用，免逐元素加 data-i18n）
   const hasTextMap = Object.keys(TEXT_MAP).length > 0;
   const listeners = [];
 
@@ -60,7 +60,7 @@
     ['[data-i18n-aria]', 'data-i18n-aria', 'aria'],
   ];
 
-  // 「按中文原文整页翻译」——大页面用：提供 window.XIYU_I18N_TEXT={中文:'English'} 即可，
+  // 「按中文原文整页翻译」——大页面用：提供 window.XIAOBAI_I18N_TEXT={中文:'English'} 即可，
   // 无需逐元素加 data-i18n。en 时把匹配的文本节点 / 常见属性换成英文，zh 时还原。
   const SKIP_TAGS = { SCRIPT: 1, STYLE: 1, TEXTAREA: 1, NOSCRIPT: 1 };
   function walkText(lang) {
@@ -69,7 +69,7 @@
       acceptNode(n) {
         const p = n.parentNode;
         if (!p || SKIP_TAGS[p.nodeName]) return NodeFilter.FILTER_REJECT;
-        if (p.closest && p.closest('[data-i18n],[data-i18n-html],#xiyu-lang-toggle')) return NodeFilter.FILTER_REJECT;
+        if (p.closest && p.closest('[data-i18n],[data-i18n-html],#xiaobai-lang-toggle')) return NodeFilter.FILTER_REJECT;
         return (n.nodeValue && n.nodeValue.trim()) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
       },
     });
@@ -127,11 +127,11 @@
     machinePass();
     renderBtn();
     listeners.forEach((cb) => { try { cb(v); } catch {} });
-    try { window.dispatchEvent(new CustomEvent('xiyu:langchange', { detail: { lang: v } })); } catch {}
+    try { window.dispatchEvent(new CustomEvent('xiaobai:langchange', { detail: { lang: v } })); } catch {}
     // 若在某个 companion 上下文（已登录 + 选定 companion），把它的语言也切了，AI 回复随之换
     try {
-      const token = localStorage.getItem('xiyu_token');
-      const cid = localStorage.getItem('xiyu_companion_id');
+      const token = localStorage.getItem('xiaobai_token');
+      const cid = localStorage.getItem('xiaobai_companion_id');
       if (token && cid) {
         fetch('/api/companions/' + encodeURIComponent(cid) + '/locale', {
           method: 'POST',
@@ -151,9 +151,9 @@
     _btn.title = en ? 'Language: English (click for 中文)' : '语言：中文（点击切换 English）';
   }
   function injectToggle() {
-    if (document.getElementById('xiyu-lang-toggle')) return;
+    if (document.getElementById('xiaobai-lang-toggle')) return;
     const b = document.createElement('button');
-    b.id = 'xiyu-lang-toggle';
+    b.id = 'xiaobai-lang-toggle';
     b.setAttribute('aria-label', 'Switch language / 切换语言');
     // 内联定位，避免依赖 glass.css；放在主题开关上方
     b.style.cssText = [
@@ -171,8 +171,8 @@
   // ── 机器翻译兜底（浏览器本地 Translator API；字典没覆盖的动态中文，en 模式翻，结果缓存，不出浏览器） ──
   const _HAN = /[一-鿿]/;
   let _mt = null, _mtTried = false, _mtCache = {};
-  try { _mtCache = JSON.parse(localStorage.getItem('xiyu_mt_cache') || '{}'); } catch {}
-  function _saveMt() { try { localStorage.setItem('xiyu_mt_cache', JSON.stringify(_mtCache)); } catch {} }
+  try { _mtCache = JSON.parse(localStorage.getItem('xiaobai_mt_cache') || '{}'); } catch {}
+  function _saveMt() { try { localStorage.setItem('xiaobai_mt_cache', JSON.stringify(_mtCache)); } catch {} }
   async function getMT() {
     if (_mt || _mtTried) return _mt;
     _mtTried = true;
@@ -197,7 +197,7 @@
       acceptNode(n) {
         const p = n.parentNode;
         if (!p || SKIP_TAGS[p.nodeName]) return NodeFilter.FILTER_REJECT;
-        if (p.closest && p.closest('#xiyu-lang-toggle')) return NodeFilter.FILTER_REJECT;
+        if (p.closest && p.closest('#xiaobai-lang-toggle')) return NodeFilter.FILTER_REJECT;
         return (n.nodeValue && _HAN.test(n.nodeValue)) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
       },
     });
@@ -224,7 +224,7 @@
   // ── 启动 ──────────────────────────────────────────────────────────────────
   apply(getLang());
   machinePass();
-  window.XiyuI18n = {
+  window.XiaobaiI18n = {
     get lang() { return getLang(); },
     t,
     set,

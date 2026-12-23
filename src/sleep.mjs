@@ -24,7 +24,7 @@
  *  - 🔴 存量迁移：旧「纯复制」learned 值（learn_state='locked'）不被 cron 自动覆盖，
  *    须维护者亲手跑 `remigrateSleepWindow`（拉回窗内·备份·可回滚）→ 转 'tracking'。
  *
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 
 import {

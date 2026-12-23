@@ -16,7 +16,7 @@
  * 🔴 Step1 零 proactive social（不碰 sendProactiveMessageGuarded·不背 4 步优先级锁死债）。
  * 🔴 灰度闸 SOCIAL_CIRCLE 默认关 = 字节一致旧行为（零变更先验）。
  *
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 
 import { log } from './logger.mjs';

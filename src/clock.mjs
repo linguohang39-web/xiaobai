@@ -14,7 +14,7 @@
  *     调用方须明确所设 ms 对应的目标时区（夜间静默/早安时段用 getHours、上海 key 用
  *     getUTCHours+8），本模块只提供 ms，不替调用方决定时区。
  *
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 
 let _fake = null;   // null = 真实时间（生产默认）；number(ms) = 注入的固定时刻

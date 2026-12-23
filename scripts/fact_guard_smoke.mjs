@@ -6,7 +6,7 @@
  * 复述出站 gate（双向红验）。PR-3.1·A 后 snapshot 为结构化对象 {facts, sharedHistoryStatus}。
  * 隐私：合成 companion 用 test_companion_a（绝不用真实用户名）。
  *
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 import {
   buildCanonicalFactSnapshot, renderFactSnapshot, classifyFactIntent,

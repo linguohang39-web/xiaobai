@@ -11,7 +11,7 @@
  * - safety_events 仅统计计数，**不**回放具体内容
  * - 已在 SECURITY.md "数据敏感性" 段强调此模块的使用限制
  *
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 
 import { getDb } from './db.mjs';

@@ -1,18 +1,18 @@
 # syntax=docker/dockerfile:1.6
 #
-# 溪语 AI · 多阶段 Dockerfile
+# 小白 · 多阶段 Dockerfile
 #
-#   $ docker build -t xiyu-ai:latest .
-#   $ docker run -d --name xiyu-ai \
+#   $ docker build -t xiaobai:latest .
+#   $ docker run -d --name xiaobai \
 #       -p 3000:3000 \
 #       -v "$(pwd)/data:/app/data" \
 #       --env-file .env \
-#       xiyu-ai:latest
+#       xiaobai:latest
 #
 # better-sqlite3 需要原生编译（python3 + build-essential），所以走 builder
 # 阶段编出 node_modules，运行时只带最终产物，镜像更瘦。
 #
-# Copyright (c) 2026 溪语 AI Contributors. MIT License.
+# Copyright (c) 2026 Xiaobai Contributors. MIT License.
 
 # ─── builder ────────────────────────────────────────────────────────────────
 FROM node:20-bookworm-slim AS builder
@@ -40,7 +40,7 @@ FROM node:20-bookworm-slim AS runtime
 ENV NODE_ENV=production \
     API_PORT=3000 \
     DB_PATH=/app/data/bot.db \
-    XIYU_DATA_DIR=/app/data
+    XIAOBAI_DATA_DIR=/app/data
 
 # imagemagick 用于头像 / 场景照后处理；ffmpeg 用于 v1.4.0+ 的语音功能（mp3 → SILK）
 # 不需要图像/语音功能时可用 build-arg WITH_IMAGE=0 / WITH_VOICE=0 跳过
@@ -55,18 +55,18 @@ RUN set -eux; \
     && rm -rf /var/lib/apt/lists/*
 
 # 用非 root 用户跑
-RUN groupadd --system --gid 1001 xiyu \
-    && useradd  --system --uid 1001 --gid xiyu --home-dir /app --shell /sbin/nologin xiyu
+RUN groupadd --system --gid 1001 xiaobai \
+    && useradd  --system --uid 1001 --gid xiaobai --home-dir /app --shell /sbin/nologin xiaobai
 
 WORKDIR /app
 
-COPY --from=builder --chown=xiyu:xiyu /app /app
+COPY --from=builder --chown=xiaobai:xiaobai /app /app
 
 # data 目录走 volume，启动前确保存在
 RUN mkdir -p /app/data /app/logs /app/public/avatars \
-    && chown -R xiyu:xiyu /app/data /app/logs /app/public/avatars
+    && chown -R xiaobai:xiaobai /app/data /app/logs /app/public/avatars
 
-USER xiyu
+USER xiaobai
 
 EXPOSE 3000
 

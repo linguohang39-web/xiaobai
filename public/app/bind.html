@@ -68,7 +68,7 @@
   </style>
   <!-- v1.13 双语 -->
   <script>
-    window.XIYU_I18N_TEXT = {
+    window.XIAOBAI_I18N_TEXT = {
       "「小白」是 AI 虚拟角色，非真人——她的回复、照片均由人工智能生成。": "\"Xiaobai\" is an AI virtual character, not a real person — her replies and photos are AI-generated.",
       "返回修改": "Back to edit",
       "最后一步": "Last step",
@@ -205,8 +205,8 @@
   <script>
     lucide.createIcons({ attrs: { 'stroke-width': 1.8 } });
 
-    const user = JSON.parse(localStorage.getItem('xiyu_user') || 'null');
-    const token = localStorage.getItem('xiyu_token') || '';
+    const user = JSON.parse(localStorage.getItem('xiaobai_user') || 'null');
+    const token = localStorage.getItem('xiaobai_token') || '';
     if (!user || !token) location.href = '/app/auth.html';
 
     const _origFetch = window.fetch;
@@ -217,8 +217,8 @@
       }
       return _origFetch(url, init).then(res => {
         if (isApi && res.status === 401) {
-          localStorage.removeItem('xiyu_token');
-          localStorage.removeItem('xiyu_user');
+          localStorage.removeItem('xiaobai_token');
+          localStorage.removeItem('xiaobai_user');
           location.href = '/app/auth.html';
         }
         return res;
@@ -227,7 +227,7 @@
 
     const params = new URLSearchParams(location.search);
     const isRebind = params.get('rebind') === 'true';
-    const draft = JSON.parse(localStorage.getItem('xiyu_pending_companion') || 'null');
+    const draft = JSON.parse(localStorage.getItem('xiaobai_pending_companion') || 'null');
     if (!isRebind && !draft) location.href = '/app/create.html';
 
     if (isRebind) {
@@ -407,9 +407,9 @@
         if (sr.ok && sd.ok) summary = sd.data;
       } catch {}
 
-      localStorage.setItem('xiyu_companion_id', String(companionId));
-      if (summary) localStorage.setItem('xiyu_companion_summary', JSON.stringify(summary));
-      localStorage.removeItem('xiyu_pending_companion');
+      localStorage.setItem('xiaobai_companion_id', String(companionId));
+      if (summary) localStorage.setItem('xiaobai_companion_summary', JSON.stringify(summary));
+      localStorage.removeItem('xiaobai_pending_companion');
       setSuccessState();
       if (redirect) goDashboardAfterSuccess();
     }
@@ -420,30 +420,30 @@
       const wechatUserId = data.wechat_user_id || binding.wechat_user_id || '';
 
       if (wechatUserId) {
-        localStorage.setItem('xiyu_wechat_user_id', wechatUserId);
-        sessionStorage.setItem('xiyu_wechat_user_id', wechatUserId);
+        localStorage.setItem('xiaobai_wechat_user_id', wechatUserId);
+        sessionStorage.setItem('xiaobai_wechat_user_id', wechatUserId);
       }
 
       if (companionId) {
-        localStorage.setItem('xiyu_companion_id', String(companionId));
-        sessionStorage.setItem('xiyu_companion_id', String(companionId));
+        localStorage.setItem('xiaobai_companion_id', String(companionId));
+        sessionStorage.setItem('xiaobai_companion_id', String(companionId));
         try {
           const sr = await fetch('/api/companions/' + encodeURIComponent(companionId) + '/summary');
           const sd = await sr.json();
           if (sr.ok && sd.ok) {
-            localStorage.setItem('xiyu_companion_summary', JSON.stringify(sd.data));
-            sessionStorage.setItem('xiyu_companion_summary', JSON.stringify(sd.data));
+            localStorage.setItem('xiaobai_companion_summary', JSON.stringify(sd.data));
+            sessionStorage.setItem('xiaobai_companion_summary', JSON.stringify(sd.data));
           }
         } catch {}
       } else {
-        localStorage.removeItem('xiyu_companion_id');
-        localStorage.removeItem('xiyu_companion_summary');
-        sessionStorage.removeItem('xiyu_companion_id');
-        sessionStorage.removeItem('xiyu_companion_summary');
+        localStorage.removeItem('xiaobai_companion_id');
+        localStorage.removeItem('xiaobai_companion_summary');
+        sessionStorage.removeItem('xiaobai_companion_id');
+        sessionStorage.removeItem('xiaobai_companion_summary');
       }
 
-      localStorage.removeItem('xiyu_pending_companion');
-      sessionStorage.removeItem('xiyu_pending_companion');
+      localStorage.removeItem('xiaobai_pending_companion');
+      sessionStorage.removeItem('xiaobai_pending_companion');
       setSuccessState();
       if (redirect) goDashboardAfterSuccess();
     }

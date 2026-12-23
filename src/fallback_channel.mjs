@@ -6,7 +6,7 @@
  * 避免 hollow 全线 429 时伙伴沉默。配置存 app_settings（优先于 env），
  * 保存立即生效；Key 只回脱敏值，不打日志。
  *
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 
 import { getAppSetting } from './db.mjs';

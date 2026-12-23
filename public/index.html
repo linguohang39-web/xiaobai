@@ -23,7 +23,7 @@
   <link rel="alternate" type="text/markdown" href="/llms.txt" title="LLM-friendly project index (llms.txt)" />
 
   <meta property="og:title" content="小白 · 开源 AI 陪伴框架" />
-  <meta property="og:description" content="默认白色小狗小白，可添加宠物与人类伙伴；导入聊天记录生成长期记忆，微信主动消息。开源框架（MIT）。GitHub: xiyuailove/xiyuai" />
+  <meta property="og:description" content="默认白色小狗小白，可添加宠物与人类伙伴；导入聊天记录生成长期记忆，微信主动消息。开源框架（MIT）。GitHub: linguohang39-web/xiaobai" />
   <meta property="og:url" content="/" />
   <meta property="og:site_name" content="小白 / Xiaobai" />
   <meta property="og:locale" content="zh_CN" />
@@ -46,12 +46,12 @@
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     "name": "Xiaobai / 小白 · 记忆陪伴",
-    "alternateName": "xiyu-ai",
+    "alternateName": "xiaobai",
     "description": "An open-source AI companion framework that organizes an LLM into a virtual character with full backstory, daily schedule, 5-stage relationship arc, and real-person texting cadence. Multi-provider support across 9 chat / 5 image / 5 vision / 5 ASR / 4 embedding vendors. In-browser playground; optional WeChat integration via Tencent iLink in-browser QR binding.",
     "applicationCategory": "DeveloperApplication",
     "operatingSystem": "Cross-platform (Node.js >= 20)",
     "license": "https://opensource.org/licenses/MIT",
-    "codeRepository": "https://github.com/xiyuailove/xiyuai",
+    "codeRepository": "https://github.com/linguohang39-web/xiaobai",
     "programmingLanguage": ["JavaScript", "Node.js"],
     "url": "https://xiaobai.example.com/",
     "offers": {
@@ -62,7 +62,7 @@
     "author": {
       "@type": "Organization",
       "name": "Xiaobai",
-      "url": "https://github.com/xiyuailove/xiyuai"
+      "url": "https://github.com/linguohang39-web/xiaobai"
     }
   }
   </script>
@@ -177,7 +177,7 @@
   <link rel="manifest" href="/manifest.webmanifest" />
   <!-- v1.13 双语：默认中文，可切英文（右下角「中/EN」开关） -->
   <script>
-    window.XIYU_I18N = {
+    window.XIAOBAI_I18N = {
       "nav.features": "Features",
       "nav.pricing": "Pricing",
       "nav.faq": "FAQ",
@@ -197,7 +197,7 @@
   </script>
   <!-- v1.13 双语：落地页其余区块（特征/关系/记忆/日程/FAQ/页脚/示例对话）整页文本字典 -->
   <script>
-    window.XIYU_I18N_TEXT = {
+    window.XIAOBAI_I18N_TEXT = {
       "人设全维度": "Full-persona customization",
       "它，由你定义。": "She, defined by you.",
       "名字、性别、年龄、种类——从外貌到性格，从说话方式到相处方式，每一个细节都来自你的描绘。": "From looks to personality, from how she talks to how close you are — every detail comes from you.",
@@ -268,7 +268,7 @@
       "开始你们的故事": "Start your story",
       "内测期间，免费陪你。": "Have her now, for free.",
       "常见问题": "FAQ",
-      "小白是怎么住进微信的？": "How does Xiyu live inside WeChat?",
+      "小白是怎么住进微信的？": "How does Xiaobai live inside WeChat?",
       "通过腾讯 iLink（ClawBot）协议接入，扫码绑定你的微信账号后，它会作为一个独立联系人出现在你的微信列表里，像好友一样和你聊天，也能主动给你发消息。": "She connects via the official iLink protocol — scan to bind your WeChat account, and she chats with you as a separate contact.",
       "可以改人设吗？名字、种类都能换？": "Can I redefine her persona?",
       "可以。名字、性别、年龄、种类、性格随时能在控制面板调整；记忆也支持手动查看、置顶和删除。": "Yes — adjust any of her dimensions anytime in the dashboard, and manage memories and affection by hand too.",
@@ -276,7 +276,7 @@
       "支持理解你发的图片和语音消息，并自然回应。内测期间所有功能完全开放。": "Yes — she understands the images and voice you send and responds naturally. Everything is fully open during beta.",
       "数据安全吗？我的聊天会被泄露吗？": "Is my data safe? Could my chats leak?",
       "对话经 HTTPS 加密传输，存储在运营者的服务器上；生成回复时，消息会发送给第三方大模型服务商（如 DeepSeek），受其服务条款约束。我们承诺：不出售你的数据，也不用于我们自有的模型训练；运营者仅在故障排查等必要场景接触数据。聊天原文保留 60 天后自动清理。": "Chats are encrypted in transit (HTTPS) and stored on the operator's server. To generate replies, messages are sent to third-party LLM providers (e.g. DeepSeek), subject to their terms. We promise: we never sell your data and never use it to train models of our own; the operator only accesses data when strictly necessary (e.g. troubleshooting). Raw chat logs are auto-purged after 60 days.",
-      "小白正在小范围内测，所有功能对每个人完全开放，无任何限制。": "Xiyu is in limited beta; every feature is fully open to everyone, with no restrictions.",
+      "小白正在小范围内测，所有功能对每个人完全开放，无任何限制。": "Xiaobai is in limited beta; every feature is fully open to everyone, with no restrictions.",
       "内测中 · 免费": "In beta · Free",
       "内测期": "Beta",
       "内测期内，所有功能完全开放": "During beta, every feature is fully open",
@@ -1135,13 +1135,13 @@
         Xiaobai is an <strong>MIT-licensed</strong> open-source AI companion framework. Full source code, deployment templates, and bilingual documentation on GitHub.
       </p>
       <div class="mt-6 flex flex-wrap items-center justify-center gap-3 text-[13px] font-semibold">
-        <a href="https://github.com/xiyuailove/xiyuai" rel="noopener" target="_blank" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-ink text-white hover:bg-black transition-all">
-          <span>★ GitHub: xiyuailove/xiyuai</span>
+        <a href="https://github.com/linguohang39-web/xiaobai" rel="noopener" target="_blank" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-ink text-white hover:bg-black transition-all">
+          <span>★ GitHub: linguohang39-web/xiaobai</span>
         </a>
-        <a href="https://github.com/xiyuailove/xiyuai/blob/main/README.md" rel="noopener" target="_blank" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-line hover:border-latte hover:text-cocoa transition-all">
+        <a href="https://github.com/linguohang39-web/xiaobai/blob/main/README.md" rel="noopener" target="_blank" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-line hover:border-latte hover:text-cocoa transition-all">
           📖 README
         </a>
-        <a href="https://github.com/xiyuailove/xiyuai/issues" rel="noopener" target="_blank" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-line hover:border-latte hover:text-cocoa transition-all">
+        <a href="https://github.com/linguohang39-web/xiaobai/issues" rel="noopener" target="_blank" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-line hover:border-latte hover:text-cocoa transition-all">
           🐛 Issues
         </a>
         <a href="/llms.txt" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-line hover:border-latte hover:text-cocoa transition-all">
@@ -1197,7 +1197,7 @@
         <span class="text-[14px] font-semibold tracking-tight">小白</span>
       </div>
       <div class="flex items-center gap-7 text-[13px] text-mute font-medium">
-        <a href="https://github.com/xiyuailove/xiyuai" rel="noopener" target="_blank" class="hover:text-ink transition-colors">GitHub</a>
+        <a href="https://github.com/linguohang39-web/xiaobai" rel="noopener" target="_blank" class="hover:text-ink transition-colors">GitHub</a>
         <a href="/app/terms.html" class="hover:text-ink transition-colors">用户协议</a>
         <a href="/app/privacy.html" class="hover:text-ink transition-colors">隐私协议</a>
         <a href="#contact" class="hover:text-ink transition-colors">联系我们</a>
@@ -1279,18 +1279,18 @@
         const r = await fetch('/api/health');
         const d = await r.json();
         if (!d?.setup_required) return;
-        if (sessionStorage.getItem('xiyu_setup_dismissed') === '1') return;
+        if (sessionStorage.getItem('xiaobai_setup_dismissed') === '1') return;
         const bar = document.createElement('div');
         bar.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:9999;padding:14px 16px;background:#1D1D1F;color:#fff;display:flex;align-items:center;gap:12px;justify-content:space-between;font-family:system-ui,-apple-system,"PingFang SC",sans-serif;font-size:13px;box-shadow:0 -4px 16px rgba(0,0,0,0.2);';
         bar.innerHTML =
           '<span>⚙️ 服务已启动，但还没配置 chat provider（缺 <code style="background:#333;padding:2px 6px;border-radius:4px;">' + (d.setup?.missing_env || 'API_KEY') + '</code>）。聊天功能要先配好 key 才能用。</span>' +
           '<span style="display:flex;gap:8px;flex-shrink:0;">' +
           '<a href="/app/setup.html" style="background:#F6EFE3;color:#2B2118;padding:6px 14px;border-radius:9999px;font-weight:600;text-decoration:none;">去配置 →</a>' +
-          '<button id="xiyu-setup-dismiss" style="background:transparent;border:1px solid #555;color:#ccc;padding:6px 12px;border-radius:9999px;font-weight:500;cursor:pointer;">稍后</button>' +
+          '<button id="xiaobai-setup-dismiss" style="background:transparent;border:1px solid #555;color:#ccc;padding:6px 12px;border-radius:9999px;font-weight:500;cursor:pointer;">稍后</button>' +
           '</span>';
         document.body.appendChild(bar);
-        document.getElementById('xiyu-setup-dismiss')?.addEventListener('click', () => {
-          sessionStorage.setItem('xiyu_setup_dismissed', '1');
+        document.getElementById('xiaobai-setup-dismiss')?.addEventListener('click', () => {
+          sessionStorage.setItem('xiaobai_setup_dismissed', '1');
           bar.remove();
         });
       } catch { /* ignore */ }
@@ -1324,7 +1324,7 @@
         if (content.length < 2) { msg.textContent = '请写一下具体内容'; msg.className = 'text-[13px] font-medium px-3 py-2 rounded-xl bg-red-50 text-red-600'; return; }
         btn.disabled = true; btn.textContent = '提交中…';
         try {
-          const token = localStorage.getItem('xiyu_token') || localStorage.getItem('jwt_token') || '';
+          const token = localStorage.getItem('xiaobai_token') || localStorage.getItem('jwt_token') || '';
           const r = await fetch('/api/feedback', { method: 'POST', headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: 'Bearer ' + token } : {}) },
             body: JSON.stringify({ category: document.getElementById('feedback-category').value, content, contact: document.getElementById('feedback-contact').value.trim() }) });
           const d = await r.json().catch(() => ({}));

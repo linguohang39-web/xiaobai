@@ -4,7 +4,7 @@
  * Lightweight relationship milestones — no pay-gating, no manipulation,
  * just a quiet record of time spent together.
  *
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 
 import { getDb } from './db.mjs';

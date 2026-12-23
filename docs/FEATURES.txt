@@ -1,7 +1,7 @@
 ════════════════════════════════════════════════════════════════════════
-  溪语 AI · 功能清单（v1.4.1 基线详单 + 增量索引）
+  小白 · 功能清单（v1.4.1 基线详单 + 增量索引）
   基线部分生成于 2026-05-30（v1.4.1）· 索引刷新于 2026-06-10（v1.19.3）
-  GitHub xiyuailove/xiyuai
+  GitHub linguohang39-web/xiaobai
   当前规模：58 个 src/**.mjs · 16 个 public/app HTML · 64 个 scripts
 
   ⚠ 阅读指引：本文件下方各章节是 v1.4.1 时点的逐功能详单，其中的实现
@@ -332,10 +332,10 @@ scripts/voice_smoke.mjs  TTS pipeline 端到端验证（dev only）
 opensource_check.sh     6 项合规：forbidden files / secret patterns /
                          production paths / package.json / 文件大小 / .env
 
-Docker                  ghcr.io/xiyuailove/xiyuai:latest（自带 ffmpeg）
+Docker                  ghcr.io/linguohang39-web/xiaobai:latest（自带 ffmpeg）
                         WITH_VOICE=1 / WITH_IMAGE=1 build-arg 可裁剪
 
-systemd unit            deploy/xiyu-ai.service 已带安全加固
+systemd unit            deploy/xiaobai.service 已带安全加固
 
 nginx 模板              deploy/nginx.conf.example
 

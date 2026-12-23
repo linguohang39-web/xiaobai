@@ -198,7 +198,7 @@
   <link rel="manifest" href="/manifest.webmanifest" />
   <!-- v1.13 双语：主干字典（section 标题 + 主按钮）。深层设置细则本轮留中文，优雅降级。 -->
   <script>
-    window.XIYU_I18N_TEXT = {
+    window.XIAOBAI_I18N_TEXT = {
       "随她": "Up to her",
       "少一些": "A bit less",
       "· 她按自己的节奏来 · 忙起来会少 · 想你了会多": "· She moves at her own pace · less when she's busy · more when she misses you",
@@ -299,7 +299,7 @@
       "调整人设": "Edit persona",
       "网页聊天": "Web chat",
       "打开微信": "Open WeChat",
-      "请打开微信，找到小白与她聊天；或用上面「网页聊天」": "Open WeChat and find Xiyu to chat with her; or use \"Web chat\" above",
+      "请打开微信，找到小白与她聊天；或用上面「网页聊天」": "Open WeChat and find Xiaobai to chat with her; or use \"Web chat\" above",
       "记忆管理": "Memory manager",
       "依恋风格": "Attachment style",
       "你们的默契": "Your shared rituals",
@@ -1361,14 +1361,14 @@
   <script>
     lucide.createIcons({ attrs: { 'stroke-width': 1.8 } });
 
-    let user = JSON.parse(localStorage.getItem('xiyu_user') || 'null');
-    const token = localStorage.getItem('xiyu_token') || '';
+    let user = JSON.parse(localStorage.getItem('xiaobai_user') || 'null');
+    const token = localStorage.getItem('xiaobai_token') || '';
     // v1.10.28: companionId 升到 script 顶层全局，让 sleep/wake/reset handler 等
     // 在 load() 外定义的函数能访问。原先在 load() 内 let，是 latent ReferenceError
     // —— 之前 sleep-card 默认 hidden 没人点保存所以没暴露。
     let companionId = null;
     if (!token) { location.href = '/app/auth.html'; }
-    // 兼容老 setup wizard 漏存 xiyu_user 的场景：从 /api/auth/me 回填
+    // 兼容老 setup wizard 漏存 xiaobai_user 的场景：从 /api/auth/me 回填
     if (token && !user) {
       user = { id: 0, username: '账号' };
       fetch('/api/auth/me', { headers: { Authorization: `Bearer ${token}` } })
@@ -1376,14 +1376,14 @@
         .then(d => {
           if (d.ok && d.data?.authenticated && d.data?.user) {
             const u = { id: d.data.user.id, username: d.data.user.display_name };
-            localStorage.setItem('xiyu_user', JSON.stringify(u));
+            localStorage.setItem('xiaobai_user', JSON.stringify(u));
             user.id = u.id; user.username = u.username;
             const nameEl = document.getElementById('user-name');
             const greetEl = document.getElementById('greet-name');
             if (nameEl)  nameEl.textContent  = u.username;
             if (greetEl) greetEl.textContent = u.username;
           } else {
-            localStorage.removeItem('xiyu_token');
+            localStorage.removeItem('xiaobai_token');
             location.href = '/app/auth.html';
           }
         })
@@ -1399,8 +1399,8 @@
       }
       return _origFetch(url, init).then(res => {
         if (isApi && res.status === 401) {
-          localStorage.removeItem('xiyu_token');
-          localStorage.removeItem('xiyu_user');
+          localStorage.removeItem('xiaobai_token');
+          localStorage.removeItem('xiaobai_user');
           location.href = '/app/auth.html';
         }
         return res;
@@ -1469,10 +1469,10 @@
 
     function clearCompanionCache() {
       for (const store of [localStorage, sessionStorage]) {
-        store.removeItem('xiyu_companion_id');
-        store.removeItem('xiyu_companion_summary');
-        store.removeItem('xiyu_pending_companion');
-        store.removeItem('xiyu_wechat_user_id');
+        store.removeItem('xiaobai_companion_id');
+        store.removeItem('xiaobai_companion_summary');
+        store.removeItem('xiaobai_pending_companion');
+        store.removeItem('xiaobai_wechat_user_id');
       }
     }
 
@@ -1508,7 +1508,7 @@
             btn.disabled = true; btn.textContent = '切换中…';
             const r2 = await fetch('/api/companions/' + id + '/set-current', { method: 'POST' });
             const d2 = await r2.json().catch(() => ({}));
-            if (r2.ok && d2.ok) { localStorage.setItem('xiyu_companion_id', String(id)); location.reload(); }
+            if (r2.ok && d2.ok) { localStorage.setItem('xiaobai_companion_id', String(id)); location.reload(); }
             else { btn.disabled = false; btn.textContent = '设为当前'; alert(d2.error || '切换失败'); }
           } else if (btn.dataset.act === 'delete') {
             if (!confirm(`确定要删除${btn.dataset.name}吗？删除后无法恢复，所有记忆也会清空。`)) return;
@@ -1525,7 +1525,7 @@
     }
 
     async function deleteCurrentCompanion() {
-      const companionId = localStorage.getItem('xiyu_companion_id');
+      const companionId = localStorage.getItem('xiaobai_companion_id');
       const name = document.getElementById('c-name').textContent || '她';
       if (!companionId) {
         alert('缺少 companion_id，无法删除');
@@ -1563,7 +1563,7 @@
     }
 
     async function tryCreateCompanionFromDraft(binding) {
-      const draft = JSON.parse(localStorage.getItem('xiyu_pending_companion') || 'null');
+      const draft = JSON.parse(localStorage.getItem('xiaobai_pending_companion') || 'null');
       if (!draft || !binding?.wechat_user_id) return null;
       try {
         const payload = { wechat_user_id: binding.wechat_user_id, ...draft };
@@ -1578,7 +1578,7 @@
           console.warn('兜底创建人设失败：', cd);
           return null;
         }
-        localStorage.removeItem('xiyu_pending_companion');
+        localStorage.removeItem('xiaobai_pending_companion');
         return cd.data.id;
       } catch (e) {
         console.warn('兜底创建人设异常：', e);
@@ -1637,15 +1637,15 @@
         } else {
           companionId = String(mePayload.data.companion_id);
           c = mePayload.data.companion;
-          localStorage.setItem('xiyu_companion_id', companionId);
-          localStorage.setItem('xiyu_companion_summary', JSON.stringify(c));
+          localStorage.setItem('xiaobai_companion_id', companionId);
+          localStorage.setItem('xiaobai_companion_summary', JSON.stringify(c));
           if (mePayload.data.binding?.wechat_user_id) {
-            localStorage.setItem('xiyu_wechat_user_id', mePayload.data.binding.wechat_user_id);
+            localStorage.setItem('xiaobai_wechat_user_id', mePayload.data.binding.wechat_user_id);
           }
         }
       } catch (e) {
         console.warn(e);
-        companionId = localStorage.getItem('xiyu_companion_id');
+        companionId = localStorage.getItem('xiaobai_companion_id');
       }
 
       document.getElementById('loading').classList.add('hidden');
@@ -1659,12 +1659,12 @@
         const summaryRes = await fetch('/api/companions/' + companionId + '/summary');
         const summaryPayload = await summaryRes.json();
         if (!summaryRes.ok || !summaryPayload.ok) {
-          localStorage.removeItem('xiyu_companion_id');
-          localStorage.removeItem('xiyu_companion_summary');
+          localStorage.removeItem('xiaobai_companion_id');
+          localStorage.removeItem('xiaobai_companion_summary');
           throw new Error(summaryPayload.error || 'companion 加载失败');
         }
         c = summaryPayload.data;
-        localStorage.setItem('xiyu_companion_summary', JSON.stringify(c));
+        localStorage.setItem('xiaobai_companion_summary', JSON.stringify(c));
       }
 
       document.getElementById('has-companion').classList.remove('hidden');
@@ -1979,7 +1979,7 @@
             // 文件名从响应头取，取不到就用默认
             const cd = r.headers.get('Content-Disposition') || '';
             const m = cd.match(/filename="([^"]+)"/);
-            const filename = m ? m[1] : `xiyu-letter-${Date.now()}.txt`;
+            const filename = m ? m[1] : `xiaobai-letter-${Date.now()}.txt`;
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url; a.download = filename;
@@ -2049,7 +2049,7 @@
         densityRow.classList.remove('hidden');
         const quotaEl = document.getElementById('proactive-quota');
         const densOpts = densityRow.querySelectorAll('.density-opt');
-        const T = (zh) => (window.XiyuI18n && window.XiyuI18n.t) ? window.XiyuI18n.t(zh, zh) : zh;
+        const T = (zh) => (window.XiaobaiI18n && window.XiaobaiI18n.t) ? window.XiaobaiI18n.t(zh, zh) : zh;
         // 🔴 副标：锚她节奏、非配额；既不鼓励多发，也不反向催你回（锚她自己不锚你的回应）；诚实（忙起来会少）。
         const COPY = {
           follow: '· 她按自己的节奏来 · 忙起来会少 · 想你了会多',
@@ -2072,7 +2072,7 @@
         }
         paintDensity(densCur);
         // 切语言时动态副标跟着翻（静态按钮文字由 i18n.js walkText 自己翻）
-        if (window.XiyuI18n && window.XiyuI18n.onChange) window.XiyuI18n.onChange(() => paintDensity(densCur));
+        if (window.XiaobaiI18n && window.XiaobaiI18n.onChange) window.XiaobaiI18n.onChange(() => paintDensity(densCur));
         // 供 off-ramp「调低到2条」同步 2 档选中态（避免下台阶后 UI 停在旧选中/旧副标）
         applyDensityRepaint = (t) => { densCur = densityFromTarget(t); paintDensity(densCur); };
         const DENSITY_TARGET = { follow: 4, less: 2 };   // 内部映射 4/2（沿用现值·零迁移·复用 proactive_daily_target 列）
@@ -2625,7 +2625,7 @@
     document.getElementById('btn-download-card').addEventListener('click', () => {
       const canvas = document.getElementById('cp-canvas');
       const a = document.createElement('a');
-      a.download = `xiyu-cp-${Date.now()}.png`;
+      a.download = `xiaobai-cp-${Date.now()}.png`;
       a.href = canvas.toDataURL('image/png');
       a.click();
     });
@@ -2633,7 +2633,7 @@
       const canvas = document.getElementById('cp-canvas');
       canvas.toBlob(async blob => {
         if (!blob) return;
-        const file = new File([blob], 'xiyu-cp.png', { type: 'image/png' });
+        const file = new File([blob], 'xiaobai-cp.png', { type: 'image/png' });
         if (navigator.share && navigator.canShare?.({ files: [file] })) {
           try {
             await navigator.share({ files: [file], title: '小白 · 记忆陪伴 · 我们的关系' });
@@ -2679,7 +2679,7 @@
       ctx.fillStyle = '#7F5539';
       const username = (summary && summary.name) || 'TA';
       // 这里 summary 实际是 companion summary，没有 username。改用 localStorage 拿
-      const me = JSON.parse(localStorage.getItem('xiyu_user') || '{}').username || '你';
+      const me = JSON.parse(localStorage.getItem('xiaobai_user') || '{}').username || '你';
       ctx.fillText(`${me}  ❤  ${companion.name}`, W / 2, 350);
 
       // 关系阶段大字
@@ -3212,7 +3212,7 @@
     function isCustom(id) { return id === 'openai-compatible'; }
 
     function tokenHeaders() {
-      const token = localStorage.getItem('xiyu_token') || '';
+      const token = localStorage.getItem('xiaobai_token') || '';
       return { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token };
     }
 

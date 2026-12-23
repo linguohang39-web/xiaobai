@@ -11,7 +11,7 @@
  *   排除——先把排除片段从文本中剥掉再匹配，比否定环视稳得多
  * - 安全模式默认开启，不提供 env 一键关闭；解除只能走 dashboard 显式年龄声明端点
  *
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 
 import { extractStructuredInfo } from './ai.mjs';

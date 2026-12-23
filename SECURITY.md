@@ -8,7 +8,7 @@
 
 ### 数据敏感性
 
-溪语 AI 不是普通的"配置型"开源软件。它本质是一个**陪伴关系记录器**，长期运行会
+小白 不是普通的"配置型"开源软件。它本质是一个**陪伴关系记录器**，长期运行会
 在 `data/bot.db` 里积累以下数据，每一类都比 SaaS 后台数据敏感得多：
 
 | 数据类型 | 表 | 敏感度 |
@@ -85,8 +85,8 @@ v1.9.11 提供 `/app/admin-user-profile.html`（admin 后台），可生成账�
 
 如果你发现安全漏洞，请通过下列任一方式报告：
 
-- **邮件**：通过本仓库 GitHub Issues 联系维护者（上游溪语 AI 的安全联系方式见其仓库）
-- **GitHub Security Advisories**：https://github.com/xiyuailove/xiyuai/security/advisories/new
+- **邮件**：通过本仓库 GitHub Issues 联系维护者
+- **GitHub Security Advisories**：https://github.com/linguohang39-web/xiaobai/security/advisories/new
 - 上述渠道不可用时，可在 GitHub 开 Issue，但**只描述影响**，不暴露可被利用的技术细节
 
 请**不要**在漏洞被审阅与修复前公开披露。
@@ -111,7 +111,7 @@ v1.9.11 提供 `/app/admin-user-profile.html`（admin 后台），可生成账�
 
 ### Data Sensitivity
 
-Xiyu AI is not a typical "config-only" open-source project. It is fundamentally
+Xiaobai is not a typical "config-only" open-source project. It is fundamentally
 a **companion relationship recorder**. Long-running deployments will accumulate
 the following data in `data/bot.db`, every category of which is far more sensitive
 than a typical SaaS backend:
@@ -203,7 +203,7 @@ The repo's root `.gitignore` already covers all of the above, but always check `
 If you find a security issue, please report it through one of the following channels:
 
 - **Email**: contact the maintainer via GitHub Issues of this repository
-- **GitHub Security Advisories**: https://github.com/xiyuailove/xiyuai/security/advisories/new
+- **GitHub Security Advisories**: https://github.com/linguohang39-web/xiaobai/security/advisories/new
 - If the above are unavailable, open a GitHub issue describing the impact only — do **not** include exploitable technical detail.
 
 Please **do not** publicly disclose vulnerabilities before they have been reviewed and patched.

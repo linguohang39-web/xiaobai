@@ -7,7 +7,7 @@
  *
  * 隐私：纯合成输入·零 DB·零真实数据。
  *
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 import {
   classifyValidity, extractFromMixedNoise, classifySafety, detectConflicts,

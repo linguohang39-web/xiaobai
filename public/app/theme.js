@@ -3,6 +3,6 @@
  * 保留此文件仅为兼容旧缓存页面引用；清掉历史主题偏好并锁定浅色。
  */
 (function () {
-  try { localStorage.removeItem('xiyu_theme'); } catch {}
+  try { localStorage.removeItem('xiaobai_theme'); } catch {}
   document.documentElement.setAttribute('data-theme', 'light');
 })();

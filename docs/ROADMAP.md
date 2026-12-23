@@ -1,4 +1,4 @@
-# 溪语 AI · Roadmap
+# 小白 · Roadmap
 
 ## P0 · Core Companion Experience — ✅ Baseline Complete (2026-05)
 

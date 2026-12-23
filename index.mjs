@@ -4,7 +4,7 @@
  * 为每个 active 微信账号开一个独立的 getUpdates 长轮询。
  * 启动时从 DB 加载，运行时通过 registerBotAccount() 动态加入。
  *
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 
 import 'dotenv/config';

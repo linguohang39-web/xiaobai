@@ -17,7 +17,7 @@
  * 用法: node scripts/check_summary_field_drift.mjs
  * Exit: 0 = 无漂移 / 1 = 有漂移
  *
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 
 import fs from 'node:fs';

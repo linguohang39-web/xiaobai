@@ -21,7 +21,7 @@
  * 返回格式：所有 provider 统一返回 { audio: Buffer, format: 'mp3' }
  * （后端调用方 voice_pipeline.mjs 负责再转 SILK）
  *
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 
 import { log } from '../logger.mjs';
@@ -222,7 +222,7 @@ async function azureSynthesize({ region, apiKey, voice_id, speed, text, signal }
       'Ocp-Apim-Subscription-Key': apiKey,
       'Content-Type': 'application/ssml+xml',
       'X-Microsoft-OutputFormat': 'audio-24khz-48kbitrate-mono-mp3',
-      'User-Agent': 'xiyu-ai',
+      'User-Agent': 'xiaobai',
     },
     body: ssml,
     signal,
@@ -242,7 +242,7 @@ async function doubaoSynthesize({ apiKey, appid, cluster, voice_id, speed, text,
   if (!cluster) throw new Error('[tts:doubao] TTS_DOUBAO_CLUSTER 未配置（一般填 volcano_tts）');
   const body = {
     app: { appid, token: apiKey, cluster },
-    user: { uid: 'xiyu-ai' },
+    user: { uid: 'xiaobai' },
     audio: {
       voice_type: voice_id,
       encoding: 'mp3',

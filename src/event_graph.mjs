@@ -4,7 +4,7 @@
  * SQLite-backed entity/relation graph for companion memory.
  * No Neo4j. Pure SQLite. First-pass rule-based extraction — no LLM needed.
  *
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 
 import { getDb } from './db.mjs';

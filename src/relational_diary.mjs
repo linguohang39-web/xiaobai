@@ -7,7 +7,7 @@
  *
  * 用户可编辑（覆盖正文）/ 软删（防 cron 重生）/ 导出 .txt。
  *
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 
 import { log } from './logger.mjs';

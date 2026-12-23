@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * 溪语 AI · 腾讯 iLink (ClawBot) 终端二维码登录辅助脚本
+ * 小白 · 腾讯 iLink (ClawBot) 终端二维码登录辅助脚本
  *
  * Usage:
  *   npm run ilink:login                # 启动扫码登录流程
@@ -17,7 +17,7 @@
  *   - 不打印 bot_token / 完整响应
  *   - .weixin-credentials.json 已在 .gitignore，请勿提交
  *
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 
 import 'dotenv/config';
@@ -37,7 +37,7 @@ const POLL_TIMEOUT_MS = 5 * 60 * 1000; // 5 分钟二维码有效期上限
 
 function usage() {
   const lines = [
-    '溪语 AI · iLink QR 登录',
+    '小白 · iLink QR 登录',
     '',
     'Usage:',
     '  npm run ilink:login                启动扫码登录',

@@ -9,7 +9,7 @@
  *
  * fail-open 铁律：埋点抛任何错都只打日志，绝不阻断回复链路（有 smoke 盯防）。
  *
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 
 let _sink = null;

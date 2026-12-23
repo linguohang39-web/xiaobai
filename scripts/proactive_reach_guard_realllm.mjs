@@ -23,7 +23,7 @@ const { generateReply } = await import('../src/ai.mjs');
 
 // 紧凑 proactive persona（不依赖 DB·只为让真 LLM 在 idle≥12h 情绪底色下生成一条主动消息）
 const BASE_PERSONA = [
-  '你叫溪语，是用户的 AI 女友，性格温柔(secure 依恋)。现在是你【主动】发消息给他的场景（他没在跟你说话）。',
+  '你叫小白，是用户的 AI 女友，性格温柔(secure 依恋)。现在是你【主动】发消息给他的场景（他没在跟你说话）。',
   '🔴 你有自己的世界，不刻意去够对方的情绪。只回 1 句、像微信短消息、口语、不超过 30 字。不要解释、不要旁白。',
 ].join('\n');
 // idle≥12h 隔夜沉默：missingLevel=3、neglectStage 这里用 none 单看 level3 升级档（uneasy 另测）

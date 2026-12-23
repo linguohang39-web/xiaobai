@@ -11,7 +11,7 @@
  * 真正的措辞组合（idx→专业/职业、按 live life_identity 自适应）在 companion.mjs（零依赖纯函数）内联，
  * 故「专业池/职业池」只活在 companion.mjs；本模块不持有，杜绝词表双源。
  *
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 
 export function isLifeFoundationOn() {

@@ -2,7 +2,7 @@
 
 This file is the concatenated, plain-text form of the project's bilingual documentation.
 Source files: README.md, ACKNOWLEDGMENTS.md, SECURITY.md
-Repository:   https://github.com/xiyuailove/xiyuai
+Repository:   https://github.com/linguohang39-web/xiaobai
 License:      MIT
 Generated:    2026-05-28T10:23:42Z
 
@@ -21,9 +21,9 @@ FILE: README.md
 [![Node](https://img.shields.io/badge/Node.js-%E2%89%A520-339933.svg?logo=node.js&logoColor=white)](https://nodejs.org)
 [![Status: Experimental](https://img.shields.io/badge/Status-Experimental-orange.svg)](#-known-limitations)
 [![Providers](https://img.shields.io/badge/AI%20Providers-9%20chat%20%E2%80%A2%205%20image%20%E2%80%A2%205%20vision-blueviolet.svg)](#-multi-provider-ai-support)
-[![Docker](https://img.shields.io/badge/Docker-GHCR-2496ED.svg?logo=docker&logoColor=white)](https://github.com/xiyuailove/xiyuai/pkgs/container/xiyu-ai)
+[![Docker](https://img.shields.io/badge/Docker-GHCR-2496ED.svg?logo=docker&logoColor=white)](https://github.com/linguohang39-web/xiaobai/pkgs/container/xiaobai)
 
-[中文说明](#中文说明) · [English](#english) · [GitHub Issues](https://github.com/xiyuailove/xiyuai/issues)
+[中文说明](#中文说明) · [English](#english) · [GitHub Issues](https://github.com/linguohang39-web/xiaobai/issues)
 
 </div>
 
@@ -109,8 +109,8 @@ FILE: README.md
 #### 🅰️ 路径 A — 本地裸跑（推荐入门，3 分钟）
 
 ```bash
-git clone https://github.com/xiyuailove/xiyuai.git
-cd xiyu-ai
+git clone https://github.com/linguohang39-web/xiaobai.git
+cd xiaobai
 npm install        # Node ≥ 20
 npm run setup      # 交互式：选 chat provider、粘贴 API key、自动写 .env
 npm start
@@ -122,8 +122,8 @@ npm start
 #### 🅱️ 路径 B — Docker Compose（推荐生产 / 不想装 Node）
 
 ```bash
-git clone https://github.com/xiyuailove/xiyuai.git
-cd xiyu-ai
+git clone https://github.com/linguohang39-web/xiaobai.git
+cd xiaobai
 cp .env.example .env                # 编辑 .env：至少填 CHAT_PROVIDER + 对应 *_API_KEY
 docker compose up -d
 # 打开 http://localhost:3000
@@ -132,17 +132,17 @@ docker compose up -d
 - SQLite 数据库走 `./data` volume，重启不丢
 - `restart: unless-stopped` 已经写在 compose 里；不需要额外 systemd
 - 自定义端口：`HOST_PORT=8080 docker compose up -d`
-- 看日志：`docker compose logs -f xiyu-ai`
+- 看日志：`docker compose logs -f xiaobai`
 
 #### 🅲 路径 C — 一行 `docker run`（试一下，不克隆代码）
 
 ```bash
-docker run -d --name xiyu-ai \
+docker run -d --name xiaobai \
   -p 3000:3000 \
   -e CHAT_PROVIDER=deepseek \
   -e DEEPSEEK_API_KEY=your_deepseek_api_key_here \
-  -v xiyu-data:/app/data \
-  ghcr.io/xiyuailove/xiyuai:latest
+  -v xiaobai-data:/app/data \
+  ghcr.io/linguohang39-web/xiaobai:latest
 # 打开 http://localhost:3000
 ```
 
@@ -379,12 +379,12 @@ CHAT_MODEL=claude-sonnet-4-6
 
 - SQLite 默认存在 `data/bot.db`，含**聊天历史、长期记忆、用户画像**。**自托管时这些数据完全在你机器上**；备份时记得加密或限定访问
 - 对话历史默认保留 60 天（`runHourlyCleanup`），可按需调整；删账号会清空对应 companion 全部数据
-- 涉及未成年人 / 心理高风险用户场景请额外谨慎，见 [Issue #3 safety tracker](https://github.com/xiyuailove/xiyuai/issues/3)
+- 涉及未成年人 / 心理高风险用户场景请额外谨慎，见 [Issue #3 safety tracker](https://github.com/linguohang39-web/xiaobai/issues/3)
 
 #### 报告安全问题
 
 - 邮箱：`见官网首页「联系我们」区`
-- GitHub Security Advisories：https://github.com/xiyuailove/xiyuai/security/advisories/new
+- GitHub Security Advisories：https://github.com/linguohang39-web/xiaobai/security/advisories/new
 - 详细见 [SECURITY.md](./SECURITY.md)
 
 ---
@@ -467,13 +467,13 @@ CHAT_MODEL=claude-sonnet-4-6
 
 | 文件 | 用途 |
 |---|---|
-| [`deploy/xiyu-ai.service`](./deploy/xiyu-ai.service) | systemd unit（已带安全加固：`NoNewPrivileges` / `PrivateTmp` / `ProtectSystem` / `ReadWritePaths`）|
+| [`deploy/xiaobai.service`](./deploy/xiaobai.service) | systemd unit（已带安全加固：`NoNewPrivileges` / `PrivateTmp` / `ProtectSystem` / `ReadWritePaths`）|
 | [`deploy/nginx.conf.example`](./deploy/nginx.conf.example) | nginx 反代示例（HTTPS + HSTS + 长轮询超时 + AI 爬虫友好路由）|
 | [`deploy/README.md`](./deploy/README.md) | 从 `git clone` → 上线的 step-by-step 走查 |
 
 走 Docker 路径时，`compose.yml` 已自带 `restart: unless-stopped`，systemd 不必要；nginx 模板继续适用于宿主机做 TLS 终结。
 
-更完整的部署 walkthrough（备份策略 / 监控接入 / 多实例 / 日志切割）跟踪 [Issue #5](https://github.com/xiyuailove/xiyuai/issues/5)。
+更完整的部署 walkthrough（备份策略 / 监控接入 / 多实例 / 日志切割）跟踪 [Issue #5](https://github.com/linguohang39-web/xiaobai/issues/5)。
 
 ---
 
@@ -481,20 +481,20 @@ CHAT_MODEL=claude-sonnet-4-6
 
 | 限制 | 跟踪 |
 |---|---|
-| TTS 语音回复未实现（`voice_reply_enabled` 是占位） | [#4](https://github.com/xiyuailove/xiyuai/issues/4) |
+| TTS 语音回复未实现（`voice_reply_enabled` 是占位） | [#4](https://github.com/linguohang39-web/xiaobai/issues/4) |
 | 讯飞 / 腾讯云 ASR provider 仅占位 | — |
-| 消息去重目前是进程内 Set，重启可能短暂重复 | [#1](https://github.com/xiyuailove/xiyuai/issues/1) |
-| SQLite 备份 / 恢复脚本不完整 | [#2](https://github.com/xiyuailove/xiyuai/issues/2) |
-| 缺少危机 / 未成年人安全审核层 | [#3](https://github.com/xiyuailove/xiyuai/issues/3) |
-| 生产部署指南未完善 | [#5](https://github.com/xiyuailove/xiyuai/issues/5) |
+| 消息去重目前是进程内 Set，重启可能短暂重复 | [#1](https://github.com/linguohang39-web/xiaobai/issues/1) |
+| SQLite 备份 / 恢复脚本不完整 | [#2](https://github.com/linguohang39-web/xiaobai/issues/2) |
+| 缺少危机 / 未成年人安全审核层 | [#3](https://github.com/linguohang39-web/xiaobai/issues/3) |
+| 生产部署指南未完善 | [#5](https://github.com/linguohang39-web/xiaobai/issues/5) |
 | 微信对接依赖腾讯 iLink / ClawBot 准入 | — |
 
 ---
 
 ### 🤝 贡献 & 路线图
 
-- 🐛 找到 bug → 提 [Issue](https://github.com/xiyuailove/xiyuai/issues/new)
-- 💡 路线图 → 见 [Issues](https://github.com/xiyuailove/xiyuai/issues)（带 `enhancement` / `help wanted` / `good first issue` 标签的最适合上手）
+- 🐛 找到 bug → 提 [Issue](https://github.com/linguohang39-web/xiaobai/issues/new)
+- 💡 路线图 → 见 [Issues](https://github.com/linguohang39-web/xiaobai/issues)（带 `enhancement` / `help wanted` / `good first issue` 标签的最适合上手）
 - 🛠️ 想直接贡献代码：fork → PR；保持改动小而聚焦，附带说明动机
 - 致谢见 [ACKNOWLEDGMENTS.md](./ACKNOWLEDGMENTS.md)
 
@@ -503,14 +503,14 @@ CHAT_MODEL=claude-sonnet-4-6
 ### 📬 联系方式
 
 如需反馈问题、安全报告或项目交流，可以通过：
-- GitHub Issues: https://github.com/xiyuailove/xiyuai/issues
+- GitHub Issues: https://github.com/linguohang39-web/xiaobai/issues
 - Email: 见官网首页「联系我们」区
 
 ---
 
 ### 📄 许可证
 
-[MIT](./LICENSE) © 2026 溪语 AI Contributors
+[MIT](./LICENSE) © 2026 Xiaobai Contributors
 
 ---
 
@@ -594,8 +594,8 @@ CHAT_MODEL=claude-sonnet-4-6
 #### 🅰️ Path A — Local (recommended for first try, 3 min)
 
 ```bash
-git clone https://github.com/xiyuailove/xiyuai.git
-cd xiyu-ai
+git clone https://github.com/linguohang39-web/xiaobai.git
+cd xiaobai
 npm install        # Node ≥ 20
 npm run setup      # Interactive: pick provider, paste API key, .env written for you
 npm start
@@ -607,8 +607,8 @@ npm start
 #### 🅱️ Path B — Docker Compose (recommended for self-hosting)
 
 ```bash
-git clone https://github.com/xiyuailove/xiyuai.git
-cd xiyu-ai
+git clone https://github.com/linguohang39-web/xiaobai.git
+cd xiaobai
 cp .env.example .env                # edit .env: set CHAT_PROVIDER + matching *_API_KEY
 docker compose up -d
 # Open http://localhost:3000
@@ -617,17 +617,17 @@ docker compose up -d
 - SQLite database lives in the `./data` volume — survives restarts.
 - `restart: unless-stopped` is already set in compose; no systemd needed.
 - Custom port: `HOST_PORT=8080 docker compose up -d`
-- Logs: `docker compose logs -f xiyu-ai`
+- Logs: `docker compose logs -f xiaobai`
 
 #### 🅲 Path C — One-line `docker run` (try without cloning)
 
 ```bash
-docker run -d --name xiyu-ai \
+docker run -d --name xiaobai \
   -p 3000:3000 \
   -e CHAT_PROVIDER=deepseek \
   -e DEEPSEEK_API_KEY=your_deepseek_api_key_here \
-  -v xiyu-data:/app/data \
-  ghcr.io/xiyuailove/xiyuai:latest
+  -v xiaobai-data:/app/data \
+  ghcr.io/linguohang39-web/xiaobai:latest
 # Open http://localhost:3000
 ```
 
@@ -859,12 +859,12 @@ The repository ships **only the sticker loading and tag-matching code** — **no
 
 - SQLite lives at `data/bot.db` and holds **chat history, long-term memory, and user profiles**. When self-hosting, this data stays entirely on your machine — encrypt or restrict access to your backups.
 - Chat history is retained for 60 days by default (`runHourlyCleanup`) and can be adjusted. Account deletion wipes the corresponding companion's data.
-- Be especially careful with minor-safety and crisis scenarios — see [Issue #3 safety tracker](https://github.com/xiyuailove/xiyuai/issues/3).
+- Be especially careful with minor-safety and crisis scenarios — see [Issue #3 safety tracker](https://github.com/linguohang39-web/xiaobai/issues/3).
 
 #### Reporting security issues
 
 - Email: `见官网首页「联系我们」区`
-- GitHub Security Advisories: https://github.com/xiyuailove/xiyuai/security/advisories/new
+- GitHub Security Advisories: https://github.com/linguohang39-web/xiaobai/security/advisories/new
 - Full policy in [SECURITY.md](./SECURITY.md)
 
 ---
@@ -947,13 +947,13 @@ The `deploy/` directory ships drop-in templates:
 
 | File | Purpose |
 |---|---|
-| [`deploy/xiyu-ai.service`](./deploy/xiyu-ai.service) | systemd unit (hardened: `NoNewPrivileges` / `PrivateTmp` / `ProtectSystem` / `ReadWritePaths`) |
+| [`deploy/xiaobai.service`](./deploy/xiaobai.service) | systemd unit (hardened: `NoNewPrivileges` / `PrivateTmp` / `ProtectSystem` / `ReadWritePaths`) |
 | [`deploy/nginx.conf.example`](./deploy/nginx.conf.example) | nginx reverse proxy (HTTPS, HSTS, long-poll timeouts, AI-crawler-friendly routes) |
 | [`deploy/README.md`](./deploy/README.md) | Step-by-step from `git clone` → live VPS |
 
 For the Docker path, `compose.yml` already sets `restart: unless-stopped`, so systemd is unnecessary; the nginx template is still useful for host-side TLS termination.
 
-A fuller deployment walkthrough (backup strategy, monitoring, multi-instance, log rotation) is tracked in [Issue #5](https://github.com/xiyuailove/xiyuai/issues/5).
+A fuller deployment walkthrough (backup strategy, monitoring, multi-instance, log rotation) is tracked in [Issue #5](https://github.com/linguohang39-web/xiaobai/issues/5).
 
 ---
 
@@ -961,20 +961,20 @@ A fuller deployment walkthrough (backup strategy, monitoring, multi-instance, lo
 
 | Limitation | Tracker |
 |---|---|
-| TTS voice reply not implemented (`voice_reply_enabled` is a stub) | [#4](https://github.com/xiyuailove/xiyuai/issues/4) |
+| TTS voice reply not implemented (`voice_reply_enabled` is a stub) | [#4](https://github.com/linguohang39-web/xiaobai/issues/4) |
 | Xunfei / Tencent Cloud ASR providers are stubs | — |
-| Message deduplication is currently in-process; may briefly repeat after a restart | [#1](https://github.com/xiyuailove/xiyuai/issues/1) |
-| Automated SQLite backup/recovery script incomplete | [#2](https://github.com/xiyuailove/xiyuai/issues/2) |
-| No dedicated crisis / minor-safety moderation layer | [#3](https://github.com/xiyuailove/xiyuai/issues/3) |
-| Production deployment guide is in progress | [#5](https://github.com/xiyuailove/xiyuai/issues/5) |
+| Message deduplication is currently in-process; may briefly repeat after a restart | [#1](https://github.com/linguohang39-web/xiaobai/issues/1) |
+| Automated SQLite backup/recovery script incomplete | [#2](https://github.com/linguohang39-web/xiaobai/issues/2) |
+| No dedicated crisis / minor-safety moderation layer | [#3](https://github.com/linguohang39-web/xiaobai/issues/3) |
+| Production deployment guide is in progress | [#5](https://github.com/linguohang39-web/xiaobai/issues/5) |
 | WeChat integration requires Tencent iLink / ClawBot approval | — |
 
 ---
 
 ### 🤝 Contributing & Roadmap
 
-- 🐛 Found a bug → open an [Issue](https://github.com/xiyuailove/xiyuai/issues/new)
-- 💡 Roadmap → browse [Issues](https://github.com/xiyuailove/xiyuai/issues); `good first issue` and `help wanted` labels are easiest to pick up
+- 🐛 Found a bug → open an [Issue](https://github.com/linguohang39-web/xiaobai/issues/new)
+- 💡 Roadmap → browse [Issues](https://github.com/linguohang39-web/xiaobai/issues); `good first issue` and `help wanted` labels are easiest to pick up
 - 🛠️ Want to contribute code → fork → PR; keep diffs small and focused, include a short rationale
 - Credits in [ACKNOWLEDGMENTS.md](./ACKNOWLEDGMENTS.md)
 
@@ -983,14 +983,14 @@ A fuller deployment walkthrough (backup strategy, monitoring, multi-instance, lo
 ### 📬 Contact
 
 For feedback, security reports, or project discussion:
-- GitHub Issues: https://github.com/xiyuailove/xiyuai/issues
+- GitHub Issues: https://github.com/linguohang39-web/xiaobai/issues
 - Email: 见官网首页「联系我们」区
 
 ---
 
 ### 📄 License
 
-[MIT](./LICENSE) © 2026 Xiyu AI Contributors
+[MIT](./LICENSE) © 2026 Xiaobai Contributors
 
 
 ===============================================================================
@@ -1183,7 +1183,7 @@ FILE: SECURITY.md
 如果你发现安全漏洞，请通过下列任一方式报告：
 
 - **邮件**：见官网首页「联系我们」区
-- **GitHub Security Advisories**：https://github.com/xiyuailove/xiyuai/security/advisories/new
+- **GitHub Security Advisories**：https://github.com/linguohang39-web/xiaobai/security/advisories/new
 - 上述渠道不可用时，可在 GitHub 开 Issue，但**只描述影响**，不暴露可被利用的技术细节
 
 请**不要**在漏洞被审阅与修复前公开披露。
@@ -1227,7 +1227,7 @@ The repo's root `.gitignore` already covers all of the above, but always check `
 If you find a security issue, please report it through one of the following channels:
 
 - **Email**: 见官网首页「联系我们」区
-- **GitHub Security Advisories**: https://github.com/xiyuailove/xiyuai/security/advisories/new
+- **GitHub Security Advisories**: https://github.com/linguohang39-web/xiaobai/security/advisories/new
 - If the above are unavailable, open a GitHub issue describing the impact only — do **not** include exploitable technical detail.
 
 Please **do not** publicly disclose vulnerabilities before they have been reviewed and patched.

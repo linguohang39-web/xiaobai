@@ -8,7 +8,7 @@
  *   不含 arc 状态量；轻蔑(contempt)不在枚举（结构排除）；危机链零触碰。
  *
  * 数学内核已 scratchpad 预研 10/10（三段半衰/慢层 cap/怒退悲显/同源加速/单调性）。
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 
 // ─── env 参数族（E0c §4·全 dogfood 校准·保守侧 D4 §1）───────────────────────────

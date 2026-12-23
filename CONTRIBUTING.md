@@ -1,10 +1,10 @@
-# 为溪语 AI 做贡献
+# 为小白 做贡献
 
 谢谢你愿意花时间。这份文档 3 分钟读完，照着做 PR 基本一次过。
 
 ## 从哪开始
 
-- 不知道做什么：看带 [`good first issue`](https://github.com/xiyuailove/xiyuai/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) 或 [`help wanted`](https://github.com/xiyuailove/xiyuai/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22) 标签的 issue
+- 不知道做什么：看带 [`good first issue`](https://github.com/linguohang39-web/xiaobai/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) 或 [`help wanted`](https://github.com/linguohang39-web/xiaobai/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22) 标签的 issue
 - 想做大改动：先开 issue 讨论，避免方向不对白写
 - 报 bug / 提功能：用 issue 模板，信息越具体越快被处理
 - 安全漏洞：**不要开公开 issue**，走 [SECURITY.md](./SECURITY.md)
@@ -12,8 +12,8 @@
 ## 开发环境
 
 ```bash
-git clone https://github.com/xiyuailove/xiyuai.git
-cd xiyu-ai
+git clone https://github.com/linguohang39-web/xiaobai.git
+cd xiaobai
 npm install        # Node ≥ 20，better-sqlite3 需要编译工具链
 npm run setup      # 生成最小 .env + 预检
 npm start          # http://localhost:3000

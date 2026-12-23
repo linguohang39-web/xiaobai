@@ -23,7 +23,7 @@
  * （不依赖 bot 自身回复链路）；ADMIN_ALERT_EMAIL 未配置时仅 CRITICAL 日志 + 显式 WARN。
  * 全链 fail-open：心跳自身任何异常只打 warn（错误签名段会抓到它——闭环）。
  *
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 
 import { getDb, getAppSetting, setAppSetting } from './db.mjs';
@@ -152,7 +152,7 @@ export async function emitDeadmanAlert({ active = 0, strikes = STRIKES_TO_ALERT,
     const id = await sendAlert(to, 'proactive 疑似静默断供',
       `${cause}，已连续 ${strikes} 个检查周期。\n\n`
       + `这与 #263 事故形态一致（错误被 catch 吞掉、进程不崩、health 正常）。\n`
-      + `请查服务日志（systemd：journalctl -u xiyu-ai；Docker：docker compose logs）+ 跑 npm run arc:digest（容器内跑等价命令）看 proactive 健康段/错误签名段。\n\n`
+      + `请查服务日志（systemd：journalctl -u xiaobai；Docker：docker compose logs）+ 跑 npm run arc:digest（容器内跑等价命令）看 proactive 健康段/错误签名段。\n\n`
       + `本告警纯报警零自愈：未做任何重启/配置变更。检查时间：${now.toISOString()}`);
     setAppSetting(LAST_ALERT_KEY, String(now.getTime()));
     if (id) log('info', `[Deadman] 告警邮件已发出 通道=ops(sendOpsAlertEmail) message-id=${id}`);

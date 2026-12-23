@@ -102,7 +102,7 @@ console.log('── ⑤ 接线：runArcSignalTick 未道歉冲突 directive 不�
 {
   const db = getDb(); db.pragma('foreign_keys = OFF');
   const mk = (id) => {
-    db.prepare("INSERT INTO companions (id, user_id, bot_id, name, attachment_style, safe_mode) VALUES (?, 1, 'b', '溪语', 'secure', 0)").run(id);
+    db.prepare("INSERT INTO companions (id, user_id, bot_id, name, attachment_style, safe_mode) VALUES (?, 1, 'b', '小白', 'secure', 0)").run(id);
     upsertPreference({ companionId: id, type: 'taboo', target: '前任', intensity: 5 });
     return { id, user_id: 1, bot_id: 'b', attachment_style: 'secure', safe_mode: 0, last_user_reply_at: new Date(T0).toISOString(), wechat_user_id: null };
   };

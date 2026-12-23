@@ -16,7 +16,7 @@ const REAL = process.argv.includes('--real-llm');
 const hasKey = !!(process.env.DEEPSEEK_API_KEY || process.env.OPENAI_API_KEY || process.env.DASHSCOPE_API_KEY);
 const { buildSystemPrompt } = await import('../src/companion.mjs');
 
-const NAME = '小鹿';   // 合成名·非"溪语"
+const NAME = '小鹿';   // 合成名·非"小白"
 const baseC = () => ({ name: NAME, age: 26, role_title: '女友', persona_prompt: '腹黑，有点毒舌，其实很在乎你', relationship_stage: '信赖', affection_level: 80, call_user_as: '阿哲', use_emoji_level: 4 });
 
 // ⑥ 新(软化·当前生产) → 旧(硬否认·红基线) 三句对(post-interpolation)。

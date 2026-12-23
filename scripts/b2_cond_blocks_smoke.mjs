@@ -6,7 +6,7 @@
  *   canary C1 探针与触发共用它(防两张皮)。⑤a 照片：常驻60字底线 + 索图轮 PHOTO_COND(bot 复用 photoIntent)。
  * 🔴 坏版本验红：①RE_IDENT_PROBE 删/坏→探针→'none'→IDENT_COND 不注入(红)；②误伤既有 intent(rp/mistaken_id 被抢)→红。
  * 🔴 DB_PATH 硬闸。跑：DB_PATH=/tmp/b2c.db node scripts/b2_cond_blocks_smoke.mjs
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 if (process.env.DB_PATH && !process.env.DB_PATH.startsWith('/tmp/')) { console.error('🔴 DB_PATH 须 /tmp'); process.exit(2); }
 process.env.DB_PATH = process.env.DB_PATH || `/tmp/b2c_${process.pid}.db`;

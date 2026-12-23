@@ -10,7 +10,7 @@
  *   - 仍然写 companion_conversation_turns 让记忆系统正常工作
  *   - postProcess 仍然异步执行（好感度 + 心情 + 记忆提取 + 画像更新）
  *
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 
 import { log } from './logger.mjs';

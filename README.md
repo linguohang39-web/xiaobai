@@ -1,10 +1,11 @@
 # 小白 · 记忆陪伴 · Xiaobai
 
+**简体中文** | [English](README.en.md)
+
 [![License: MIT](https://img.shields.io/badge/License-MIT-B08968.svg)](./LICENSE)
 
 **AI 情感陪伴与数字记忆。** 一只叼着爱心信封的白色小狗「小白」，住在你的微信和网页里：记得你说过的事，有自己的生活作息和情绪，会主动找你聊天。
 
-> 本项目基于开源的 [溪语 AI（xiyuailove/xiyuai）](https://github.com/xiyuailove/xiyuai)（MIT 协议）深度改造，保留了原项目的记忆遗忘曲线、情绪引擎与合规框架，并重做了品牌、伙伴系统与产品形态。原作者版权声明见 [LICENSE](./LICENSE)，致谢见 [ACKNOWLEDGMENTS.md](./ACKNOWLEDGMENTS.md)。
 
 ---
 
@@ -64,5 +65,4 @@ npm start              # 默认 http://localhost:3000
 
 ## 致谢与协议
 
-- 底座：[溪语 AI](https://github.com/xiyuailove/xiyuai)（MIT），记忆、情绪与合规框架源于该项目。
 - 本项目以 MIT 协议发布，见 [LICENSE](./LICENSE)；第三方依赖与资源致谢见 [ACKNOWLEDGMENTS.md](./ACKNOWLEDGMENTS.md)。

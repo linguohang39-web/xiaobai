@@ -14,7 +14,7 @@
  *
  * 失败语义：抛 Error 让 caller 决定降级（不在这里 fallback 到文本）。
  *
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 
 import path from 'node:path';
@@ -55,7 +55,7 @@ function probeDurationSeconds(filePath) {
 }
 
 function tmpPath(ext) {
-  const name = `xiyu-voice-${Date.now()}-${randomBytes(4).toString('hex')}.${ext}`;
+  const name = `xiaobai-voice-${Date.now()}-${randomBytes(4).toString('hex')}.${ext}`;
   return path.join(os.tmpdir(), name);
 }
 

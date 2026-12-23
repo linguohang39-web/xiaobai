@@ -12,7 +12,7 @@
  *                gap=15/10 下 25min>阈值 → 断开 → 0 个 ≥2h。
  *   C 中断：两簇各 10min·中间 40min 断——任何 gap 下都无 ≥2h。
  *
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 import Database from 'better-sqlite3';
 import { execFileSync } from 'node:child_process';

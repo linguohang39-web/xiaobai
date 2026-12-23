@@ -7,7 +7,7 @@
  *
  * 这是最低线兜底。生产环境建议接阿里云/腾讯云内容安全 API 替换 isViolating。
   *
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 
 import { log } from './logger.mjs';
@@ -85,7 +85,7 @@ export function scrubPersonaLeak(reply, name = '') {
   let hit = PERSONA_LEAK_MARKERS.some(mk => reply.includes(mk));
   if (!hit && name) {
     const n = escapeReg(String(name));
-    // "你叫溪语，今年22岁" —— 她绝不会这样自述（自述是"我叫"），出现即泄露
+    // "你叫小白，今年22岁" —— 她绝不会这样自述（自述是"我叫"），出现即泄露
     if (new RegExp(`你叫\\s*${n}[，,、\\s]*今年`).test(reply) || t.startsWith(`你叫${name}`)) hit = true;
   }
   if (hit) { log('warn', '[Moderation] persona leak scrubbed'); return LEAK_DEFLECT; }

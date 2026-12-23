@@ -6,7 +6,7 @@
  *   由变体自带的通用引用承载（"他刚才那句话"），具体外部事件（小禾/书名）属未接线世界事件域·不在本批。
  * 🔴 判据（E4 §0）：hint 让她"在说自己的心情"非"系统播报"；平静(<floor) → 零 hint（engine_calmed 不注入·"平静不需要宣布"）。
  * 🔴 铁线：本模块零沉默量读取（只读引擎脉冲强度）；冲突域 hint 一律带 REDLINE_FOOTER。
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 import { EMO_NEGATIVE, decayEmotionIntensity, EMOTION_HINT_FLOOR } from './emotion_engine.mjs';
 import { REDLINE_FOOTER } from './relationship_arc.mjs';

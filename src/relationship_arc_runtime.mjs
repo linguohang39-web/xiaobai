@@ -7,7 +7,7 @@
  *   3. getArcProactivePolicy —— proactive 降频 / 禁 kind / olive_branch 台阶消息
  *   4. 事件 resolved/stale 入长期记忆（她能说出"上次你就说过不查岗"）
  *
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 
 import {

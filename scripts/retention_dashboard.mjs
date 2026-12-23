@@ -11,7 +11,7 @@
  *       EXCLUDE=acc1,acc2 node scripts/retention_dashboard.mjs   # 排除测试号(逗号分隔·默认空)
  *
  * 🔴 红线：纯只读分析工具·零改动生产行为·绝不把留存指标接进她的行为（见 README 反操纵红线）。
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 import Database from 'better-sqlite3';
 
@@ -50,7 +50,7 @@ const active1d = rows.filter(r => ts(r.lastReply) && NOW - ts(r.lastReply) < DAY
 const active7d = rows.filter(r => ts(r.lastReply) && NOW - ts(r.lastReply) < 7 * DAY).length;
 const new7d = rows.filter(r => ts(r.created) && NOW - ts(r.created) < 7 * DAY).length;
 
-console.log(`\n═══════ 溪语 AI 运营看板 ═══════`);
+console.log(`\n═══════ 小白 运营看板 ═══════`);
 console.log(`DB=${DB_PATH}  排除测试号=[${EXCLUDE.join(',')}]  生成于 ${new Date().toISOString().slice(0, 16)}Z\n`);
 console.log(`▌ 用户`);
 console.log(`  真实账号 ${totalAcc} · 活跃微信绑定 ${bound} · 今日活跃 ${active1d} · 7日活跃 ${active7d} · 7日新增 ${new7d}`);

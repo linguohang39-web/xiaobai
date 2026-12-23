@@ -1,7 +1,7 @@
 /**
  * SQLite 数据访问层（全部操作 + schema 迁移）
  *
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 
 import Database from 'better-sqlite3';
@@ -20,7 +20,7 @@ import { LEGACY_STAGE_MAP, normalizeStage, STAGES } from './stages.mjs';   // �
 
 const DB_PATH = process.env.DB_PATH || path.resolve(process.cwd(), 'data/bot.db');
 // 默认人设名（散落硬编码单源化·可 env 覆写做白标）。schema DEFAULT 仅兜底，createCompanion 均显式传入。
-export const DEFAULT_COMPANION_NAME = process.env.DEFAULT_COMPANION_NAME || '溪语';
+export const DEFAULT_COMPANION_NAME = process.env.DEFAULT_COMPANION_NAME || '小白';
 // 确保 data 目录存在
 try { fs.mkdirSync(path.dirname(DB_PATH), { recursive: true }); } catch {}
 

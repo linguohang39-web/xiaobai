@@ -28,9 +28,9 @@ db.pragma('foreign_keys = OFF');
 const FICTION = '她总在转角处等我';   // 06-12 生产实锤的虚构书名
 const COMP_ID = 9300;
 db.prepare(`INSERT INTO companions (id, user_id, bot_id, name, age, relationship_stage, affection_level, hobbies)
-            VALUES (?, 1, 'sandbox', '溪语', 21, '恋人', 72, ?)`).run(COMP_ID, JSON.stringify(['阅读', '看剧']));
+            VALUES (?, 1, 'sandbox', '小白', 21, '恋人', 72, ?)`).run(COMP_ID, JSON.stringify(['阅读', '看剧']));
 const companion = {
-  id: COMP_ID, user_id: 1, bot_id: 'sandbox', name: '溪语', age: 21,
+  id: COMP_ID, user_id: 1, bot_id: 'sandbox', name: '小白', age: 21,
   relationship_stage: '信赖', affection_level: 72, safe_mode: 0,
   hobbies: ['阅读', '看剧'], current_scene: '在家', temperature: 0.8, max_tokens: 320, top_p: 0.95,
 };

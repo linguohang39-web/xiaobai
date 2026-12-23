@@ -8,7 +8,7 @@
  *  ⑧Step1 只用 B 表零 memories 写入 ⑨🔴不碰 冻结存量未成年(age<18 排除) ⑩独立通道不并 emotionHint + 灰度闸默认关零变更
  *
  * 跑：DB_PATH=/tmp/sc.db node scripts/social_circle_smoke.mjs
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 if (process.env.DB_PATH && !process.env.DB_PATH.startsWith('/tmp/')) {
   console.error('🔴 拒绝运行：DB_PATH 非 /tmp。设 DB_PATH=/tmp/sc.db'); process.exit(2);

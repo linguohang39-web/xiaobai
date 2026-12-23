@@ -8,7 +8,7 @@
  *   recentTurns: [ {role, content, topic, created_at} ]    // 最近几轮对话
  * }
   *
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 
 // v1.22 persona_prompt 注入硬化灰度闸（PERSONA_PROMPT_HARDEN·默认 false=旧 prompt 字节一致=零变更先验）。

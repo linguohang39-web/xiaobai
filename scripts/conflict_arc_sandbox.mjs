@@ -26,7 +26,7 @@ db.pragma('foreign_keys = OFF');
 const ONLY = Number(process.argv[2]) || 0;
 let cidSeq = 9100;
 
-function makeCompanion({ name = '溪语', style = 'secure' } = {}) {
+function makeCompanion({ name = '小白', style = 'secure' } = {}) {
   const id = ++cidSeq;
   db.prepare(`INSERT INTO companions (id, user_id, bot_id, name, age, attachment_style, relationship_stage, affection_level)
               VALUES (?, 1, 'sandbox', ?, 21, ?, '恋人', 70)`).run(id, name, style);

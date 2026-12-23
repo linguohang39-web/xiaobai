@@ -9,7 +9,7 @@ import {
   sanitizePhotoPrompt,
 } from '../src/photo_planner.mjs';
 
-const companion = { id: 999999, name: '溪语', wechat_user_id: 'test-user', current_scene: '在桌边写东西' };
+const companion = { id: 999999, name: '小白', wechat_user_id: 'test-user', current_scene: '在桌边写东西' };
 
 const approved = await planPhotoMessage({
   companion,

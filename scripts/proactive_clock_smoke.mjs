@@ -17,7 +17,7 @@
  *   （不假设服务器=沪时区）。🔴 绝不用 `new Date(Y,M,D,h)`（本地时区构造）——那会假设服务器=沪，
  *   UTC runner 上被 shanghaiHM +8 读成别的小时→时段断言全错（2026-07-06 UTC CI 暴露·本地 CST 掩盖）。
  *
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 import * as clock from '../src/clock.mjs';
 import { shouldBackoffProactive, computeTimeBaseScore } from '../src/proactive_engine.mjs';

@@ -12,7 +12,7 @@
  *   asr:       gemini / openai / qwen / xunfei / tencent
  *   embedding: gemini / openai / zhipu / qwen
  *
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 
 import { log } from './logger.mjs';

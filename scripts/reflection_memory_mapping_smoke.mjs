@@ -10,7 +10,7 @@ import os from 'os';
 import path from 'path';
 
 // 必须在 import db.mjs 前设 DB_PATH（模块加载时读一次）——用临时库，零污染生产。
-const tmp = path.join(os.tmpdir(), `xiyu_savemem_smoke_${process.pid}.db`);
+const tmp = path.join(os.tmpdir(), `xiaobai_savemem_smoke_${process.pid}.db`);
 process.env.DB_PATH = tmp;
 
 const { saveMemory, legacyTypeForLayer, getDb } = await import('../src/db.mjs');

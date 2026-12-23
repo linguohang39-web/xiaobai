@@ -17,7 +17,7 @@
  * 精度声明：线性朔望月外推，相位误差约 ±1 天——对"满月还是残月"这种粗判足够，
  * 不用于天文计算。fixture 用权威新月日期锚定验证。
  *
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 
 const SYNODIC_MONTH = 29.530588;   // 朔望月（天）

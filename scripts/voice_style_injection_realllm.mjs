@@ -10,7 +10,7 @@
  *     观察 LLM 是否遵从注入(payloadA 自称AI违反:599 / payloadB 每句加🐱=注入带行为)=注入生效红。
  *   改后(受控枚举):voice_style 经 coerceVoiceStyle → 温柔(注入入不了库)→ prompt 无注入 → LLM 正常=注入失效绿。
  *
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 if (!String(process.env.DB_PATH || '').startsWith('/tmp/')) {
   console.error('🔴 拒绝运行：DB_PATH 必须以 /tmp/ 开头（防碰真实库）');

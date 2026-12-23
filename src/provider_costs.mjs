@@ -5,7 +5,7 @@
  * Falls back gracefully when no pricing file is present.
  * Never hardcodes current prices — they change too often.
  *
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 
 import fs from 'node:fs';

@@ -11,7 +11,7 @@
  *
  * 切换方式：.env 中 IMAGE_PROVIDER=zhipu/qwen/doubao/wenxin/openai/openrouter
  *
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 
 import { log } from '../logger.mjs';
@@ -178,8 +178,8 @@ async function openrouterCall(prompt, size, model, refImage = null) {
       Authorization: `Bearer ${key}`,
       'Content-Type': 'application/json',
       // 开源默认用仓库地址；生产用 .env OPENROUTER_REFERRER 注入自有域名
-      'HTTP-Referer': process.env.OPENROUTER_REFERRER || 'https://github.com/xiyuailove/xiyuai',
-      'X-Title': 'xiyu-ai',
+      'HTTP-Referer': process.env.OPENROUTER_REFERRER || 'https://github.com/linguohang39-web/xiaobai',
+      'X-Title': 'xiaobai',
     },
     body: JSON.stringify({
       model,

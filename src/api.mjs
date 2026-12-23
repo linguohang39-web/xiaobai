@@ -52,7 +52,7 @@
  * P2A — 事件图谱:
  *   GET    /api/companions/:id/event-graph      获取轻量事件图谱
  *
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 
 import express from 'express';
@@ -307,10 +307,10 @@ function isLocalhostRequest(req) {
 }
 
 function setupTokenMatches(req) {
-  // 可选远程初始化令牌：设置 XIYU_SETUP_TOKEN 后，远程请求必须通过 header/body 提供同值 token。
-  const expected = process.env.XIYU_SETUP_TOKEN || '';
+  // 可选远程初始化令牌：设置 XIAOBAI_SETUP_TOKEN 后，远程请求必须通过 header/body 提供同值 token。
+  const expected = process.env.XIAOBAI_SETUP_TOKEN || '';
   if (!expected) return false;
-  const provided = req.get('xiyu-setup-token') || req.get('x-setup-token') || req.body?.setup_token || req.body?.token || '';
+  const provided = req.get('xiaobai-setup-token') || req.get('x-setup-token') || req.body?.setup_token || req.body?.token || '';
   if (typeof provided !== 'string') return false;
   const providedBuf = Buffer.from(provided);
   const expectedBuf = Buffer.from(expected);
@@ -2589,7 +2589,7 @@ router.post('/setup/test-provider',
 
 // POST /api/setup/local-account — 首次本地部署时创建第一个账号
 // 仅允许：AUTH_MODE=local 且 user_count=0，默认必须来自 localhost。
-// 如需远程初始化，可设置 XIYU_SETUP_TOKEN，并通过 xiyu-setup-token header 或 body.setup_token 传入。
+// 如需远程初始化，可设置 XIAOBAI_SETUP_TOKEN，并通过 xiaobai-setup-token header 或 body.setup_token 传入。
 router.post('/setup/local-account',
   blockIfHosted,
   rateLimit({ scope: 'local-account', maxPerWindow: 5, windowMs: 60 * 60 * 1000, message: '操作过于频繁，请稍后再试' }),
@@ -4106,7 +4106,7 @@ router.post('/companions/:id/offline-letter',
       const letter = await generateOfflineLetter(c, { hint, accountId: req.authUser?.id || null });
       const hostHint = req.get('host') ? `${req.protocol}://${req.get('host')}` : '';
       const text = renderLetterToText(letter, { hostHint });
-      const filename = `xiyu-letter-${c.id}-${letter.issued}.txt`;
+      const filename = `xiaobai-letter-${c.id}-${letter.issued}.txt`;
       res.setHeader('Content-Type', 'text/plain; charset=utf-8');
       res.setHeader('Content-Disposition', `attachment; filename="${filename}"`);
       log('info', `[API] offline-letter ok companion=${id} len=${letter.body.length}`);

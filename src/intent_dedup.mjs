@@ -14,7 +14,7 @@
  * · 只管 **bot 主动重复**：用户自己驱动的回答不冷却（用户连问两次"你吃了吗"都该正常答）——
  *   故 reply 侧的确定性裁剪**只在用户当前消息是 ack（好/知道了/嗯…）时**才触发。
  *
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 
 import * as clock from './clock.mjs';   // 可注入时钟（生产=真实时间·测试可拨快进多天）

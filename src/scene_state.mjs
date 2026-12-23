@@ -16,7 +16,7 @@
  *
  * 注入串过 user_wording_guard（无「用户」一词·用「他」）。
  *
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 
 export const FOOD_STATES = Object.freeze(['none', 'planning', 'eating', 'finished']);

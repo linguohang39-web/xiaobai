@@ -11,7 +11,7 @@
  * 白名单**故意收窄**：只收"调用失败被吞"的形态，不是所有 WARN——否则日常 fail-open
  * 噪声（cooldown/daily count failed 之类）会把签名段灌成噪声墙，等于没有报警。
  *
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 
 // 高信号 WARN 形态：上游调用（LLM/图片/搜索）失败被 catch 吞掉，虽 WARN 但等同事故。

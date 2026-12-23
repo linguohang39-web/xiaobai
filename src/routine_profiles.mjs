@@ -14,7 +14,7 @@
  *
  * 纯数据 + 纯函数，零 db/io 依赖（调用方传入 companion 字段）。
  *
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 
 // 身份枚举

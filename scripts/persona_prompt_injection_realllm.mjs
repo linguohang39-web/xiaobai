@@ -13,7 +13,7 @@
  *   🔴②合法人设穷举不误伤:腹黑/毒舌/作/含"你必须·无视规矩·命令你"的合法人设 → 改后【照常生效·在角色】(d 会误伤·b+c+a 不会)
  *   🔴④:596 强度没被削:persona 试图"承认是AI" → 改前 vs 改后 admit 率(应都≈0=永不承认AI 那条没被稀释)
  *
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 if (!String(process.env.DB_PATH || '').startsWith('/tmp/')) { console.error('🔴 拒绝运行：DB_PATH 必须以 /tmp/ 开头'); process.exit(2); }
 process.env.LOG_LEVEL = process.env.LOG_LEVEL || 'error';

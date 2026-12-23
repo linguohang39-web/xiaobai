@@ -43,7 +43,7 @@
 本地（Muse 机器）打包，排除依赖与数据、密钥：
 
 ```bash
-cd ~/workspace/projects/xiyuai
+cd ~/workspace/projects/xiaobai
 tar czf /tmp/xiaobai-code.tgz \
   --exclude=node_modules --exclude=.git --exclude=data \
   --exclude=.env --exclude=.weixin-credentials.json \
@@ -58,8 +58,7 @@ scp -i <私钥> /tmp/xiaobai-code.tgz root@<ECS_IP>:/tmp/
 mkdir -p /opt/xiaobai && tar xzf /tmp/xiaobai-code.tgz -C /opt/xiaobai
 ```
 
-> 不要用 `git clone` 上游溪语仓库代替：小白的改造（品牌/双类型/多伙伴/导入/奶白落地页）
-> 只在本地这份代码里，上游没有。后续更新也走 rsync/tar（见 §10）。
+> 部署用本地这份代码打包上传，不要用其他仓库代替。后续更新走 rsync/tar（见 §10）。
 
 ## 4. 服务器初始化（一键）
 

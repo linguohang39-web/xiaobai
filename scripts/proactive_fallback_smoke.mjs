@@ -18,7 +18,7 @@
  * 强制 no-network（必补2）：临时覆盖 CHAT_PROVIDER/key + finally 还原——任何环境（含 CI/生产机有
  * key）都确定性不触网、不烧配额；隔离 DB_PATH=/tmp 不碰 dev/prod 库。
  *
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 import fs from 'node:fs';
 

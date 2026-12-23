@@ -9,7 +9,7 @@
  *
  * 🔴 DB_PATH 硬闸：显式非 /tmp→拒。跑：DB_PATH=/tmp/swa.db node scripts/schedule_wake_align_smoke.mjs
  *
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 if (process.env.DB_PATH && !process.env.DB_PATH.startsWith('/tmp/')) {
   console.error('🔴 拒绝运行：DB_PATH 显式指向非 /tmp（疑真实库）。删掉它或设 DB_PATH=/tmp/swa.db');

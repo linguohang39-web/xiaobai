@@ -3,7 +3,7 @@
  * Motivation-driven proactive message engine v2.
  * Wraps and extends the existing proactive.mjs scheduler.
  *
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 
 import { log } from './logger.mjs';

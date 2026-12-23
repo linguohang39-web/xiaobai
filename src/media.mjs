@@ -7,7 +7,7 @@
  *
  * 算法和参数都对齐 openclaw-weixin 官方 SDK，确保兼容。
   *
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 
 import crypto from 'node:crypto';

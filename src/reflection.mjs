@@ -6,7 +6,7 @@
  * This is NOT a summary (that's plan_tasks.mjs). Reflection produces
  * structured new/updated memories that go into the Memory v2 system.
  *
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 
 import { log } from './logger.mjs';

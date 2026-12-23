@@ -14,7 +14,7 @@
  *  ② 矜持 ≠ 冷淡：仍可靠/会接住/会记得/轻微在乎，只砍自来熟倒追/泛化深情/主动索取/高频自拍。
  *     绝不写成不主动/拒绝/变冷(会杀焦虑型 Day1 心动)。
  *
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 import { classifyIntent } from './intent_dedup.mjs';
 

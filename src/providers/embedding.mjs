@@ -13,7 +13,7 @@
  * 保存立即生效；占位符视为未配置；无 Key 优雅降级（返回 null，不刷屏）。
  * Key 只回脱敏值，不打日志。
  *
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 
 import { log } from '../logger.mjs';

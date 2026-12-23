@@ -38,7 +38,7 @@ for (let day = 0; day < 3; day++) {
   const hint = buildScheduleWorksHint(works);
   const book = works[0];
   const sys = `你帮一个虚拟角色生成"今天的日程"，要符合人设、真实可信、有生活气息。
-角色：溪语，21岁，邻家女孩，爱好：阅读、看剧。
+角色：小白，21岁，邻家女孩，爱好：阅读、看剧。
 今天日期：第 ${day + 1} 天（工作日）
 【强制约束 - 极其重要】
 ${hint}

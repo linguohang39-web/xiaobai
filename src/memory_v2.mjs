@@ -3,7 +3,7 @@
  * Memory v3 utilities: layer normalization, sensitivity filter,
  * decay scoring, recall ranking, and deduplication.
  *
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 
 import { log } from './logger.mjs';

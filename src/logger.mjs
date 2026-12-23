@@ -1,7 +1,7 @@
 /**
  * 简易 logger：控制台 + 文件（logs/bot.log）。
  *
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 
 import fs from 'fs';

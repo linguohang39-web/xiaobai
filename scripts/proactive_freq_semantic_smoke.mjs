@@ -16,7 +16,7 @@
  *
  * 留盘不进库（同 reach-guard / anxiety smoke 惯例）。DB_PATH=/tmp·跑后删·零残留·不碰生产。
  *
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 process.env.DB_PATH = process.env.DB_PATH || `/tmp/freq_semantic_smoke_${process.pid}.db`;
 process.env.LOG_LEVEL = process.env.LOG_LEVEL || 'error';   // 压掉 ensureTodaySchedule 的 info 噪声

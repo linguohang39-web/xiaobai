@@ -10,7 +10,7 @@
  * 调度：plan_tasks.mjs 在每日反思之后调用 generateDailyDiaryForCompanion。
  * 幂等：同一天同 kind 只有一篇（DB UNIQUE 约束 + 生成前查重）。
  *
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 
 import { log } from './logger.mjs';

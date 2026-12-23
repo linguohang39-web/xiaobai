@@ -72,7 +72,7 @@ for (const ep of ["'/admin/annotate/turns'", "'/admin/annotate'", "'/admin/annot
   ok(idx > -1 && api.slice(idx, idx + 80).includes('requireAdmin'), `端点 ${ep} admin-only`);
 }
 const page = readFileSync(new URL('../public/app/annotate.html', import.meta.url), 'utf8');
-ok(page.includes('xiyu_admin_token') && page.includes("location.href = '/app/admin.html'"),
+ok(page.includes('xiaobai_admin_token') && page.includes("location.href = '/app/admin.html'"),
    '页面走 admin token 且 401 跳回登录');
 ok(readFileSync(new URL('../.gitignore', import.meta.url), 'utf8').includes('exports/'),
    '.gitignore 含导出目录（语料原文不进 git）');

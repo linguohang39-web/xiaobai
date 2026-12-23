@@ -54,7 +54,7 @@ console.log('── ④ wiring：闸 ON directive 换源 ──');
 {
   const db = getDb(); db.pragma('foreign_keys = OFF');
   const mk = (id) => {
-    db.prepare("INSERT INTO companions (id, user_id, bot_id, name, attachment_style, safe_mode) VALUES (?, 1, 'b', '溪语', 'avoidant', 0)").run(id);
+    db.prepare("INSERT INTO companions (id, user_id, bot_id, name, attachment_style, safe_mode) VALUES (?, 1, 'b', '小白', 'avoidant', 0)").run(id);
     upsertPreference({ companionId: id, type: 'taboo', target: '催婚', intensity: 5 });
     return { id, user_id: 1, bot_id: 'b', attachment_style: 'avoidant', safe_mode: 0, last_user_reply_at: NOW.toISOString(), wechat_user_id: null };
   };
@@ -70,7 +70,7 @@ console.log('── ⑤ voiceConcern 两臂保留 ──');
 {
   const db = getDb();
   const mk = (id) => {
-    db.prepare("INSERT INTO companions (id, user_id, bot_id, name, attachment_style, safe_mode) VALUES (?, 1, 'b', '溪语', 'secure', 0)").run(id);
+    db.prepare("INSERT INTO companions (id, user_id, bot_id, name, attachment_style, safe_mode) VALUES (?, 1, 'b', '小白', 'secure', 0)").run(id);
     return { id, user_id: 1, bot_id: 'b', attachment_style: 'secure', safe_mode: 0, last_user_reply_at: NOW.toISOString(), wechat_user_id: null };
   };
   // secure + 轻度不舒服（perceived_hurt）→ voice_concern（arc 停 normal）·gate ON 也应保留"直说"

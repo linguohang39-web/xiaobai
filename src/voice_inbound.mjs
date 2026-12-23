@@ -10,7 +10,7 @@
  *
  * silk 用 wx-voice 解码到 mp3（wx-voice CLI/API 要文件路径，所以走临时文件）。
  *
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 
 import crypto from 'node:crypto';
@@ -97,8 +97,8 @@ export async function downloadInboundVoiceToMp3(voiceItem) {
   if (silk.length < 8) throw new Error(`silk too small=${silk.length}`);
 
   const id = crypto.randomBytes(8).toString('hex');
-  const silkPath = path.join(os.tmpdir(), `xiyu-inbound-${id}.silk`);
-  const mp3Path = path.join(os.tmpdir(), `xiyu-inbound-${id}.mp3`);
+  const silkPath = path.join(os.tmpdir(), `xiaobai-inbound-${id}.silk`);
+  const mp3Path = path.join(os.tmpdir(), `xiaobai-inbound-${id}.mp3`);
 
   try {
     await writeFile(silkPath, silk);

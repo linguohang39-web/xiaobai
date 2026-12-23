@@ -18,7 +18,7 @@
  *   - webSearch(query)    -> 触发实际搜索，返回 [{title, url, snippet}]
  *   - testSearchProvider(name) -> 给 Setup Wizard 测试连通
  *
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 
 import { log } from './logger.mjs';

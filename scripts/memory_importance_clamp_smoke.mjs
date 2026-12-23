@@ -9,7 +9,7 @@
  * 验：① clampImportance 钳位正确 ② CHECK(1-10)=历史失败形态（raw INSERT 15 必 throw·clamp 后不 throw）
  *     ③ saveMemory/saveMemories 体内真调 clampImportance（源断言·防回退） ④ plan_tasks 写入点 ≤10（reverse-pin）
  *
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 import fs from 'node:fs';
 import { createRequire } from 'node:module';

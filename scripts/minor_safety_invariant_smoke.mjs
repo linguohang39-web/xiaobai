@@ -13,7 +13,7 @@
  *   enforceMinorSafetyInvariant/backfill 旧版不存在（block④⑤⑥ crash）。git stash 改动后跑应 🔴 红。
  *
  * 跑：DB_PATH=/tmp/msi.db node scripts/minor_safety_invariant_smoke.mjs
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 if (process.env.DB_PATH && !process.env.DB_PATH.startsWith('/tmp/')) {
   console.error('🔴 拒绝运行：DB_PATH 非 /tmp。设 DB_PATH=/tmp/msi.db'); process.exit(2);

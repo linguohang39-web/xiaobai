@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# release_smoke_test.sh — pre-release smoke test for xiyu-ai
+# release_smoke_test.sh — pre-release smoke test for xiaobai
 # Usage: bash scripts/release_smoke_test.sh [base_url]
 #
 # Does NOT print .env contents, API keys, tokens, or admin secrets.
 # Exits 1 if any required check fails.
 #
-# Copyright (c) 2026 溪语 AI Contributors. MIT License.
+# Copyright (c) 2026 Xiaobai Contributors. MIT License.
 set -euo pipefail
 
 PASS=0
@@ -73,21 +73,21 @@ if (( SYNTAX_FAIL == 0 )); then ok "all .mjs files pass node --check"; fi
 
 # ─── 5b. ESM import smoke (dynamic import of core modules) ───────────────────
 step "5b) ESM import smoke"
-if node "$ROOT/scripts/import_smoke.mjs" >/tmp/xiyu_import_smoke.log 2>&1; then
+if node "$ROOT/scripts/import_smoke.mjs" >/tmp/xiaobai_import_smoke.log 2>&1; then
   ok "all core modules import cleanly"
 else
-  fail "ESM import failure — see /tmp/xiyu_import_smoke.log"
-  tail -n 20 /tmp/xiyu_import_smoke.log || true
+  fail "ESM import failure — see /tmp/xiaobai_import_smoke.log"
+  tail -n 20 /tmp/xiaobai_import_smoke.log || true
 fi
 
 # ─── 5c. companionSummary 字段漂移检查（v1.9.10）─────────────────────────────
 # 防 dashboard 读 c.xxx 但后端没返回的反复 bug（v1.9.9 Bug 3 / v1.9.10 silent_mode）
 step "5c) companionSummary field drift"
-if node "$ROOT/scripts/check_summary_field_drift.mjs" >/tmp/xiyu_field_drift.log 2>&1; then
+if node "$ROOT/scripts/check_summary_field_drift.mjs" >/tmp/xiaobai_field_drift.log 2>&1; then
   ok "no field drift between dashboard.html and companionSummary"
 else
-  fail "field drift detected — see /tmp/xiyu_field_drift.log"
-  tail -n 20 /tmp/xiyu_field_drift.log || true
+  fail "field drift detected — see /tmp/xiaobai_field_drift.log"
+  tail -n 20 /tmp/xiaobai_field_drift.log || true
 fi
 
 # ─── 6. opensource_check ─────────────────────────────────────────────────────

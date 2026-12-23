@@ -1,6 +1,6 @@
 # 生产部署指南
 
-> 这是把溪语 AI 从"本地 npm start"推到"长期跑在服务器上"的实操指南。
+> 这是把小白 从"本地 npm start"推到"长期跑在服务器上"的实操指南。
 > 默认假设你是 **自托管单用户 / 小规模** 场景（家用 NAS、个人 VPS、小团队内网）。
 > 如果你要做"对外公网 + 多用户 + 商业服务"，请额外阅读末尾的 **多用户边界** 一节。
 
@@ -25,7 +25,7 @@
 
 新手最容易踩的坑是把仓库 import 到 Vercel/Netlify 这种 Serverless 平台，看到"前端静态资源能加载"就以为部署成功 —— 实际**所有需要后端的功能（注册/登录/密码找回/聊天/记忆/主动消息）全是 404 或 500**。
 
-**Serverless 跑不动溪语 AI 的根本原因**：
+**Serverless 跑不动小白 的根本原因**：
 
 | 项目依赖 | Serverless 限制 |
 |---|---|
@@ -38,8 +38,8 @@
 
 **如果你已经把仓库连到 Vercel 了，怎么办**：
 
-1. 打开 https://vercel.com/dashboard → 找到 \`xiyu-ai\` 项目 → Settings → 滚到底 → **Delete Project**
-2. 打开 https://github.com/settings/installations → 找到 **Vercel** → Configure → 取消勾选 \`<your-account>/xiyu-ai\` 仓库（或直接 **Uninstall**）
+1. 打开 https://vercel.com/dashboard → 找到 \`xiaobai\` 项目 → Settings → 滚到底 → **Delete Project**
+2. 打开 https://github.com/settings/installations → 找到 **Vercel** → Configure → 取消勾选 \`<your-account>/xiaobai\` 仓库（或直接 **Uninstall**）
 
 完成后 \`*.vercel.app\` 那个站会下线，每次 push 也不再触发自动部署。然后按下面的 systemd 或 Docker 方案部署到自己的 VPS。
 
@@ -93,7 +93,7 @@ chat.example.com {
 
     # 日志
     log {
-        output file /var/log/caddy/xiyu-ai.log
+        output file /var/log/caddy/xiaobai.log
         format json
     }
 }
@@ -103,7 +103,7 @@ Caddy 自动申请 / 续签 Let's Encrypt 证书。
 
 ### 2.2 nginx + Certbot
 
-`/etc/nginx/sites-available/xiyu-ai`：
+`/etc/nginx/sites-available/xiaobai`：
 
 ```nginx
 server {
@@ -144,9 +144,9 @@ sudo certbot --nginx -d chat.example.com
 ### 2.3 Cloudflare 隧道（无公网 IP / NAT 后部署）
 
 ```bash
-cloudflared tunnel create xiyu-ai
-cloudflared tunnel route dns xiyu-ai chat.example.com
-cloudflared tunnel run --url http://127.0.0.1:3000 xiyu-ai
+cloudflared tunnel create xiaobai
+cloudflared tunnel route dns xiaobai chat.example.com
+cloudflared tunnel run --url http://127.0.0.1:3000 xiaobai
 ```
 
 Cloudflare 自动接管 HTTPS 终端，**强烈推荐**给家用 NAS / 内网部署。
@@ -155,18 +155,18 @@ Cloudflare 自动接管 HTTPS 终端，**强烈推荐**给家用 NAS / 内网部
 
 ## 3. systemd 自启
 
-`/etc/systemd/system/xiyu-ai.service`：
+`/etc/systemd/system/xiaobai.service`：
 
 ```ini
 [Unit]
-Description=Xiyu AI · WeChat-style AI companion
+Description=Xiaobai · WeChat-style AI companion
 After=network-online.target
 Wants=network-online.target
 
 [Service]
 Type=simple
-User=xiyu                              # 专用 user，不要用 root
-WorkingDirectory=/opt/xiyu-ai
+User=xiaobai                              # 专用 user，不要用 root
+WorkingDirectory=/opt/xiaobai
 ExecStart=/usr/bin/node index.mjs
 Restart=on-failure
 RestartSec=5
@@ -180,12 +180,12 @@ NoNewPrivileges=true
 PrivateTmp=true
 ProtectSystem=strict
 ProtectHome=true
-ReadWritePaths=/opt/xiyu-ai/data /opt/xiyu-ai/logs
+ReadWritePaths=/opt/xiaobai/data /opt/xiaobai/logs
 
-# 环境变量（也可以放 EnvironmentFile=/opt/xiyu-ai/.env）
-EnvironmentFile=/opt/xiyu-ai/.env
+# 环境变量（也可以放 EnvironmentFile=/opt/xiaobai/.env）
+EnvironmentFile=/opt/xiaobai/.env
 
-# 输出到 journald（用 journalctl -u xiyu-ai -f 查看）
+# 输出到 journald（用 journalctl -u xiaobai -f 查看）
 StandardOutput=journal
 StandardError=journal
 
@@ -196,21 +196,21 @@ WantedBy=multi-user.target
 启用：
 
 ```bash
-sudo useradd -r -s /bin/false xiyu
-sudo chown -R xiyu:xiyu /opt/xiyu-ai
-sudo chmod 600 /opt/xiyu-ai/.env
+sudo useradd -r -s /bin/false xiaobai
+sudo chown -R xiaobai:xiaobai /opt/xiaobai
+sudo chmod 600 /opt/xiaobai/.env
 sudo systemctl daemon-reload
-sudo systemctl enable --now xiyu-ai
-sudo systemctl status xiyu-ai
+sudo systemctl enable --now xiaobai
+sudo systemctl status xiaobai
 ```
 
 常用命令：
 
 ```bash
-journalctl -u xiyu-ai -f          # 实时查看日志
-journalctl -u xiyu-ai --since "1 hour ago" -p err  # 最近一小时的错误
-sudo systemctl restart xiyu-ai    # 重启
-sudo systemctl reload xiyu-ai     # 优雅重启（如果支持）
+journalctl -u xiaobai -f          # 实时查看日志
+journalctl -u xiaobai --since "1 hour ago" -p err  # 最近一小时的错误
+sudo systemctl restart xiaobai    # 重启
+sudo systemctl reload xiaobai     # 优雅重启（如果支持）
 ```
 
 ---
@@ -224,9 +224,9 @@ sudo systemctl reload xiyu-ai     # 优雅重启（如果支持）
 ```yaml
 version: '3.8'
 services:
-  xiyu-ai:
+  xiaobai:
     build: .
-    container_name: xiyu-ai
+    container_name: xiaobai
     restart: unless-stopped
     ports:
       - "127.0.0.1:3000:3000"   # 只绑 localhost，由前置 nginx/caddy 接管
@@ -261,7 +261,7 @@ docker compose pull && docker compose up -d   # 更新
 
 ```bash
 chmod 600 .env
-chown xiyu:xiyu .env       # 与运行 user 一致
+chown xiaobai:xiaobai .env       # 与运行 user 一致
 ```
 
 **永远不要**：
@@ -273,7 +273,7 @@ chown xiyu:xiyu .env       # 与运行 user 一致
 
 ```bash
 # 编辑 .env 后重启即可
-sudo systemctl restart xiyu-ai
+sudo systemctl restart xiaobai
 # 或 docker compose restart
 ```
 
@@ -318,14 +318,14 @@ bash scripts/backup-db.sh
 **定时备份**（cron 每天 4:00）：
 
 ```cron
-0 4 * * * cd /opt/xiyu-ai && bash scripts/backup-db.sh >> logs/backup.log 2>&1
+0 4 * * * cd /opt/xiaobai && bash scripts/backup-db.sh >> logs/backup.log 2>&1
 ```
 
 **异地备份**（强烈建议）：
 
 ```bash
 # 每周把最新备份 rsync 到另一台机器
-0 5 * * 0 rsync -avz /opt/xiyu-ai/data/backups/ user@backup-host:/backups/xiyu-ai/
+0 5 * * 0 rsync -avz /opt/xiaobai/data/backups/ user@backup-host:/backups/xiaobai/
 ```
 
 **加密备份**（公网部署或第三方备份服务）：
@@ -345,9 +345,9 @@ gpg --symmetric --cipher-algo AES256 data/backups/bot-20260603.db
 bash scripts/restore-db.sh --list
 
 # 从最新备份恢复
-sudo systemctl stop xiyu-ai
+sudo systemctl stop xiaobai
 bash scripts/restore-db.sh --latest
-sudo systemctl start xiyu-ai
+sudo systemctl start xiaobai
 
 # 从指定文件恢复
 bash scripts/restore-db.sh data/backups/bot-20260601.db
@@ -371,15 +371,15 @@ bash scripts/restore-db.sh data/backups/bot-20260601.db
 **systemd 部署**：日志走 journald，自带轮转。查阅：
 
 ```bash
-journalctl -u xiyu-ai -f
-journalctl -u xiyu-ai --vacuum-time=30d   # 清 30 天前
+journalctl -u xiaobai -f
+journalctl -u xiaobai --vacuum-time=30d   # 清 30 天前
 ```
 
 **Docker 部署**：建议在 `docker-compose.yml` 限制 log driver 大小：
 
 ```yaml
 services:
-  xiyu-ai:
+  xiaobai:
     logging:
       driver: json-file
       options:
@@ -390,15 +390,15 @@ services:
 **裸 node 部署**：用 `logrotate`：
 
 ```
-# /etc/logrotate.d/xiyu-ai
-/opt/xiyu-ai/logs/*.log {
+# /etc/logrotate.d/xiaobai
+/opt/xiaobai/logs/*.log {
     daily
     rotate 14
     compress
     delaycompress
     missingok
     notifempty
-    create 600 xiyu xiyu
+    create 600 xiaobai xiaobai
 }
 ```
 
@@ -413,7 +413,7 @@ services:
 **provider 健康**：v1.9.0 在 `ai.mjs` 加了 retry，瞬时 429/5xx 自动重试。如果想观察失败率：
 
 ```bash
-journalctl -u xiyu-ai -p warn --since "1 hour ago" | grep -E '\[ai\] retry|\[Proactive\]\[fail\]'
+journalctl -u xiaobai -p warn --since "1 hour ago" | grep -E '\[ai\] retry|\[Proactive\]\[fail\]'
 ```
 
 `[Proactive][fail]` 是标准化字段（companion / kind / error_type / latency_ms），方便 grep 汇总。
@@ -427,7 +427,7 @@ journalctl -u xiyu-ai -p warn --since "1 hour ago" | grep -E '\[ai\] retry|\[Pro
 bash scripts/backup-db.sh
 
 # 2. 拉新代码
-cd /opt/xiyu-ai
+cd /opt/xiaobai
 git fetch
 git checkout v1.9.0       # 或者 main
 
@@ -438,10 +438,10 @@ npm ci --production
 bash scripts/release_smoke_test.sh
 
 # 5. 重启
-sudo systemctl restart xiyu-ai
+sudo systemctl restart xiaobai
 
 # 6. 验证
-journalctl -u xiyu-ai -f
+journalctl -u xiaobai -f
 # 等到看到 "polling started" 之类的启动日志再关
 ```
 
@@ -450,11 +450,11 @@ DB schema 迁移是**自动**的（`src/db.mjs::initSchema()` + 各 `migrateXxx(
 **回滚**：
 
 ```bash
-sudo systemctl stop xiyu-ai
+sudo systemctl stop xiaobai
 bash scripts/restore-db.sh --latest    # 如果新版本动了 schema
 git checkout v1.8.3                    # 回旧版本
 npm ci --production
-sudo systemctl start xiyu-ai
+sudo systemctl start xiaobai
 ```
 
 ---

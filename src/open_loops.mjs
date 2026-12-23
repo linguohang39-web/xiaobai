@@ -7,7 +7,7 @@
  *
  * 真人陪伴感最强的瞬间之一。
  *
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 
 import { extractStructuredInfo } from './ai.mjs';

@@ -7,7 +7,7 @@
  *   - buildShapingPromptHint: 把"他教过你的"作为高优先级规则注入每次回复
  *
  * 存储在 companion_shaping 表（db.mjs）。kind: nickname/style/taboo/pact/fact/lexicon。
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 
 // 明显不是"称呼"的词，避免 "叫我去/叫我走" 误判

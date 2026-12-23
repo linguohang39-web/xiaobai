@@ -1,4 +1,4 @@
-# 溪语 AI · 情绪系统设计文档（v1.14）
+# 小白 · 情绪系统设计文档（v1.14）
 
 > 本文档覆盖 v1.14 全系列的情绪 / 关系系统：被冷落阶段、依恋风格、关系修复弧，以及情绪审计 A→D。
 > 代码主体在 [`src/emotion_state.mjs`](../src/emotion_state.mjs)，注入点在 [`src/companion.mjs`](../src/companion.mjs)、[`src/bot.mjs`](../src/bot.mjs)、[`src/proactive.mjs`](../src/proactive.mjs)、[`src/proactive_engine.mjs`](../src/proactive_engine.mjs)。

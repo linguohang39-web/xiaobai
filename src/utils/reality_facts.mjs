@@ -12,7 +12,7 @@
  *   留位，两位齐备后 life_state 落地直接挂载，不另造框架。本任务只收编 works 无关的天象/
  *   历法事实，不写 life_state 代码。
  *
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 
 import { solarTermOnDate, nextSolarTerm } from './solar_terms.mjs';

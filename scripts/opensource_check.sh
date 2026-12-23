@@ -10,7 +10,7 @@
 #
 # 任何一项失败立刻退出非零。
 #
-# Copyright (c) 2026 溪语 AI Contributors. MIT License.
+# Copyright (c) 2026 Xiaobai Contributors. MIT License.
 
 set -uo pipefail
 
@@ -51,12 +51,12 @@ fi
 echo "==> 3) production paths/domains"
 # 排除：
 #   · .gitignore 里的 _backup_billing_v1/ 是防御性忽略规则
-#   · public/robots.txt / public/sitemap.xml 里的 xiyuai.cc 是示例域名（顶部已注明 deployment 时替换）
+#   · public/robots.txt / public/sitemap.xml 里的 xiaobai.example.com 是示例域名（顶部已注明 deployment 时替换）
 #   · public/llms.txt / public/llms-full.txt 引用了 GitHub 链接和 README 摘要，作为 AI 爬虫元数据可以保留
-#   · bug_report.yml 的「官方托管（xiyuai.cc）」部署选项是面向用户的文档（#279：托管用户误填自部署）
+#   · bug_report.yml 的「托管实例」部署选项是面向用户的文档（#279：托管用户误填自部署）
 #   · public/app/{terms,privacy}{,.en}.html 是官方托管服务的正式协议/隐私政策——按法律要求
-#     须写明适用主体域名 xiyuai.cc（公开信息，非泄漏）；自托管者须替换为自己的条款
-PROD=$(grep -RInE "/opt/zhaohy-wechat-poc|/var/www/zhaohy\.xyz|xiyuai\.cc|zhaohy\.xyz|_backup_billing_v1" \
+#     须写明适用主体域名 xiaobai.example.com（公开信息，非泄漏）；自托管者须替换为自己的条款
+PROD=$(grep -RInE "/opt/zhaohy-wechat-poc|/var/www/zhaohy\.xyz|xiaobai\.cc|zhaohy\.xyz|_backup_billing_v1" \
   . --exclude-dir=node_modules --exclude-dir=.git --exclude='*.md' \
   --exclude='opensource_check.sh' --exclude='.gitignore' \
   --exclude='robots.txt' --exclude='sitemap.xml' \
@@ -90,13 +90,13 @@ else
 fi
 
 echo "==> 7) stickers: 锁发布只发原创（no non-CC0 sticker image tracked + PROVENANCE present）"
-# 只有 CC0 原创集允许被公开仓跟踪。当前唯一允许路径前缀 = assets/stickers/xiyu2/。
+# 只有 CC0 原创集允许被公开仓跟踪。当前唯一允许路径前缀 = assets/stickers/xiaobai2/。
 # 任何其它被 git 跟踪的表情包图片（zh/* 商用图、根目录素材等）一旦误进公开仓副本即拦。
-# 见 assets/stickers/PROVENANCE.md（xiyu2=CC0·zh=opensource:false 不开源）。
+# 见 assets/stickers/PROVENANCE.md（xiaobai2=CC0·zh=opensource:false 不开源）。
 STICKER_BIN=$(git ls-files -- assets/stickers 2>/dev/null | grep -iE '\.(jpe?g|png|gif|webp|bmp|svg)$' || true)
-DISALLOWED=$(printf '%s\n' "$STICKER_BIN" | grep -vE '^assets/stickers/xiyu2/' | grep -v '^$' || true)
+DISALLOWED=$(printf '%s\n' "$STICKER_BIN" | grep -vE '^assets/stickers/xiaobai2/' | grep -v '^$' || true)
 if [ -n "$DISALLOWED" ]; then
-  check "stickers: only CC0-original binaries tracked" 0 "非 CC0 表情包被跟踪（应 gitignore 或移入 xiyu2/）：$(echo "$DISALLOWED" | head -5)"
+  check "stickers: only CC0-original binaries tracked" 0 "非 CC0 表情包被跟踪（应 gitignore 或移入 xiaobai2/）：$(echo "$DISALLOWED" | head -5)"
 elif [ ! -f assets/stickers/PROVENANCE.md ]; then
   check "stickers: only CC0-original binaries tracked" 0 "assets/stickers/PROVENANCE.md 缺失（来源声明必须在场）"
 else
@@ -116,16 +116,16 @@ if [ "$RELEASE" = 1 ]; then
   if [ -z "$DA_BAD" ]; then check "design-archive 仅白名单（无攻防细节/prompt逐字）" 1
   else check "design-archive 仅白名单（无攻防细节/prompt逐字）" 0 "非白名单 tracked（删或加白名单）：$(echo "$DA_BAD" | head -8)"; fi
 
-  echo "==> 9) 生产路径 /opt/xiyu-ai-new（sandbox 守卫白名单外即红·含注释示例·从严泛化）"
-  # 🔴 自排除本脚本：闸 9 的检测串 '/opt/xiyu-ai-new' 就写在 opensource_check.sh 里，不排除会自咬→结构不可达。
-  OPT_BAD=$(git grep -lF '/opt/xiyu-ai-new' -- 'scripts/**' 'src/**' 'docs/**' 2>/dev/null | grep -vE 'scripts/sandbox_src_(db|failclosed_smoke)\.mjs|scripts/opensource_check\.sh' || true)
-  if [ -z "$OPT_BAD" ]; then check "no /opt/xiyu-ai-new（sandbox 守卫外）" 1
-  else check "no /opt/xiyu-ai-new（sandbox 守卫外）" 0 "泛化为 env/占位（sandbox 守卫已白名单）：$(echo "$OPT_BAD" | head -8)"; fi
+  echo "==> 9) 生产路径 /opt/xiaobai-new（sandbox 守卫白名单外即红·含注释示例·从严泛化）"
+  # 🔴 自排除本脚本：闸 9 的检测串 '/opt/xiaobai-new' 就写在 opensource_check.sh 里，不排除会自咬→结构不可达。
+  OPT_BAD=$(git grep -lF '/opt/xiaobai-new' -- 'scripts/**' 'src/**' 'docs/**' 2>/dev/null | grep -vE 'scripts/sandbox_src_(db|failclosed_smoke)\.mjs|scripts/opensource_check\.sh' || true)
+  if [ -z "$OPT_BAD" ]; then check "no /opt/xiaobai-new（sandbox 守卫外）" 1
+  else check "no /opt/xiaobai-new（sandbox 守卫外）" 0 "泛化为 env/占位（sandbox 守卫已白名单）：$(echo "$OPT_BAD" | head -8)"; fi
 
-  echo "==> 10) git author 仅 deploy 身份（私人邮箱即红·squash 须重签 xiyu-deploy）"
-  BAD_EMAIL=$(git log --format='%ae' 2>/dev/null | sort -u | grep -vE '^deploy@xiyuai\.cc$' || true)
-  if [ -z "$BAD_EMAIL" ]; then check "git author 仅 deploy@xiyuai.cc（无私人邮箱）" 1
-  else check "git author 仅 deploy@xiyuai.cc（无私人邮箱）" 0 "squash 重签灭之：$(echo "$BAD_EMAIL" | head -8)"; fi
+  echo "==> 10) git author 仅 deploy 身份（私人邮箱即红·squash 须重签 xiaobai-deploy）"
+  BAD_EMAIL=$(git log --format='%ae' 2>/dev/null | sort -u | grep -vE '^deploy@xiaobai\.cc$' || true)
+  if [ -z "$BAD_EMAIL" ]; then check "git author 仅 deploy@xiaobai.example.com（无私人邮箱）" 1
+  else check "git author 仅 deploy@xiaobai.example.com（无私人邮箱）" 0 "squash 重签灭之：$(echo "$BAD_EMAIL" | head -8)"; fi
 
   echo "==> 11) docs/HANDOFF.md 未跟踪（scrub 已删）"
   if [ -z "$(git ls-files docs/HANDOFF.md 2>/dev/null)" ]; then check "HANDOFF.md 已 scrub（不跟踪）" 1

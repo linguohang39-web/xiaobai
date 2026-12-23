@@ -6,7 +6,7 @@
  *   --live(维护者看·Claude 跑)：nonce 自检 → 真 LLM 从各类合成 seed 生成 → dump character_core/
  *     self_facts/values_core 人眼看灵魂/忠实/安全。合成 seed·不碰真实用户·不打印 key·transcript 落 gitignored。
  *
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 const LIVE = process.argv.includes('--live');
 const OUT = process.argv.includes('--out');

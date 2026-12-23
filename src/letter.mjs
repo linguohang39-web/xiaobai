@@ -10,7 +10,7 @@
  *   - 这不是"完全离线验真"（那需要 RSA/Ed25519 公私钥，复杂度过高）
  *   - 而是"任何拿到文件的人都能离线读到内容；想验真就回到这个部署"
  *
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 
 import crypto from 'node:crypto';
@@ -28,7 +28,7 @@ function getLetterSigningKey() {
     ? process.env.AUTH_SECRET
     : null;
   if (root) {
-    return crypto.createHmac('sha256', root).update('xiyu-offline-letter-v1').digest();
+    return crypto.createHmac('sha256', root).update('xiaobai-offline-letter-v1').digest();
   }
   // 兜底：从 .auth-secret 文件读（同 auth.mjs 逻辑，但不重复落盘）
   // v1.x 修：原来用 require() 在 ESM 里抛 "require is not defined" 被 catch 吞掉，
@@ -38,7 +38,7 @@ function getLetterSigningKey() {
     if (existsSync(SECRET_FILE)) {
       const s = readFileSync(SECRET_FILE, 'utf-8').trim();
       if (s.length >= 32) {
-        return crypto.createHmac('sha256', s).update('xiyu-offline-letter-v1').digest();
+        return crypto.createHmac('sha256', s).update('xiaobai-offline-letter-v1').digest();
       }
     }
   } catch { /* ignore */ }

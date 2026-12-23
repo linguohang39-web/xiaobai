@@ -10,7 +10,7 @@
  *
  * 拆出来是为了避免 bot.mjs ↔ proactive.mjs 互相 import，复用同一套阈值。
  *
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 
 export function normalizeForSim(s) {

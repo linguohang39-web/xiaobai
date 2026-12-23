@@ -2,7 +2,7 @@
   "name": "xiaobai",
   "version": "0.1.0",
   "type": "module",
-  "description": "小白 · 记忆陪伴 Xiaobai — AI 情感陪伴与数字记忆。微信 iLink + 网页双入口，多伙伴（宠物/人类）、长期记忆、导入聊天记录生成记忆。基于开源溪语 AI（MIT）改造。",
+  "description": "小白 · 记忆陪伴 Xiaobai — AI 情感陪伴与数字记忆。微信 iLink + 网页双入口，多伙伴（宠物/人类）、长期记忆、导入聊天记录生成记忆。",
   "license": "MIT",
   "main": "index.mjs",
   "scripts": {

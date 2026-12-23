@@ -13,7 +13,7 @@
  * （porcelain/dewy/glossy/8k/flawless 反而催生过度锐化塑料假脸），要靠**真实细节 + 小瑕疵**
  * （raw photo / fine pores / film grain / natural skin texture / 轻微不对称）。
  *
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 
 /** 正向：真实肤质 / 质感锚（拼进出图 imagePrompt）。 */

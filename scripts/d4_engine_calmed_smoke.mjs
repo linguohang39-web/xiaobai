@@ -29,7 +29,7 @@ db.pragma('foreign_keys = OFF');
 let seq = 9200;
 const mkCase = (arcState, pulses) => {
   const id = seq++;
-  db.prepare("INSERT INTO companions (id, user_id, bot_id, name) VALUES (?, 1, 'b', '溪语')").run(id);
+  db.prepare("INSERT INTO companions (id, user_id, bot_id, name) VALUES (?, 1, 'b', '小白')").run(id);
   setArcState(id, arcState, NOW.toISOString());
   const evId = db.prepare(
     `INSERT INTO companion_relationship_events (companion_id, type, severity, state_before, state_after, repair_status, created_at)

@@ -22,7 +22,7 @@
  * ④ life_state 门控：经期/私密 life_state 作主动话头料**只在恋人 affection 档且低频**；
  *    熟悉/初识档绝不把经期/私密作主动话头料（works/日程/open_loops 不受此限）。
  *
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 
 import { isAck, trailingAckStreak } from './intent_dedup.mjs';

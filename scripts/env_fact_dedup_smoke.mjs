@@ -12,7 +12,7 @@
  *   中秋夜 → 有（豁免）/ reply 路径调用形态 → 恒有（证隔离）/ 账本抛错（非 Set）→ 有（fail-open）。
  *
  * 跑：DB_PATH=/tmp/envf.db node scripts/env_fact_dedup_smoke.mjs
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 if (process.env.DB_PATH && !process.env.DB_PATH.startsWith('/tmp/')) {
   console.error('🔴 拒绝运行：DB_PATH 非 /tmp。设 DB_PATH=/tmp/envf.db'); process.exit(2);

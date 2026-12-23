@@ -651,19 +651,19 @@ const S = {
   currentStep:   2,         // wizard 当前步骤（2-5）
 };
 
-// ─── Token 存取（兼容 xiyu_token 与旧版 auth_token）─────────────────────
+// ─── Token 存取（兼容 xiaobai_token 与旧版 auth_token）─────────────────────
 function getToken() {
-  return localStorage.getItem('xiyu_token')
+  return localStorage.getItem('xiaobai_token')
     || localStorage.getItem('auth_token')
     || sessionStorage.getItem('auth_token')
     || '';
 }
 function saveToken(token) {
-  localStorage.setItem('xiyu_token', token);
+  localStorage.setItem('xiaobai_token', token);
 }
 function saveUser(user) {
   // 让 /app/create.html / dashboard.html 等页面的 token + user 检查通过
-  if (user) localStorage.setItem('xiyu_user', JSON.stringify(user));
+  if (user) localStorage.setItem('xiaobai_user', JSON.stringify(user));
 }
 
 // ─── 工具函数 ─────────────────────────────────────────────────────────────
@@ -1563,7 +1563,7 @@ document.getElementById('init-btn').addEventListener('click', async () => {
   try {
     const setupToken = document.getElementById('init-setuptoken').value.trim();
     const headers = { 'Content-Type': 'application/json' };
-    if (setupToken) headers['xiyu-setup-token'] = setupToken;   // Docker/远程首次建号：走 setupTokenMatches
+    if (setupToken) headers['xiaobai-setup-token'] = setupToken;   // Docker/远程首次建号：走 setupTokenMatches
     const r = await fetch('/api/setup/local-account', {
       method: 'POST',
       headers,

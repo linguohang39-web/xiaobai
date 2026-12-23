@@ -6,7 +6,7 @@
  *   每个 polling loop 都把自己的 context 传进来，handleMessage 内部所有
  *   sendMessage / sendTyping 都用这个 context 的 token。
  *
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 
 import { parseMessage, sendTextMessage, sendTyping, sendMessageItem, rememberContextToken, peekSendQuota } from './ilink.mjs';
@@ -1508,7 +1508,7 @@ async function sendAndRecord(ctx, toUser, text, contextToken) {
 
 // 🔴 07-15 合规 ①·入口 AI 显著标识：绑定成功后追加一条【系统口吻·第三人称】披露气泡（法规「显著标识」）。
 // 走 sendAndRecord=绕 persona_guard(不撞 AI_SELF_DISCLOSURE·非「她」第一人称自称 AI)+留痕 wechat_messages。
-// 角色名用 companion.name 动态插值(勿硬编"溪语")；companionId 缺(未建人设)时退第三人称泛称。fail-open 不阻塞绑定。
+// 角色名用 companion.name 动态插值(勿硬编"小白")；companionId 缺(未建人设)时退第三人称泛称。fail-open 不阻塞绑定。
 async function sendBindDisclosure(ctx, toUser, companionId, contextToken) {
   try {
     let name = '';

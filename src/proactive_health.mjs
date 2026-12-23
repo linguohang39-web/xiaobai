@@ -16,7 +16,7 @@
  *
  * 红线：纯计数零副作用，全链 fail-open（任何异常只 warn，绝不影响 tick / deadman 主流程）。
  *
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 import { getAppSetting, setAppSetting } from './db.mjs';
 import { log } from './logger.mjs';

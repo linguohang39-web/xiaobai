@@ -9,7 +9,7 @@
  * 构造器 buildDiaryPrompt/buildRelationalPrompt 为内部函数（不 export）→无 LLM·纯常量 golden + fs 单源断言。
  * 坏版本验红：①改配置默认值→golden 红；②模板里重新 inline 字面量（80–180 / maxTokens:700）→单源红。
  *
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 import { readFileSync } from 'node:fs';
 import {

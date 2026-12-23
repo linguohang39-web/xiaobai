@@ -13,7 +13,7 @@
  *
  * 🔴 DB_PATH 硬闸：显式非 /tmp→拒；未设→默认 /tmp。跑：DB_PATH=/tmp/ma.db node scripts/min_age_18_smoke.mjs
  *
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 if (process.env.DB_PATH && !process.env.DB_PATH.startsWith('/tmp/')) {
   console.error('🔴 拒绝运行：DB_PATH 显式指向非 /tmp（疑真实库）。删掉它或设 DB_PATH=/tmp/ma.db');
@@ -59,7 +59,7 @@ ok(defaultIdentityFromAge(16) === 'highschool', '🔴 defaultIdentityFromAge(16)
 ok(resolveIdentity({ age: 16 }) === 'highschool', 'resolveIdentity(age16)=highschool');
 ok(resolveIdentity({ life_identity: 'highschool', age: 16 }) === 'highschool', '显式 life_identity=highschool 仍生效（存量字段不变）');
 process.env.LIFE_FOUNDATION = '1';
-const p16 = buildSystemPrompt({ name: '溪语', age: 16, relationship_stage: '信赖', life_identity: 'highschool', home_city: '示范市', life_district: '', life_field_idx: 0 });
+const p16 = buildSystemPrompt({ name: '小白', age: 16, relationship_stage: '信赖', life_identity: 'highschool', home_city: '示范市', life_district: '', life_field_idx: 0 });
 ok(p16.includes('一所高中读书'), '🔴 buildSystemPrompt(age16,highschool)→"一所高中读书"（兼容层渲染存活·冻结存量未成年 不变）');
 delete process.env.LIFE_FOUNDATION;
 // 🔴 v1.23 child-safety 反向 pin（维护者 路由·2026-07-03·替换原"冻结存量未成年 teen 渲染不变"正向 pin——该正向 pin 已被 child-safety 覆盖失效）：

@@ -25,7 +25,7 @@
  *
  * 输出：reports/ai_taste_<YYYY-MM-DD>.md
  *
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 
 import 'dotenv/config';

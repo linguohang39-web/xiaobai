@@ -21,7 +21,7 @@
  *   DB_PATH=/tmp/xxx.db CALIB_NOW=1782000000000 node scripts/...             # 确定性复跑(smoke/CI)
  *   加 --json 只输出机器可读 JSON。
  *
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 import Database from 'better-sqlite3';
 import path from 'node:path';

@@ -14,7 +14,7 @@
  *   - 关键事件（首次见面/第一次吵架/特别开心的事）入 memories
  *   - 全过程一次 LLM 调用（max_tokens 大）
  *
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 
 import { log } from './logger.mjs';

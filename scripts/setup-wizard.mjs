@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * npm run setup — 溪语 AI 快速启动向导
+ * npm run setup — 小白 快速启动向导
  *
  * 行为：
  *   1. 检查 Node >= 20
@@ -11,7 +11,7 @@
  *
  * API Key 由网页设置，不在终端询问。高级用户仍可手动编辑 .env。
  *
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 
 import { existsSync, mkdirSync, copyFileSync } from 'node:fs';
@@ -66,7 +66,7 @@ if (!existsSync(ENV_PATH)) {
   } else {
     // 兜底：生成最小 .env
     const { writeFileSync } = await import('node:fs');
-    writeFileSync(ENV_PATH, '# 溪语 AI 配置\n# API Key 请在 /app/setup.html 中填写\n', 'utf-8');
+    writeFileSync(ENV_PATH, '# 小白 配置\n# API Key 请在 /app/setup.html 中填写\n', 'utf-8');
     ok('.env 已生成（最小模板）');
   }
   info('无需手动填写 API Key，稍后在网页向导中配置。');
@@ -86,7 +86,7 @@ try {
 const port = process.env.API_PORT || '3000';
 
 hr();
-console.log(`\n${B}🌸  溪语 AI 准备就绪${D}\n`);
+console.log(`\n${B}🌸  小白 准备就绪${D}\n`);
 console.log('下一步：');
 console.log(`\n  ${B}npm start${D}               启动服务`);
 console.log(`\n  然后打开浏览器：`);

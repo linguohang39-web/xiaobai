@@ -4,12 +4,12 @@
  * Exports companion persona data to a portable JSON format.
  * Never exports account_id, user_id, email, bot_token, or API keys.
  *
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 
 import { getDb, VOICE_STYLE_ENUM, clampVoiceSpeed, PERSONA_PROMPT_MAXLEN, ZODIAC_SIGNS } from './db.mjs';   // v1.22 voice security:同源枚举/clamp · persona_prompt 硬化:同源长度上限
 
-const EXPORT_SCHEMA = 'xiyu_companion_export_v1';
+const EXPORT_SCHEMA = 'xiaobai_companion_export_v1';
 const MAX_IMPORT_BYTES = 512 * 1024; // 512 KB
 
 const PERSONA_FIELDS = [

@@ -2,7 +2,7 @@
  * 极简 IP 速率限制中间件（内存 token bucket，单机用）。
  * 不引入额外依赖，重启时计数器清零。
   *
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 
 const buckets = new Map(); // key -> { tokens, lastRefill }

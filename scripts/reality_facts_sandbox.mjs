@@ -15,7 +15,7 @@ const { buildSystemPrompt } = await import('../src/companion.mjs');
 const { buildRealityFacts, isNightShanghai } = await import('../src/utils/reality_facts.mjs');
 const { generateReply } = await import('../src/ai.mjs');
 
-const companion = { id: 1, name: '溪语', age: 21, relationship_stage: '信赖', affection_level: 72, safe_mode: 0, temperature: 0.85, max_tokens: 300 };
+const companion = { id: 1, name: '小白', age: 21, relationship_stage: '信赖', affection_level: 72, safe_mode: 0, temperature: 0.85, max_tokens: 300 };
 const flat = (s) => String(s || '').replace(/\s*\|\|\s*/g, ' ∥ ').replace(/\n+/g, ' ');
 
 const FAKE_FESTIVALS = /(端午|中秋|春节|元宵|重阳|清明|国庆|圣诞|情人节|劳动节|儿童节|妇女节|元旦)/;

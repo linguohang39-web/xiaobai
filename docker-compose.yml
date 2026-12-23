@@ -1,4 +1,4 @@
-# 溪语 AI · docker compose
+# 小白 · docker compose
 #
 # 用法：
 #   1. cp .env.example .env  并填好 CHAT_PROVIDER 与至少一个 *_API_KEY
@@ -11,15 +11,15 @@
 #   .env 通过 env_file 注入，不进镜像层
 #   .weixin-credentials.json 若存在也会挂载（可选）
 #
-# Copyright (c) 2026 溪语 AI Contributors. MIT License.
+# Copyright (c) 2026 Xiaobai Contributors. MIT License.
 
 services:
-  xiyu-ai:
+  xiaobai:
     build:
       context: .
       dockerfile: Dockerfile
-    image: xiyu-ai:latest
-    container_name: xiyu-ai
+    image: xiaobai:latest
+    container_name: xiaobai
     restart: unless-stopped
     ports:
       - "${HOST_PORT:-3000}:3000"

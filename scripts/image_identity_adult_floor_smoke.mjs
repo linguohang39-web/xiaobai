@@ -17,7 +17,7 @@
  *   是否需一并改由【真出图 A/B】定夺(child-safety 不靠"改了词"算成年·靠看图)。
  *
  * 跑：DB_PATH=/tmp/img.db node scripts/image_identity_adult_floor_smoke.mjs
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 if (process.env.DB_PATH && !process.env.DB_PATH.startsWith('/tmp/')) {
   console.error('🔴 拒绝运行：DB_PATH 非 /tmp。设 DB_PATH=/tmp/img.db'); process.exit(2);

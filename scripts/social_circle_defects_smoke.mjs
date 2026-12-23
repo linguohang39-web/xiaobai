@@ -11,7 +11,7 @@
  * 5 块：①#1 {}不入库 ②#2 扩召回不误召回 ③#3 我俩堵+他俩放行 ④live 端到端(说明:需真 LLM·见部署闸5/单独重跑) ⑤不碰其他闸/冻结存量未成年。
  *
  * 跑：DB_PATH=/tmp/scd.db node scripts/social_circle_defects_smoke.mjs
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 if (process.env.DB_PATH && !process.env.DB_PATH.startsWith('/tmp/')) {
   console.error('🔴 拒绝运行：DB_PATH 非 /tmp。设 DB_PATH=/tmp/scd.db'); process.exit(2);

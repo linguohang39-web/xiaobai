@@ -19,7 +19,7 @@
  * 红线：守 canonical ≠ 生硬否认（软纠正·B）；不误伤 RP（B）；profile_core 允许经设置流程变更；
  *   注入串过 user_wording_guard（她世界无"用户"一词，用"他"）。
  *
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 
 // ═══ 顶部常量区（关键词表集中·不散落函数；漏词加这里不影响架构）═══════════════════

@@ -8,7 +8,7 @@
  *
  * 输入 messages 里 content 数组接受 { audio: "data:audio/mp3;base64,..." } + { text: prompt }。
  *
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 
 import { getAppSetting } from './db.mjs';

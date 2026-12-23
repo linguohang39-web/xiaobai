@@ -11,7 +11,7 @@
  * - safe_mode（未成年）状态封顶 hurt，禁 withdrawing
  * - withdrawing 有硬时长上限，绝无永久冷战
  *
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 
 import { arcLog } from './arc_log_sink.mjs';

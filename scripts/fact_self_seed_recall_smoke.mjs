@@ -14,7 +14,7 @@
  *
  * 隐私：纯合成 companion(test_companion_a) + 手写合成 meta·零 DB·零真实数据。
  *
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 import { readFileSync } from 'node:fs';
 import { detectFactTopics, buildCanonicalFactSnapshot, renderFactSnapshot, dedupFacts, scrubUnsupportedSharedTopicConfirmation } from '../src/fact_guard.mjs';

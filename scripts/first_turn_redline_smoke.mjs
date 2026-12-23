@@ -69,11 +69,11 @@ if (!fbOK) fail++;
 console.log(`${mark(fbOK)} 兜底模板健康+带钩子："${fb.replace(/\|\|/g, ' | ')}"`);
 
 // ── first_turn_smoke 6 项不回归（buildFirstTurnHint 加禁句后原 6 项仍过） ──
-const h = buildFirstTurnHint({ name: '溪语' });
+const h = buildFirstTurnHint({ name: '小白' });
 console.log('\n— first_turn_smoke 6 项不回归 —');
 const checks = [
   ['含"第一次聊天·破冰"标记', h.includes('第一次聊天') && h.includes('破冰')],
-  ['带出角色名', h.includes('溪语')],
+  ['带出角色名', h.includes('小白')],
   ['给好接的话题钩子', h.includes('怎么找到') || h.includes('叫什么') || h.includes('今天过得')],
   ['留"还想再聊"的尾巴', h.includes('还想再聊') || h.includes('想多聊')],
   ['按人设调制(高冷别硬热情)', h.includes('高冷') && h.includes('人设')],

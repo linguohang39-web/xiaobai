@@ -55,8 +55,8 @@ async function generateOne({ name, prompt }) {
     headers: {
       Authorization: `Bearer ${KEY}`,
       'Content-Type': 'application/json',
-      'HTTP-Referer': process.env.OPENROUTER_REFERRER || 'https://github.com/xiyuailove/xiyuai',
-      'X-Title': process.env.OPENROUTER_APP_TITLE || 'Xiyu AI landing illustration',
+      'HTTP-Referer': process.env.OPENROUTER_REFERRER || 'https://github.com/linguohang39-web/xiaobai',
+      'X-Title': process.env.OPENROUTER_APP_TITLE || 'Xiaobai landing illustration',
     },
     body: JSON.stringify({
       model: 'openai/gpt-5-image-mini',

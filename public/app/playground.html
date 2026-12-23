@@ -83,15 +83,15 @@
 
   <script>
     // ─── auth ──────────────────────────────────────────────────────────────
-    const userRaw = localStorage.getItem('xiyu_user');
-    const token = localStorage.getItem('xiyu_token');
+    const userRaw = localStorage.getItem('xiaobai_user');
+    const token = localStorage.getItem('xiaobai_token');
     if (!userRaw || !token) { location.href = '/app/auth.html'; }
 
     function authHeaders() {
       return { 'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json' };
     }
 
-    const companionId = Number(localStorage.getItem('xiyu_companion_id'));
+    const companionId = Number(localStorage.getItem('xiaobai_companion_id'));
     if (!companionId) { location.href = '/app/dashboard.html'; }
 
     // ─── companion 头部 ────────────────────────────────────────────────────

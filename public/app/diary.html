@@ -125,10 +125,10 @@ function fmtDate(dateKey) {
 }
 
 async function init() {
-  token = localStorage.getItem('xiyu_token');
+  token = localStorage.getItem('xiaobai_token');
   if (!token) { location.href = '/app/auth.html'; return; }
 
-  const userObj = JSON.parse(localStorage.getItem('xiyu_user') || 'null');
+  const userObj = JSON.parse(localStorage.getItem('xiaobai_user') || 'null');
   const userId = userObj?.id;
   const query = userId ? `?user_id=${encodeURIComponent(userId)}` : '';
 
@@ -153,7 +153,7 @@ async function apiFetch(url, opts = {}) {
     headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json', ...opts.headers },
     ...opts,
   });
-  if (res.status === 401) { localStorage.removeItem('xiyu_token'); location.href = '/app/auth.html'; return null; }
+  if (res.status === 401) { localStorage.removeItem('xiaobai_token'); location.href = '/app/auth.html'; return null; }
   return res.json().catch(() => null);
 }
 
@@ -420,7 +420,7 @@ function showToast(msg) {
 
 // v1.4.2: 探测 TTS 能力
 window.__CAPS = { tts: false };
-fetch('/api/me/capabilities', { headers: { Authorization: 'Bearer ' + localStorage.getItem('xiyu_token') } })
+fetch('/api/me/capabilities', { headers: { Authorization: 'Bearer ' + localStorage.getItem('xiaobai_token') } })
   .then(r => r.json()).then(d => { if (d?.ok) window.__CAPS = d.data || window.__CAPS; })
   .catch(() => {})
   .finally(() => init());

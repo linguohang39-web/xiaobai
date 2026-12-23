@@ -4,7 +4,7 @@
 - 「小白 · 记忆陪伴」Xiaobai：AI 情感陪伴与数字记忆。微信（iLink/ClawBot）+ 网页双入口，
   伙伴有长期记忆、自己的生活作息、情绪与主动消息。默认伙伴是白色小狗「小白」，
   用户可添加多个宠物/人类伙伴（朋友/家人/恋人/其他）。
-- 底座：开源溪语 AI（xiyuailove/xiyuai，MIT），Node.js + Express + SQLite（better-sqlite3），单进程。
+- 技术栈：Node.js + Express + SQLite（better-sqlite3），单进程。
 - 规格以 `docs/PRODUCT_SPEC.md` 为准；部署手册 `deploy/DEPLOY_ALIYUN.md`、`deploy/TRIAL_IP_ONLY.md`。
 - 生产：云服务器 ECS 2核2G，`/opt/xiaobai`，systemd `xiaobai` + nginx，
   http://YOUR_SERVER_IP（IP+HTTP 试用，域名/备案待定）。

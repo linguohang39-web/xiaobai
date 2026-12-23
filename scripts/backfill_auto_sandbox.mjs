@@ -21,8 +21,8 @@ const db = getDb();
 db.pragma('foreign_keys = OFF');
 db.prepare("INSERT INTO users (id, wechat_user_id) VALUES (1,'w')").run();
 db.prepare(`INSERT INTO companions (id, user_id, bot_id, name, age, role_title, how_met)
-            VALUES (9, 1, 'sandbox', '溪语', 21, '邻家女孩', '在便利店门口躲雨认识')`).run();
-const comp = { id: 9, user_id: 1, name: '溪语', age: 21, role_title: '邻家女孩', how_met: '在便利店门口躲雨认识' };
+            VALUES (9, 1, 'sandbox', '小白', 21, '邻家女孩', '在便利店门口躲雨认识')`).run();
+const comp = { id: 9, user_id: 1, name: '小白', age: 21, role_title: '邻家女孩', how_met: '在便利店门口躲雨认识' };
 
 const waitDone = async (label, timeoutMs = 90_000) => {
   const t0 = Date.now();

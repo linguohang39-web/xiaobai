@@ -23,7 +23,7 @@ import { buildTimeGapPhrase } from '../src/proactive_engine.mjs';
 let pass = 0, fail = 0;
 const ok = (c, n) => { if (c) { pass++; } else { fail++; console.log('  ✗', n); } };
 
-const baseC = { id: 1, name: '溪语', age: 21, relationship_stage: '信赖', affection_level: 70 };
+const baseC = { id: 1, name: '小白', age: 21, relationship_stage: '信赖', affection_level: 70 };
 const REPLY_CONTINUE = '延续上面的最近聊天内容，保持称呼、情绪和话题连贯';   // reply 末句字节锚
 const COLDOPEN_HEADER = '【这次重新开口 · 时间感】';
 const REF_BG = '仅作参考背景';                                              // proactive 558 新句锚

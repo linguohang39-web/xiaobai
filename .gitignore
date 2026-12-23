@@ -70,8 +70,8 @@ assets/stickers/*
 !assets/stickers/manifest.example.json
 !assets/stickers/PROVENANCE.md
 !assets/stickers/.gitkeep
-# 🔴 将来若放行 CC0 原创集：加 `!assets/stickers/xiyu2/` 一行（zh/* 仍被上面 * 挡住）。
-#    opensource_check.sh 第 7 项会拦"非 xiyu2 图片被跟踪"——机制侧已就位。
+# 🔴 将来若放行 CC0 原创集：加 `!assets/stickers/xiaobai2/` 一行（zh/* 仍被上面 * 挡住）。
+#    opensource_check.sh 第 7 项会拦"非 xiaobai2 图片被跟踪"——机制侧已就位。
 
 # ─── local WeChat / iLink credentials (kept here for visibility) ───────────
 # (also covered by line 8 above)

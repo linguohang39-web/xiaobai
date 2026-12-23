@@ -13,7 +13,7 @@
  * 本模块只提供检测函数，**不做 rewrite pass**（2x token 成本+效果不确定）。
  * 配套 scripts/ai_taste_scan.mjs 离线扫描历史对话，本模块不进入实时主流程。
  *
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 
 // ─── 检测项定义 ──────────────────────────────────────────────────────────────

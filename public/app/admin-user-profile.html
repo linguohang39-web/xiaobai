@@ -176,10 +176,10 @@
 
   <script>
     // ─── 鉴权（admin token 从 localStorage 拿）──────────────────────────
-    const token = localStorage.getItem('xiyu_admin_token') || '';
+    const token = localStorage.getItem('xiaobai_admin_token') || '';
     if (!token) { location.href = '/app/admin.html'; }
     document.getElementById('btn-logout')?.addEventListener('click', () => {
-      localStorage.removeItem('xiyu_admin_token');
+      localStorage.removeItem('xiaobai_admin_token');
       location.href = '/app/admin.html';
     });
 

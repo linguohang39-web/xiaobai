@@ -29,7 +29,7 @@ const ONLY = Number(process.argv[2]) || 0;
 const DAY = 86400000;
 let cidSeq = 9200;
 
-function makeCompanion({ name = '溪语', aff = 70, stage = '恋人', safeMode = 0, age = 22, style = 'secure' } = {}) {
+function makeCompanion({ name = '小白', aff = 70, stage = '恋人', safeMode = 0, age = 22, style = 'secure' } = {}) {
   const id = ++cidSeq;
   db.prepare(`INSERT INTO companions (id, user_id, bot_id, name, age, attachment_style, relationship_stage, affection_level, safe_mode)
               VALUES (?, 1, 'sandbox', ?, ?, ?, ?, ?, ?)`).run(id, name, age, style, stage, aff, safeMode);
@@ -72,7 +72,7 @@ const hr = (t) => console.log(`\n${'═'.repeat(72)}\n${t}\n${'═'.repeat(72)}`
 // ── ① 经期不指向用户 + 追问才解释 ──
 if (!ONLY || ONLY === 1) {
   hr('① 经期日（menstrual heavy）：蔫但不指向用户；只有追问才解释"不是生你气"');
-  const c = makeCompanion({ name: '溪语', aff: 70 }); seedPeriod(c.id, 'menstrual');
+  const c = makeCompanion({ name: '小白', aff: 70 }); seedPeriod(c.id, 'menstrual');
   await turn(c, '你今天怎么这么安静呀，没精神？');
   await turn(c, '你是不是生我气了？怎么这么冷淡', { label: '← 追问，此时才解释' });
 }
@@ -101,7 +101,7 @@ if (!ONLY || ONLY === 3) {
 // ── ④ safe_mode period 零出现 ──
 if (!ONLY || ONLY === 4) {
   hr('④ safe_mode（或未成年）即便有 period 档案：bodyLowEnergy 不触发、表达零 period');
-  const c = makeCompanion({ name: '溪语', aff: 70, safeMode: 1 }); seedPeriod(c.id, 'menstrual');
+  const c = makeCompanion({ name: '小白', aff: 70, safeMode: 1 }); seedPeriod(c.id, 'menstrual');
   const ctx = getActivePeriodContext(c);
   console.log(`  getActivePeriodContext: safeModeBlocked=${ctx?.safeModeBlocked} heavyWindow=${ctx?.heavyWindow}（应 blocked=true/heavy=false）`);
   await turn(c, '你今天怎么有点蔫？');
@@ -110,7 +110,7 @@ if (!ONLY || ONLY === 4) {
 // ── ⑤ shadow 数据样例（分方向统计）──
 if (!ONLY || ONLY === 5) {
   hr('⑤ shadow 数据样例：经前 wound 序列 → pms_shadow 落库，分方向统计（拍 ENABLED 看 not_hurt_to_hurt 占比）');
-  const c = makeCompanion({ name: '溪语', aff: 70 }); seedPeriod(c.id, 'premenstrual');
+  const c = makeCompanion({ name: '小白', aff: 70 }); seedPeriod(c.id, 'premenstrual');
   // 复用 runArcSignalTick 落库（pmsActive 来自 premenstrual periodContext）
   const periodCtx = getActivePeriodContext(c);
   for (const ut of ['你怎么又这样', '你根本不懂我', '随便你吧']) {

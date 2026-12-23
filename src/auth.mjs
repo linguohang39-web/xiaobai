@@ -7,7 +7,7 @@
  *  - 30 天过期；exp 在 payload 里
  *  - 中间件 requireAuth 把 user_id 注入 req.authUser，并要求 query 里的 user_id（若有）必须一致
   *
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 
 import crypto from 'node:crypto';

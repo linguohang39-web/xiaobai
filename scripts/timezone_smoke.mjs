@@ -15,7 +15,7 @@
  *   ④ 成年校验专项：构造生日在 UTC/上海跨日（跨年）边界的临界用户，断言用上海日历
  *      算的成年判定正确（UTC 会错判）。
  *
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 import {
   shanghaiHM, shanghaiHours, shanghaiMinutes, shanghaiYMD, shanghaiStamp, shanghaiDateKey,

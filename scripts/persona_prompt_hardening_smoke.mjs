@@ -12,7 +12,7 @@
  *   ④确定性底没被削::596 原硬规则"永不承认AI"仍在、顺序没乱、没被新增提示稀释删除
  *   坏版本验红:旧 4000 切放行 700·新 600 截断
  *
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 if (process.env.DB_PATH && !process.env.DB_PATH.startsWith('/tmp/')) {
   console.error('🔴 拒绝运行：DB_PATH 显式指向非 /tmp（疑真实库）。删掉它或设 DB_PATH=/tmp/pp.db');

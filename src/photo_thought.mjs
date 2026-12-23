@@ -13,7 +13,7 @@
  *   - 隐私过滤命中过的内容：零选用（isSensitive 注入）
  *   - 14 天内已用过的素材 id：冷却出局（usedIds 注入）
  *
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 
 const MAX_LABEL = 40;

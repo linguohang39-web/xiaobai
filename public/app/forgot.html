@@ -48,14 +48,14 @@
   <!-- v1.10.10: Cloudflare Turnstile（找回密码发码同样需要人机验证） -->
   <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
   <script>
-    window.__xiyuTurnstileToken = null;
+    window.__xiaobaiTurnstileToken = null;
     function onTurnstileSuccess(token) {
-      window.__xiyuTurnstileToken = token || null;
+      window.__xiaobaiTurnstileToken = token || null;
       var hint = document.getElementById('turnstile-hint');
       if (hint) hint.classList.add('hidden');
     }
-    function onTurnstileError()   { window.__xiyuTurnstileToken = null; }
-    function onTurnstileExpired() { window.__xiyuTurnstileToken = null; }
+    function onTurnstileError()   { window.__xiaobaiTurnstileToken = null; }
+    function onTurnstileExpired() { window.__xiaobaiTurnstileToken = null; }
   </script>
 </head>
 
@@ -226,7 +226,7 @@
         return showMsg('请先填写正确的邮箱地址', 'error');
       }
       // v1.10.10: Turnstile 前置（后端 send-code 配了 secret 后会校验所有发码请求）
-      const tsToken = window.__xiyuTurnstileToken;
+      const tsToken = window.__xiaobaiTurnstileToken;
       if (!tsToken) {
         const hint = document.getElementById('turnstile-hint');
         if (hint) hint.classList.remove('hidden');
@@ -240,7 +240,7 @@
       const { ok, data } = await apiPost('/api/auth/send-code', { email, purpose: 'reset_password', turnstile_token: tsToken });
       if (!ok) {
         // 失败重置人机验证，下次重试需重验
-        window.__xiyuTurnstileToken = null;
+        window.__xiaobaiTurnstileToken = null;
         try { if (window.turnstile) window.turnstile.reset(); } catch {}
         showMsg(data.message || '发送失败，请稍后再试', 'error');
         btnSendCode.disabled = false;

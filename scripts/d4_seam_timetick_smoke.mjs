@@ -27,7 +27,7 @@ db.pragma('foreign_keys = OFF');
 let seq = 9300;
 const mkComp = (arc, over = {}) => {
   const id = seq++;
-  db.prepare("INSERT INTO companions (id, user_id, bot_id, name, attachment_style, safe_mode) VALUES (?, 1, 'b', '溪语', 'secure', 0)").run(id);
+  db.prepare("INSERT INTO companions (id, user_id, bot_id, name, attachment_style, safe_mode) VALUES (?, 1, 'b', '小白', 'secure', 0)").run(id);
   setArcState(id, arc, (over.changedIso || NOW.toISOString()));
   return { id, user_id: 1, bot_id: 'b', attachment_style: 'secure', safe_mode: 0,
     last_user_reply_at: over.lastReply || NOW.toISOString(), wechat_user_id: null, ...over };

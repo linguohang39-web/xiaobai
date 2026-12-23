@@ -8,7 +8,7 @@
  *
  * 隐私：纯合成 companion（test_companion_a·绝不用真实用户名）+ 纯函数·零 DB·零真实数据。
  *
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 import { detectFactTopics, inferFactSlot, buildCanonicalFactSnapshot, renderFactSnapshot } from '../src/fact_guard.mjs';
 

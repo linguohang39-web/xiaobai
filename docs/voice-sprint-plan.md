@@ -9,7 +9,7 @@
 
 ### 仓库
 - 本地：`<本地检出>`
-- GitHub：`https://github.com/xiyuailove/xiyuai`
+- GitHub：`https://github.com/linguohang39-web/xiaobai`
 - 默认分支：`main`
 - 当前版本：`v1.3.3`（package.json）
 
@@ -146,7 +146,7 @@ body: { text: string }
 #### T1.6 · 端到端验证脚本
 写一个 `scripts/voice_smoke.mjs`（不进 release，用完删/或留作开发工具）：
 - 读 MINIMAX_API_KEY 环境变量
-- 调 `synthesizeAndConvertToSilk('你好我是溪语')`
+- 调 `synthesizeAndConvertToSilk('你好我是小白')`
 - 写 `/tmp/voice_test.silk` 和 `/tmp/voice_test.mp3`
 - console.log duration_ms 和文件大小
 
@@ -343,7 +343,7 @@ dashboard 「语音回复」toggle 旁加按钮：
 Sprint 3 已合并进 main，所有功能完整。
 
 ### 目标
-让外部用户能直接 `docker pull ghcr.io/xiyuailove/xiyuai:1.4.0` 上手。
+让外部用户能直接 `docker pull ghcr.io/linguohang39-web/xiaobai:1.4.0` 上手。
 
 ### 任务清单
 
@@ -386,7 +386,7 @@ Sprint 3 已合并进 main，所有功能完整。
 - GitHub Actions 在 tag v1.4.0 时自动构建 + 推 GHCR
 - 本地 smoke：
   ```
-  docker run -p 3000:3000 -v xiyu-data:/app/data ghcr.io/xiyuailove/xiyuai:1.4.0
+  docker run -p 3000:3000 -v xiaobai-data:/app/data ghcr.io/linguohang39-web/xiaobai:1.4.0
   ```
 
 #### T4.5 · package.json 升 1.3.3 → 1.4.0
@@ -411,7 +411,7 @@ Release notes 模板：
 - 完整指南见 docs/voice-setup.md
 
 ## 升级
-docker pull ghcr.io/xiyuailove/xiyuai:1.4.0
+docker pull ghcr.io/linguohang39-web/xiaobai:1.4.0
 （自带 ffmpeg）
 ```
 

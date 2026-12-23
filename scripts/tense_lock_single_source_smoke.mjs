@@ -10,7 +10,7 @@
  * 🔴 坏版本验红：改 companion 本地副本任一字 → 与权威模块字节不等 → 红；companion 若被加 import → 零依赖断言红。
  * 🔴 DB_PATH 硬闸。跑：DB_PATH=/tmp/tl.db node scripts/tense_lock_single_source_smoke.mjs
  *
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 if (process.env.DB_PATH && !process.env.DB_PATH.startsWith('/tmp/')) {
   console.error('🔴 拒绝运行：DB_PATH 显式指向非 /tmp（疑真实库）。删掉它或设 DB_PATH=/tmp/tl.db');

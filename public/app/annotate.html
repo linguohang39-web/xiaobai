@@ -72,7 +72,7 @@
   </main>
 
   <script>
-    const token = localStorage.getItem('xiyu_admin_token') || '';
+    const token = localStorage.getItem('xiaobai_admin_token') || '';
     const $ = (id) => document.getElementById(id);
     const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     let TAGS = [];
@@ -82,7 +82,7 @@
         ...opts,
         headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token, ...(opts.headers || {}) },
       });
-      if (r.status === 401) { localStorage.removeItem('xiyu_admin_token'); location.href = '/app/admin.html'; return null; }
+      if (r.status === 401) { localStorage.removeItem('xiaobai_admin_token'); location.href = '/app/admin.html'; return null; }
       const d = await r.json().catch(() => ({}));
       if (!r.ok || d.ok === false) throw new Error(d.error || d.message || ('HTTP ' + r.status));
       return d.data ?? d;

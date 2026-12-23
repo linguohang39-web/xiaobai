@@ -13,7 +13,7 @@
  * 🔴 红基线：stash 掉该 parts.push 块 → block①②③ 断言失败=红（git worktree 坏版本验红已跑）。
  *
  * 跑：DB_PATH=/tmp/nf.db node scripts/content_no_fabrication_smoke.mjs
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 if (process.env.DB_PATH && !process.env.DB_PATH.startsWith('/tmp/')) {
   console.error('🔴 拒绝运行：DB_PATH 非 /tmp。设 DB_PATH=/tmp/nf.db'); process.exit(2);

@@ -12,7 +12,7 @@
  *   azure rate%:改前 speed=-5→-600%(喂坏) / 改后夹→-50%(纵深)
  * (注入"真影响 LLM 行为"是 LLM 行为·走单独 realllm harness·见 voice_style_injection_realllm.mjs)
  *
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 // 🔴 DB_PATH 硬闸：显式指向非 /tmp(疑指真实库)→拒跑;未设→默认 /tmp(CI 友好)。
 // db.mjs 是 dynamic import(下方 await import)·此处设 env 在其加载前生效→定库 /tmp。

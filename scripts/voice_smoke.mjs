@@ -16,7 +16,7 @@
  *
  * 不进 release，开发自查工具。
  *
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 
 import 'dotenv/config';
@@ -25,7 +25,7 @@ import os from 'node:os';
 import { writeFile } from 'node:fs/promises';
 import { synthesizeAndConvertToSilk } from '../src/voice_pipeline.mjs';
 
-const TEXT = process.argv[2] || '你好呀，我是溪语，今天过得怎么样？';
+const TEXT = process.argv[2] || '你好呀，我是小白，今天过得怎么样？';
 
 async function main() {
   if (!process.env.TTS_PROVIDER) {

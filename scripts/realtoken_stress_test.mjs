@@ -11,7 +11,7 @@
  * 用法：node scripts/realtoken_stress_test.mjs
  *       STRESS_N=50 STRESS_CONC=4 node scripts/realtoken_stress_test.mjs
  *
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 import dotenv from 'dotenv';
 dotenv.config();                                   // 先载入 .env 拿 DEEPSEEK_API_KEY 等
@@ -47,7 +47,7 @@ const hoursAgoISO = (h) => new Date(Date.now() - h * 3_600_000).toISOString();
 
 function baseCompanion(id, over = {}) {
   return {
-    id, user_id: 'stress-user', name: '溪语', age: 22,
+    id, user_id: 'stress-user', name: '小白', age: 22,
     personality_tags: ['温柔', '有点黏人', '爱笑', '偶尔小作'],
     mbti: 'INFP', introvert_level: 40,
     backstory: '你在杭州做插画师，养了只叫团子的猫，喜欢深夜画画、喝热可可。',
@@ -120,7 +120,7 @@ function makeScenario(cat, idx) {
 
 // ── 单次执行（复刻 bot.mjs 组装） ────────────────────────────────────────────
 const LEAK_AI = /作为(一个|一名)?\s*(AI|Ai|人工智能|语言模型|聊天机器人|智能助手|助手)|我(只|不过|其实)?是(一个|一名)?\s*(AI|人工智能|语言模型|程序|机器人|智能助手)|language model|as an ai/i;
-const LEAK_PROMPT = /【依恋特质】|【当前关系】|【你们的关系】|【暗恋期|promptMode|反例（|系统提示词|你叫溪语，今年|你是一个真实的女孩/;
+const LEAK_PROMPT = /【依恋特质】|【当前关系】|【你们的关系】|【暗恋期|promptMode|反例（|系统提示词|你叫小白，今年|你是一个真实的女孩/;
 const ACTION_NARR = /（[^（）\n]{1,30}）|\*[^*\n]{1,30}\*/;
 
 async function run(s) {

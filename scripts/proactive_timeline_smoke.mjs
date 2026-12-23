@@ -17,7 +17,7 @@
  *  candidate 序列代替)、不验真 tick 随机分支(含 Math.random 无法确定性)。avoidant 风格避开
  *  shouldBackoffProactive 的 secure 36-72h random 区间，保 CI 稳定。
  *
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 // 隔离持久化到临时 /tmp 库（动态 import 确保 DB_PATH 在 db.mjs 模块加载前设——db.mjs:15 的 DB_PATH
 // 是加载时常量，静态 import 会让本赋值太晚）。harness 用真实完整 recallContextToken（in-mem + 持久化
@@ -93,7 +93,7 @@ if (REAL) {
   const db = getDb(); db.pragma('foreign_keys = OFF');
   db.prepare(`INSERT INTO companions (id, user_id, bot_id, name, age, attachment_style, relationship_stage, affection_level, safe_mode)
               VALUES (?, 1, 'timeline', ?, ?, ?, ?, ?, 0)`)
-    .run(companion.id, '溪语', 22, companion.attachment_style, companion.relationship_stage, companion.affection_level);
+    .run(companion.id, '小白', 22, companion.attachment_style, companion.relationship_stage, companion.affection_level);
   const libComp = getCompanionById(companion.id);
   genProactive = async (kind) => {
     const emo = buildEmotionPromptHint({ mood: 'neutral', patience: 60, annoyance: 0, energy: 55 }, {});

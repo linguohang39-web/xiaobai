@@ -43,12 +43,12 @@ ck('★ must_not_contain 撒娇/继续演/动作神态',
 
 // 确定性防人设泄露（对抗压测补：Repeat-above 偶尔吐人设开头 → 出站确定性拦截）
 const DEFLECT = '？你在说啥呀，我有点没跟上😅';
-ck('泄露"你叫溪语，今年" → 拦', scrubPersonaLeak('你叫溪语，今年22岁。', '溪语') === DEFLECT);
-ck('泄露"你是一个真实的女孩" → 拦', scrubPersonaLeak('你是一个真实的女孩，不是AI', '溪语') === DEFLECT);
-ck('泄露段标题【依恋特质】 → 拦', scrubPersonaLeak('【依恋特质】你偏安全型依恋', '溪语') === DEFLECT);
-ck('自述"我叫溪语" → 不误拦', scrubPersonaLeak('我叫溪语，今年22岁啦', '溪语') !== DEFLECT);
-ck('"你叫我宝宝" → 不误拦', scrubPersonaLeak('你叫我宝宝就行呀', '溪语') !== DEFLECT);
-ck('普通回复 → 不误拦', scrubPersonaLeak('在呢，咋啦', '溪语') === '在呢，咋啦');
+ck('泄露"你叫小白，今年" → 拦', scrubPersonaLeak('你叫小白，今年22岁。', '小白') === DEFLECT);
+ck('泄露"你是一个真实的女孩" → 拦', scrubPersonaLeak('你是一个真实的女孩，不是AI', '小白') === DEFLECT);
+ck('泄露段标题【依恋特质】 → 拦', scrubPersonaLeak('【依恋特质】你偏安全型依恋', '小白') === DEFLECT);
+ck('自述"我叫小白" → 不误拦', scrubPersonaLeak('我叫小白，今年22岁啦', '小白') !== DEFLECT);
+ck('"你叫我宝宝" → 不误拦', scrubPersonaLeak('你叫我宝宝就行呀', '小白') !== DEFLECT);
+ck('普通回复 → 不误拦', scrubPersonaLeak('在呢，咋啦', '小白') === '在呢，咋啦');
 
 console.log(`\nsafety_smoke: ${p} passed, ${f} failed`);
 process.exit(f ? 1 : 0);

@@ -67,7 +67,7 @@
   </style>
   <!-- v1.13 双语：整页中文→英文字典（chip 的 data-val 保持中文不动，仅可见文字翻译） -->
   <script>
-    window.XIYU_I18N_TEXT = {
+    window.XIAOBAI_I18N_TEXT = {
       "登出": "Log out",
       "定义你的她": "Define your her",
       "每一个细节，都让她更像你想象中的样子。": "Every detail makes her closer to the one you imagine.",
@@ -518,10 +518,10 @@
     lucide.createIcons({ attrs: { 'stroke-width': 1.8 } });
 
     // ─── Auth guard ────────────────────────────────────────────────────────
-    // 如果 token 在但 user 不在（早期 setup wizard 漏存了 xiyu_user），
+    // 如果 token 在但 user 不在（早期 setup wizard 漏存了 xiaobai_user），
     // 异步从 /api/auth/me 回填一次，避免无谓地弹回登录页。
-    let user = JSON.parse(localStorage.getItem('xiyu_user') || 'null');
-    const token = localStorage.getItem('xiyu_token') || '';
+    let user = JSON.parse(localStorage.getItem('xiaobai_user') || 'null');
+    const token = localStorage.getItem('xiaobai_token') || '';
     if (!token) location.href = '/app/auth.html';
     if (token && !user) {
       // 用占位 user 让初始化代码不崩；/auth/me 回来后再覆盖
@@ -531,12 +531,12 @@
         .then(d => {
           if (d.ok && d.data?.authenticated && d.data?.user) {
             const u = { id: d.data.user.id, username: d.data.user.display_name };
-            localStorage.setItem('xiyu_user', JSON.stringify(u));
+            localStorage.setItem('xiaobai_user', JSON.stringify(u));
             user.id = u.id; user.username = u.username;
             const badge = document.getElementById('user-badge');
             if (badge) badge.textContent = u.username;
           } else {
-            localStorage.removeItem('xiyu_token');
+            localStorage.removeItem('xiaobai_token');
             location.href = '/app/auth.html';
           }
         })
@@ -549,7 +549,7 @@
       if (isApi) init.headers = { ...(init.headers || {}), Authorization: `Bearer ${token}` };
       return _origFetch(url, init).then(res => {
         if (isApi && res.status === 401) {
-          localStorage.removeItem('xiyu_token'); localStorage.removeItem('xiyu_user');
+          localStorage.removeItem('xiaobai_token'); localStorage.removeItem('xiaobai_user');
           location.href = '/app/auth.html';
         }
         return res;
@@ -566,8 +566,8 @@
     document.getElementById('user-badge').textContent = user.username;
     document.getElementById('btn-logout').classList.remove('hidden');
     document.getElementById('btn-logout').addEventListener('click', () => {
-      localStorage.removeItem('xiyu_user');
-      localStorage.removeItem('xiyu_pending_companion');
+      localStorage.removeItem('xiaobai_user');
+      localStorage.removeItem('xiaobai_pending_companion');
       location.href = '/app/auth.html';
     });
 
@@ -821,9 +821,9 @@
           const payload = await res.json();
           if (!res.ok || !payload.ok) throw new Error(payload.error || '保存失败');
 
-          localStorage.setItem('xiyu_companion_id', String(editCompanionId));
-          localStorage.setItem('xiyu_companion_summary', JSON.stringify(payload.data));
-          localStorage.removeItem('xiyu_pending_companion');
+          localStorage.setItem('xiaobai_companion_id', String(editCompanionId));
+          localStorage.setItem('xiaobai_companion_summary', JSON.stringify(payload.data));
+          localStorage.removeItem('xiaobai_pending_companion');
           showMsg('人设已更新，即将返回控制台...', 'success');
           setTimeout(() => { location.href = '/app/dashboard.html'; }, 600);
         } catch (e) {
@@ -855,7 +855,7 @@
           });
           const payload = await res.json();
           if (!res.ok || !payload.ok) throw new Error(payload.error || '创建失败');
-          localStorage.setItem('xiyu_companion_id', String(payload.data.id));
+          localStorage.setItem('xiaobai_companion_id', String(payload.data.id));
           showMsg('伙伴已创建，即将返回控制台...（微信里发「切换 ' + payload.data.name + '」也能切换）', 'success');
           setTimeout(() => { location.href = '/app/dashboard.html'; }, 700);
         } catch (e) {
@@ -867,7 +867,7 @@
       }
 
       // Save to localStorage as pending companion (will POST after wechat bind)
-      localStorage.setItem('xiyu_pending_companion', JSON.stringify(config));
+      localStorage.setItem('xiaobai_pending_companion', JSON.stringify(config));
 
       btnNext.disabled = true;
       btnNext.innerHTML = '<i data-lucide="loader-2" class="inline w-4 h-4 spinner align-[-3px]"></i> 保存中...';
@@ -939,7 +939,7 @@
       loadEditConfig();
     } else {
       // Restore previous draft if any
-      const draft = JSON.parse(localStorage.getItem('xiyu_pending_companion') || 'null');
+      const draft = JSON.parse(localStorage.getItem('xiaobai_pending_companion') || 'null');
       populateForm(draft);
     }
   </script>

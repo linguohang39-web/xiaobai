@@ -3,7 +3,7 @@ import { mkdtempSync, writeFileSync, existsSync, rmSync } from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
 
-const root = mkdtempSync(path.join(os.tmpdir(), 'xiyu-visual-identity-'));
+const root = mkdtempSync(path.join(os.tmpdir(), 'xiaobai-visual-identity-'));
 process.env.PHOTO_VISUAL_IDENTITY_DIR = root;
 process.env.PHOTO_GENERATE_REFERENCE_ON_DEMAND = 'false';
 
@@ -12,7 +12,7 @@ const imageProvider = await import('../src/providers/image.mjs');
 
 const companion = {
   id: 424242,
-  name: '溪语',
+  name: '小白',
   age: 24,
   hair_color: 'dark brown',
   hair_style: 'shoulder-length straight',

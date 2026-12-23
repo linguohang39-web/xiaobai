@@ -57,22 +57,22 @@
   <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
   <script>
     // Turnstile token 缓存（widget callback 写入）。失败 / 过期 → 清空 → 提交时拦截。
-    window.__xiyuTurnstileToken = null;
+    window.__xiaobaiTurnstileToken = null;
     function onTurnstileSuccess(token) {
-      window.__xiyuTurnstileToken = token || null;
+      window.__xiaobaiTurnstileToken = token || null;
       var hint = document.getElementById('turnstile-hint');
       if (hint) hint.classList.add('hidden');
     }
-    function onTurnstileError()   { window.__xiyuTurnstileToken = null; }
-    function onTurnstileExpired() { window.__xiyuTurnstileToken = null; }
+    function onTurnstileError()   { window.__xiaobaiTurnstileToken = null; }
+    function onTurnstileExpired() { window.__xiaobaiTurnstileToken = null; }
   </script>
   <!-- v1.13 双语：整页中文→英文字典（默认中文，右下角「中/EN」开关切换） -->
   <script>
-    window.XIYU_I18N_TEXT = {
+    window.XIAOBAI_I18N_TEXT = {
       "“等你登录呢，今天有几条新消息想说。”": "\"Waiting for you to log in — I have a few new messages to share today.\"",
       "和她，从一个账号开始。": "It starts with one account — and her.",
       "注册后你和她的每一条对话、每一段记忆、每一篇日记都属于你自己，可以随时导出，也可以永久删除。": "After you sign up, every chat, memory and diary entry between you and her belongs to you — export anytime, or delete it for good.",
-      "欢迎来到小白": "Welcome to Xiyu",
+      "欢迎来到小白": "Welcome to Xiaobai",
       "用一个账号，记住你和她之间的一切。": "One account to remember everything between you and her.",
       "登录 · 注册": "Sign in · Sign up",
       "欢迎回来": "Welcome back",
@@ -250,7 +250,7 @@
                  data-error-callback="onTurnstileError"
                  data-expired-callback="onTurnstileExpired"></div>
             <!-- v1.13 双语：英文模式让 Cloudflare Turnstile 控件也说英文（渲染前设 data-language） -->
-            <script>try{if(localStorage.getItem('xiyu_lang')==='en'){var _t=document.querySelector('.cf-turnstile');if(_t)_t.setAttribute('data-language','en');}}catch(e){}</script>
+            <script>try{if(localStorage.getItem('xiaobai_lang')==='en'){var _t=document.querySelector('.cf-turnstile');if(_t)_t.setAttribute('data-language','en');}}catch(e){}</script>
             <p id="turnstile-hint" class="hidden mt-1 text-[12px] text-red-500 font-medium">请先完成人机验证</p>
           </div>
           <div>
@@ -317,7 +317,7 @@
     // ─── Utilities ─────────────────────────────────────────────────────────
     function showMsg(elId, text, kind) {
       const el = document.getElementById(elId);
-      el.textContent = (window.XiyuI18n && window.XiyuI18n.t) ? window.XiyuI18n.t(text, text) : text;
+      el.textContent = (window.XiaobaiI18n && window.XiaobaiI18n.t) ? window.XiaobaiI18n.t(text, text) : text;
       el.className = 'text-[13px] font-medium px-3 py-2 rounded-xl ' +
         (kind === 'error' ? 'bg-red-50 text-danger' :
          kind === 'success' ? 'bg-emerald-50 text-emerald-600' :
@@ -356,7 +356,7 @@
       }
 
       // v1.10.0: Turnstile 前置拦截，避免无脑请求消耗邮件配额
-      const tsToken = window.__xiyuTurnstileToken;
+      const tsToken = window.__xiaobaiTurnstileToken;
       if (!tsToken) {
         const hint = document.getElementById('turnstile-hint');
         if (hint) hint.classList.remove('hidden');
@@ -371,7 +371,7 @@
         // v1.10.2 fix: 仅在失败时重置人机验证（下次重试需重新验证）。
         // 旧实现发码成功后也立刻 reset()，widget 会马上又转一圈"正在验证" → 用户观感就是"刚验证完又弹一次"。
         // token 一次性由后端 siteverify 兜底（重放被 timeout-or-duplicate 拒），成功后无需前端 reset。
-        window.__xiyuTurnstileToken = null;
+        window.__xiaobaiTurnstileToken = null;
         try { if (window.turnstile) window.turnstile.reset(); } catch {}
         showMsg('msg-register', data.message || '发送失败，请稍后再试', 'error');
         btnSendCode.disabled = false;
@@ -423,8 +423,8 @@
         return showMsg('msg-register', data.message || '注册失败', 'error');
       }
       showMsg('msg-register', '注册成功，即将进入...', 'success');
-      localStorage.setItem('xiyu_user', JSON.stringify(data.user));
-      if (data.token) localStorage.setItem('xiyu_token', data.token);
+      localStorage.setItem('xiaobai_user', JSON.stringify(data.user));
+      if (data.token) localStorage.setItem('xiaobai_token', data.token);
       setTimeout(() => { location.href = '/app/create.html'; }, 600);
     });
 
@@ -445,8 +445,8 @@
             const resp = await fetch('/api/auth/single-user-login', { method: 'POST' });
             const data = await resp.json();
             if (data.success && data.token) {
-              localStorage.setItem('xiyu_user', JSON.stringify(data.user));
-              localStorage.setItem('xiyu_token', data.token);
+              localStorage.setItem('xiaobai_user', JSON.stringify(data.user));
+              localStorage.setItem('xiaobai_token', data.token);
               // 没有 companion 就跳 create.html，否则跳 dashboard.html
               try {
                 const meR = await fetch('/api/me/companion', {
@@ -504,8 +504,8 @@
         return showMsg('msg-login', data.message || '账号或密码错误', 'error');
       }
       showMsg('msg-login', '登录成功，即将进入...', 'success');
-      localStorage.setItem('xiyu_user', JSON.stringify(data.user));
-      if (data.token) localStorage.setItem('xiyu_token', data.token);
+      localStorage.setItem('xiaobai_user', JSON.stringify(data.user));
+      if (data.token) localStorage.setItem('xiaobai_token', data.token);
       setTimeout(() => { location.href = '/app/dashboard.html'; }, 500);
     });
   </script>

@@ -1,14 +1,14 @@
-# 溪语 AI · nginx 反代示例
+# 小白 · nginx 反代示例
 #
 # 用法：
-#   1. 把本文件复制到 /etc/nginx/sites-available/xiyu-ai
+#   1. 把本文件复制到 /etc/nginx/sites-available/xiaobai
 #   2. 修改 server_name 为你的域名
 #   3. 用 certbot 申请 TLS：
 #        certbot --nginx -d your-domain.example.com
-#   4. ln -s /etc/nginx/sites-available/xiyu-ai /etc/nginx/sites-enabled/
+#   4. ln -s /etc/nginx/sites-available/xiaobai /etc/nginx/sites-enabled/
 #   5. nginx -t && systemctl reload nginx
 #
-# 假设 Node 服务监听 127.0.0.1:3000（与 deploy/xiyu-ai.service 默认一致）。
+# 假设 Node 服务监听 127.0.0.1:3000（与 deploy/xiaobai.service 默认一致）。
 
 # ─── HTTP → HTTPS 跳转 ────────────────────────────────────────────────────
 server {

@@ -11,7 +11,7 @@
  *     **字节一致由 `tense_lock_single_source_smoke` 强制**（谁漂谁红·同 STICKER_RE"权威源+本地副本+测试锁同源"先例）。
  * 纯文本模块，零 IO、零依赖。
  *
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 
 // ① presence（companion.buildPresenceAnchor 的 return 框·「此刻连贯」·anchorBody=各锚行 join）

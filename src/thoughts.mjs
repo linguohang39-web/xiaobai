@@ -10,7 +10,7 @@
  *
  * 生成时机：plan_tasks.mjs cron 02:35（紧跟 diary 02:20 之后）。任何失败都不阻塞。
  *
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 
 import { log } from './logger.mjs';

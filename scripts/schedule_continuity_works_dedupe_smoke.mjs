@@ -19,7 +19,7 @@
  *   验证方式：git stash 改动后跑本 smoke 应 🔴 红（见对应 PR）。
  *
  * 跑：DB_PATH=/tmp/sched.db node scripts/schedule_continuity_works_dedupe_smoke.mjs
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 if (process.env.DB_PATH && !process.env.DB_PATH.startsWith('/tmp/')) {
   console.error('🔴 拒绝运行：DB_PATH 非 /tmp。设 DB_PATH=/tmp/sched.db'); process.exit(2);

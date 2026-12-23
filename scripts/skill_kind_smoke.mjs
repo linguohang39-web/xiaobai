@@ -7,7 +7,7 @@
  *      ⑦归档召回 ⑧🔴不碰现有 5 品类/灰度闸关零变更/不碰社交圈
  *
  * 跑：DB_PATH=/tmp/skill.db node scripts/skill_kind_smoke.mjs
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 if (process.env.DB_PATH && !process.env.DB_PATH.startsWith('/tmp/')) {
   console.error('🔴 拒绝运行：DB_PATH 非 /tmp。设 DB_PATH=/tmp/skill.db'); process.exit(2);

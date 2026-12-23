@@ -12,7 +12,7 @@
  * 缓存只缓 verified（作品存在性是单调正事实，永不过期）；负结果不缓存、每次重验。
  * 参数全 env 可调（§13，评审拍板为"观察值"）：48h/周3/生命周期天数都是纯推理值。
  *
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 
 import { webSearch } from './web_search.mjs';

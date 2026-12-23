@@ -11,7 +11,7 @@
  * v1.10.53: 强度整体提一档（用户反馈「美颜可以高一点」），仍刻意不到
  * 网红/塑料感。.env 设 IMAGE_BEAUTIFY_ENABLED=false 可关。
  *
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 
 import sharp from 'sharp';

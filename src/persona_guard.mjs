@@ -3,7 +3,7 @@
  * Persona anchor, output consistency check, and sanitization.
  * First-pass rule-based: no extra AI calls, no blocking hot path.
  *
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 
 import { log } from './logger.mjs';
@@ -37,7 +37,7 @@ const EARLY_INTIMACY_TERMS = [
 // person ("<name>觉得…" where a real person would say "我觉得…"). Shared by the detector
 // (checkPersonaConsistency) and the repair (sanitizeReplyByGuard) so the two never drift.
 // 🔴 The name is bound per-companion from companion.name at call time — never hardcode a
-// specific name here (see bot.mjs "角色名用 companion.name 动态插值·勿硬编溪语").
+// specific name here (see bot.mjs "角色名用 companion.name 动态插值·勿硬编小白").
 const SELF_REF_VERBS = ['觉得', '认为', '想', '以为', '感到', '希望', '会', '要', '想要', '打算'];
 
 // Escape regex metacharacters so a companion name like "A.B" or "小(满)" is matched

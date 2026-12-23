@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # 一键启动脚本：检查 node 版本 -> 装依赖 -> 创建 .env -> 启动
 #
-# Copyright (c) 2026 溪语 AI Contributors. MIT License.
+# Copyright (c) 2026 Xiaobai Contributors. MIT License.
 
 set -euo pipefail
 

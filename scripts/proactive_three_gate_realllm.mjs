@@ -15,7 +15,7 @@
  *   ③ 越线拦住：隔夜追问 / 距离拉拽 / 脆弱 piggyback 想你——三闸协同 drop（reachVerdict + missYouVerdict）
  *   ④ 频率档真生效：随她(4) vs 少一些(2) 一天调度量·都不话痨·区分在（确定性·实跑真实 ensureTodaySchedule）
  *
- * Copyright (c) 2026 溪语 AI Contributors. MIT License.
+ * Copyright (c) 2026 Xiaobai Contributors. MIT License.
  */
 // 🔴 沙箱安全硬闸：db.mjs 在 emotion_state 静态 import 时即按 process.env.DB_PATH 定库（const·懒连接·见 db.mjs:16/24），
 // ESM import 先于本体执行 → DB_PATH 必须由 shell 前缀设好（DB_PATH=/tmp/…·node --env-file 不覆盖已存在 shell env）。
