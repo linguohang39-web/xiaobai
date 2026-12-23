@@ -4,8 +4,9 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-B08968.svg)](./LICENSE)
 
-**AI 情感陪伴与数字记忆。** 一只叼着爱心信封的白色小狗「小白」，住在你的微信和网页里：记得你说过的事，有自己的生活作息和情绪，会主动找你聊天。
+![小白 · 记忆陪伴](assets/cover.png)
 
+**AI 情感陪伴与数字记忆。** 一只叼着爱心信封的白色小狗「小白」，住在你的微信和网页里：记得你说过的事，有自己的生活作息和情绪，会主动找你聊天。
 
 ---
 
@@ -19,7 +20,17 @@
 - **情绪与关系阶段**：OCC 情绪引擎 + 关系阶段（初识 / 熟悉 / 亲近 / 信赖 / 家人），好感随真实互动生长。
 - **多模型接入**：DeepSeek / OpenAI / Claude / 智谱 / 豆包 / 千问 / Kimi / 文心 / Ollama 等，以及任意 OpenAI 兼容端点；首选模型超时自动切备用模型，带健康度路由与熔断退避。
 - **管理员后台**：账号管理、逐用户专属 API 配置（加密存储）、联网搜索（Tavily 等）管理、记忆 Embedding 管理、备用渠道、用户反馈处理。
+- **反馈系统**：首页「联系我们 / 反馈」支持匿名或登录提交反馈建议、账号问题、隐私与数据删除请求；管理员后台集中查看并标记处理状态。
 - **联网搜索**：伙伴可查实时信息（如金价、天气），搜索服务在后台可视化配置。
+- **苹果风奶白 UI**：奶白 / 奶油 / 拿铁 / 可可配色，大面积留白、圆角卡片、柔和阴影与液态玻璃质感，桌面与移动端一致的 Apple 风视觉体验。
+
+## 路线图
+
+- **纪念卡片**：把重要对话、纪念日和共同记忆做成可收藏、可分享的卡片。
+- **网页语音条**：网页端语音消息录制与播放，向微信语音体验看齐。
+- **角色卡导入导出**：把伙伴的人设、偏好与记忆打包为可移植角色卡，方便备份与迁移。
+- **伙伴朋友圈**：伙伴按自己的生活和社交圈发布动态。
+- **共同日记**：用户与伙伴一起记录日常，形成双向的共同记忆。
 
 ## 技术栈
 
@@ -46,6 +57,7 @@ npm start              # 默认 http://localhost:3000
 | `OPENAI_COMPATIBLE_BASE_URL` / `OPENAI_COMPATIBLE_MODEL` | 用任意 OpenAI 兼容端点时填写 |
 | `FALLBACK_MODEL` | 可选，首选模型超时/失败时切换的备用模型名 |
 | `APP_NAME` | 站点名称，默认「小白 · 记忆陪伴」 |
+| `XIAOBAI_DATA_DIR` / `XIAOBAI_SETUP_TOKEN` | 可选：数据目录与远程首次初始化令牌 |
 | `EMAIL_MODE` | 注册验证码邮件：`smtp`（自备邮箱 SMTP）/ `dev_stdout`（验证码打日志，仅本地调试） |
 
 首次启动后打开 `http://localhost:3000/app/setup.html` 创建管理员账号，再注册普通账号、创建伙伴即可聊天。
@@ -53,6 +65,10 @@ npm start              # 默认 http://localhost:3000
 绑定微信（可选）：登录后在控制台扫码绑定 iLink / ClawBot，绑定后即可在微信里与伙伴对话。注意同一绑定凭据只能由一个进程轮询，不要同时在本地和服务器各跑一份。
 
 也可以用 Docker：`docker compose up -d`（见 [docker-compose.yml](./docker-compose.yml)）。云服务器部署参考 [deploy/DEPLOY_ALIYUN.md](./deploy/DEPLOY_ALIYUN.md)。
+
+### 自托管占位说明
+
+`public/robots.txt`、`public/sitemap.xml` 与 `public/index.html` 中的 `xiaobai.example.com` 是自托管占位域名，上线前请替换为你的实际域名；`public/manifest.webmanifest` 中的 PWA 名称、图标与启动路径也请按你的自托管品牌一并检查替换。
 
 ## 合规说明
 

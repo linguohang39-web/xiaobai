@@ -8,10 +8,6 @@
 
 本项目在开发过程中借鉴或直接使用了许多优秀的开源项目和资源，特此致谢。
 
-### 特别致谢
-
-- **Claudecold** — 在项目原型阶段提供了思路、代码评审和 prompt 工程方面的协助。
-
 ### 运行时依赖（npm）
 
 | 包 | 用途 | License |
@@ -45,6 +41,8 @@
 > ⚠️ 本开源仓库 **不分发任何表情包图片本体**，只保留加载机制（`src/stickers.mjs`）和示例 manifest（`assets/stickers/manifest.example.json`）。
 > 单张表情包的版权可能涉及第三方 IP / 影视动漫角色 / 网络梗图等，使用前请自行确认授权并准备你自己的 `assets/stickers/manifest.json`。
 > 缺失 manifest 时，表情包功能会自动禁用，应用仍可正常启动。
+
+> ℹ️ `public/avatars/preset/` 中的预设头像来源不明，本项目不声称对其拥有原创版权；商用前请自行确认授权，或替换为自有素材。
 
 ### AI 服务（运行时按需调用）
 
@@ -82,10 +80,6 @@
 
 This project builds on or directly uses many excellent open-source projects and resources. Thanks to everyone involved.
 
-### Special Thanks
-
-- **Claudecold** — for ideas, code review, and prompt-engineering help during the prototype phase.
-
 ### Runtime Dependencies (npm)
 
 | Package | Purpose | License |
@@ -119,6 +113,8 @@ This project builds on or directly uses many excellent open-source projects and 
 > ⚠️ This open-source repository **does not ship any sticker image files**. Only the loading mechanism (`src/stickers.mjs`) and an example manifest (`assets/stickers/manifest.example.json`) are included.
 > Individual stickers may involve third-party IP — anime / TV characters, memes, user-contributed art — so verify the licensing of any pack you bring and provide your own `assets/stickers/manifest.json`.
 > When the manifest is missing the sticker feature is silently disabled; the app still starts normally.
+
+> ℹ️ The preset avatars under `public/avatars/preset/` are of unknown origin. This project does not claim original authorship; verify licensing or replace them with your own assets before commercial use.
 
 ### AI Services (called at runtime, per user selection)
 

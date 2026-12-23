@@ -5023,6 +5023,7 @@ export function startApiServer() {
 
     res.json({
       ok: true,
+      name: process.env.APP_NAME || '小白 · 记忆陪伴',
       status: 'running',
       setup_required: setupRequired,                          // 用于首次启动浏览器引导
       setup: setupRequired
@@ -5065,6 +5066,6 @@ export function startApiServer() {
     res.status(500).json({ ok: false, error: '服务器内部错误' });
   });
 
-  app.listen(port, '0.0.0.0', () => log('info', `[API] REST 服务已启动 port=${port}`));
+  app.listen(port, '0.0.0.0', () => log('info', `[API] ${process.env.APP_NAME || '小白 · 记忆陪伴'} REST 服务已启动 port=${port}`));
   return app;
 }

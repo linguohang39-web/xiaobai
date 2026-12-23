@@ -1,50 +1,90 @@
 # 小白 · 记忆陪伴 / Xiaobai
 
-> An experimental open-source framework that treats an LLM as a virtual companion character with a complete backstory: 46+ generated life memories, a daily schedule, a 5-stage relationship arc, and a real-person texting cadence. Node.js backend, plain-HTML frontend, plug-in adapters for 9 chat / 5 image / 5 vision / 5 ASR / 4 embedding providers, and an in-browser playground so you can exercise the AI without WeChat. Optional WeChat integration via Tencent iLink / ClawBot using in-browser QR binding.
+> AI 情感陪伴与数字记忆。默认伙伴是一只叼着爱心信封的白色小狗「小白」，住在你的微信和网页里：有长期记忆、自己的生活作息和情绪，会主动找你聊天。你不只可以养小白，还可以添加宠物或人类伙伴，把你们的聊天记录导入成记忆，让它从第一天起就懂你。
 
-> 一个把大模型当作"有完整人生背景的虚拟个体"来调度的开源 AI 陪伴框架。注册时生成 46+ 条具体人生记忆，每天有自己的日程剧本，关系按 5 个阶段自然演进，像真人微信节奏聊天。Node.js 后端 + 纯静态 HTML 前端，多家 chat / image / vision / ASR / embedding provider 通过同一套抽象切换（最新清单见 README）。**网页里就能扫码绑微信、就能直接聊**，没有腾讯 iLink 准入也能用浏览器 playground 完整体验。
+- 定位词：AI 情感陪伴与数字记忆
+- 品牌形象：叼着爱心信封的白色小狗「小白」（黑白线条）
+- 视觉：苹果风奶白 UI（奶白 #FFFBF3 / 奶油 #F6EFE3 / 拿铁 #B08968 / 可可 #7F5539）
+- 协议：MIT
+- 形态：Node.js 单进程 + SQLite + 原生前端，可自托管
 
-## Project
+## 核心功能
 
-- [GitHub repository](https://github.com/linguohang39-web/xiaobai): full source code (MIT licensed)
-- [README (CN + EN)](https://github.com/linguohang39-web/xiaobai/blob/main/README.md): full bilingual documentation
-- [Acknowledgments](https://github.com/linguohang39-web/xiaobai/blob/main/ACKNOWLEDGMENTS.md): runtime dependencies, AI vendors, sticker license note
-- [Security policy](https://github.com/linguohang39-web/xiaobai/blob/main/SECURITY.md): how to report vulnerabilities; sensitive-file list
-- [Latest release](https://github.com/linguohang39-web/xiaobai/releases): version history, semver tags
+- **多伙伴（宠物 + 人类）**：默认伙伴是白色小狗小白；同一用户可添加多个伙伴，宠物支持狗 / 猫 / 兔子 / 仓鼠 / 鸟 / 自定义动物，人类支持朋友 / 家人 / 恋人 / 其他角色。名字、性别、年龄（18+）、种类、星座、性格、外貌、说话风格、称呼均可自定义；宠物按动物生活，人按人生活，不串戏。
+- **星座与个性**：伙伴可设置星座，结合性格、作息与说话风格形成稳定人设。
+- **长期记忆**：自动从对话中提取事实、偏好、事件与情感记忆，带遗忘曲线与按相关性召回；支持置顶、锁定、归档、不提及，以及日 / 周 / 月反思总结。
+- **导入聊天记录生成记忆**：支持 txt / json / csv（兼容 QQ、微信导出格式），先解析说话人、预览提取出的记忆条目，用户确认后才写入；原文不落库、不落盘。
+- **微信 iLink / ClawBot**：网页扫码绑定腾讯 iLink / ClawBot 通道，也可终端二维码登录；支持多账号轮询池、微信内切换伙伴（发送「伙伴列表」「切换 名字」）。
+- **网页端**：落地页、登录注册、首次配置、创建伙伴、聊天工作台（Playground）、记忆管理、聊天记录导入、日记、管理员后台等完整页面。
+- **主动消息**：伙伴按自己的生活作息主动分享生活；每日上限 6 条，刚聊过 45 分钟内不打扰，深夜不发；网页用户收到主动消息会进入聊天记录。
+- **情绪与关系**：OCC 情绪引擎 + 关系阶段（初识 / 熟悉 / 亲近 / 信赖 / 家人），好感随真实互动生长。
+- **多模型接入**：DeepSeek / OpenAI / Claude / 智谱 / 豆包 / 千问 / Kimi / 文心 / Ollama 与任意 OpenAI 兼容端点；首选模型 10 秒超时切备用，带健康度路由与熔断；后台任务（日程 / 记忆提取）限并发、失败冷却，聊天优先。
+- **联网搜索**：伙伴可查询实时信息（如金价、天气），搜索服务在管理员后台配置，Key 脱敏展示。
+- **管理员后台**：账号管理、逐用户专属 API 配置（AES-256-GCM 加密，按 account_id 隔离，绝不串号）、联网搜索管理、Embedding 管理、备用渠道、用量与成本统计、反馈处理。
+- **每用户 API 配置**：管理员可为单个用户配置专属模型渠道与 Key；未配置的用户走全局默认渠道。
+- **反馈系统**：首页「联系我们 / 反馈」支持匿名或登录提交反馈建议、账号问题、隐私与数据删除请求；管理员后台可查看并标记 open / done。
+- **苹果风奶白 UI**：奶白 / 奶油 / 拿铁 / 可可色系，留白、圆角卡片、柔和阴影与液态玻璃质感，桌面与移动端一致。
 
-## Quick start
+## 页面入口
 
-- [Quick Start section](https://github.com/linguohang39-web/xiaobai/blob/main/README.md#-quick-start): three install paths (local wizard / docker compose / one-line docker run)
-- [Docker image on GHCR](https://github.com/linguohang39-web/xiaobai/pkgs/container/xiaobai): multi-arch (linux/amd64 + linux/arm64), built by GitHub Actions on every version tag
-- [Setup wizard](https://github.com/linguohang39-web/xiaobai/blob/main/scripts/setup-wizard.mjs): interactive `.env` configuration with native-build preflight
+- `/`：品牌落地页与反馈表单
+- `/app/auth.html`：注册 / 登录（18+ 确认）
+- `/app/setup.html`：首次配置与管理入口
+- `/app/create.html`：创建伙伴向导
+- `/app/playground.html`：浏览器内聊天
+- `/app/dashboard.html`：用户控制台
+- `/app/memories.html`：记忆管理
+- `/app/import.html`：导入聊天记录生成记忆
+- `/app/bind.html`：扫码绑定微信 iLink / ClawBot
+- `/app/diary.html`：日记
+- `/app/admin.html`：管理员后台
+- `/api/health`：健康检查（返回 `name`、`status`、`setup_required`、provider 状态、微信是否已配置、邮件模式；不输出令牌与 Key）
 
-## Architecture
+## 合规与安全
 
-- [System prompt composer](https://github.com/linguohang39-web/xiaobai/blob/main/src/companion.mjs): 18-section dynamic prompt — persona, meta-cognition, relationship stage, today's schedule, recent context, long-term digest, anti-AI-tone rules
-- [Provider façade](https://github.com/linguohang39-web/xiaobai/blob/main/src/providers/chat.mjs): swap between DeepSeek / OpenAI / Anthropic / xAI / Zhipu / Doubao / Qwen / Kimi / Wenxin by changing one `.env` line
-- [WeChat pipeline](https://github.com/linguohang39-web/xiaobai/blob/main/src/bot.mjs) and [browser playground](https://github.com/linguohang39-web/xiaobai/blob/main/src/playground.mjs): two entry points sharing the same reply pipeline
-- [Long-term memory](https://github.com/linguohang39-web/xiaobai/blob/main/src/memory.mjs): semantic embedding recall + importance scoring + daily/weekly/monthly archives
-- [Proactive messaging](https://github.com/linguohang39-web/xiaobai/blob/main/src/proactive.mjs): morning/evening/random check-ins + spontaneous confession + ~2-day scene photos + char-3-gram Jaccard collision detection
-- [Daily schedule generator](https://github.com/linguohang39-web/xiaobai/blob/main/src/plan_tasks.mjs): weekday/weekend-aware 8–12 timed activities, self-healing on cron failure
+- **AI 身份披露**：伙伴明确表明自己是 AI，不冒充真人。
+- **18+**：注册需确认成年；伙伴年龄 <18 拒绝创建，未成年保护无开关。
+- **防沉迷**：连续聊天约 2 小时提醒休息。
+- **危机场景确定性接管**：自伤等危机输入不走大模型，由确定性规则接管并提供 12356 / 110 / 120 等求助信息。
+- **数据权利**：用户可导出、删除自己的全部数据；导出不包含 bot_token、密码哈希、API Key。
+- **导入不落原文**：聊天记录原文不落库、不落盘，只保存用户确认后的记忆条目。
+- **日志不露隐私**：日志不包含聊天内容与密钥。
+- **禁止**：不使用「AI女友」等定位词；不削弱上述合规红线。
 
-## Operations
+## 快速开始
 
-- [Deployment templates](https://github.com/linguohang39-web/xiaobai/tree/main/deploy): systemd unit + nginx reverse-proxy example + step-by-step VPS walkthrough
-- [Docker Compose](https://github.com/linguohang39-web/xiaobai/blob/main/docker-compose.yml): SQLite via volume, restart policy, health check
-- [Issues / roadmap](https://github.com/linguohang39-web/xiaobai/issues): open work items including persistent dedup, SQLite backup automation, safety moderation, TTS, production deployment guide
+```bash
+git clone <本仓库地址> xiaobai
+cd xiaobai
+npm install
+cp .env.example .env   # 至少填写一个大模型 API Key
+npm start              # 默认 http://localhost:3000
+```
 
-## Optional
+首次启动后打开 `http://localhost:3000/app/setup.html` 创建管理员账号，再注册普通账号并创建伙伴。Docker 可用 `docker compose up -d`；云服务器部署见 `deploy/` 与 `docs/`。
 
-- [Email dev mode](https://github.com/linguohang39-web/xiaobai/blob/main/src/email.mjs): when Resend is not configured, verification codes are printed to the service log — first-time signup needs no email service
-- [iLink terminal QR login](https://github.com/linguohang39-web/xiaobai/blob/main/scripts/ilink_login.mjs): headless alternative to in-browser WeChat binding
-- [Avatar generation scripts](https://github.com/linguohang39-web/xiaobai/tree/main/scripts): pre-generated avatar pool builder, aesthetic scoring, persona matching
-- [Sticker loader](https://github.com/linguohang39-web/xiaobai/blob/main/assets/stickers/README.md): mechanism only; the repository does not redistribute third-party sticker images
+## 自托管占位说明
 
-## License
+`public/robots.txt`、`public/sitemap.xml` 与 `public/index.html` 中的 `xiaobai.example.com` 是自托管占位域名，上线前请替换为你的实际域名；`public/manifest.webmanifest` 的 PWA 名称、图标与启动路径也请按自有品牌检查替换。
 
-MIT (https://github.com/linguohang39-web/xiaobai/blob/main/LICENSE)
+## 路线图
 
-## Contact
+- 纪念卡片
+- 网页语音条
+- 角色卡导入导出
+- 伙伴朋友圈
+- 共同日记
 
-- Issues: https://github.com/linguohang39-web/xiaobai/issues
-- Email: 见官网首页「联系我们」区
+## 更多文档
+
+- 完整小白文档：`/llms-full.txt`
+- 中文 / 英文 README：`README.md` / `README.en.md`
+- 贡献指南：`CONTRIBUTING.md`
+- 致谢与第三方依赖：`ACKNOWLEDGMENTS.md`
+- 安全政策：`SECURITY.md`
+- 更新日志：`CHANGELOG.md`
+- 许可证：`LICENSE`（MIT）
+
+## English Summary
+
+Xiaobai is an open-source (MIT) AI emotional-companionship and digital-memory app. The default companion is Xiaobai, a white dog carrying a love-letter envelope. Users can add multiple companions — pets (dog / cat / rabbit / hamster / bird / custom) and humans (friend / family / partner / other) — each with name, gender, age, species, zodiac sign and personality. Companions have long-term memory with a forgetting curve, can ingest chat logs (txt / json / csv) into memories after preview confirmation without storing raw text, chat through WeChat iLink / ClawBot and the web, send proactive messages with daily limits and quiet hours, and grow through five relationship stages. An admin console provides per-user encrypted API configuration, web search, embedding, fallback channels and feedback handling. The UI uses an Apple-style cream/white visual system. Compliance baseline: AI disclosure, 18+, anti-addiction reminders, deterministic crisis takeover, exportable/deletable user data, and never storing imported chat raw text.

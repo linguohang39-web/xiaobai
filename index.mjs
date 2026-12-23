@@ -164,6 +164,7 @@ async function runLoop(botId) {
 }
 
 async function bootstrap() {
+  log('info', `[Main] ${process.env.APP_NAME || '小白 · 记忆陪伴'} 启动中...`);
   getDb();
   log('info', '[Main] 数据库初始化完成');
 
