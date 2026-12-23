@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
+  <meta name="color-scheme" content="light" />
+  <meta name="theme-color" content="#FFFBF3" />
+  <meta name="robots" content="noindex,nofollow" />
+  <title>管理员后台 · 小白</title>
+  <link rel="icon" href="/assets/xiaobai-logo.png" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            sakura:'#B08968','sakura-soft':'#F6EFE3','sakura-deep':'#7F5539',
+            ink:'#3E2F23', mute:'#8A7A6B', line:'#EDE3D3', cloud:'#FFFBF3',
+            danger:'#FF4D4F',
+          },
+          fontFamily: { sans: ['-apple-system','BlinkMacSystemFont','"PingFang SC"','"Hiragino Sans GB"','"Microsoft YaHei"','sans-serif'] },
+          boxShadow: { card: '0 10px 36px rgba(127,85,57,0.10)' },
+          letterSpacing: { tightest: '-0.04em' },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root { --milk:#FFFBF3; --cream:#F6EFE3; --latte:#B08968; --cocoa:#7F5539; --ink:#3E2F23; --mute:#8A7A6B; --line:#EDE3D3; }
+    html { -webkit-font-smoothing: antialiased; scroll-behavior: smooth; }
+    body { background: linear-gradient(180deg, var(--milk) 0%, #FFF6E9 55%, var(--cream) 100%); background-attachment: fixed; }
+    ::selection { background: rgba(176,137,104,.35); }
+    ::-webkit-scrollbar { width:10px; height:10px; }
+    ::-webkit-scrollbar-thumb { background:#DCC7AC; border-radius:9999px; border:2px solid var(--milk); }
+    ::-webkit-scrollbar-track { background:transparent; }
+    section[id] { scroll-margin-top: 132px; }
+    input, select { min-height:48px; }
+    input:focus, select:focus { outline: none; box-shadow: 0 0 0 3px rgba(176,137,104,.25); border-color: var(--latte) !important; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible { outline:3px solid rgba(176,137,104,.55); outline-offset:2px; }
+    .btn-primary { background: linear-gradient(135deg, var(--latte) 0%, var(--cocoa) 100%); min-height:48px; }
+    .btn-primary:hover:not(:disabled) { box-shadow: 0 14px 36px rgba(127,85,57,.30); }
+    .btn-primary:disabled { opacity:.6; cursor: not-allowed; }
+    .btn-soft, .btn-ghost, .btn-danger-soft { min-height:48px; display:inline-flex; align-items:center; justify-content:center; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .card { background:#FFFDF8; border:1px solid var(--line); }
+    .stat-card { background:#FFFDF8; border:1px solid var(--line); border-radius:20px; padding:18px; box-shadow:0 10px 36px rgba(127,85,57,.08); }
+    .stat-card .stat-val { font-size:22px; font-weight:800; letter-spacing:-.02em; margin-top:4px; overflow-wrap:anywhere; }
+    .nav-link { flex:0 0 auto; padding:10px 16px; min-height:44px; display:inline-flex; align-items:center; border-radius:9999px; font-size:13px; font-weight:700; color:var(--cocoa); background:rgba(246,239,227,.75); border:1px solid var(--line); }
+    .nav-link:hover { background:var(--cream); }
+    .badge { display:inline-flex; align-items:center; gap:5px; padding:3px 10px; border-radius:9999px; font-size:11px; font-weight:700; line-height:1.5; white-space:nowrap; }
+    .badge::before { content:''; width:6px; height:6px; border-radius:9999px; background:currentColor; opacity:.75; }
+    .badge-ok { background:#ECFDF5; color:#047857; }
+    .badge-ban { background:#FEF2F2; color:#DC2626; }
+    .badge-warn { background:#FFF7E6; color:#B45309; }
+    .badge-off { background:var(--cream); color:var(--mute); }
+    .msg-ok { background:#ECFDF5; color:#047857; border:1px solid #A7F3D0; }
+    .msg-err { background:#FEF2F2; color:#DC2626; border:1px solid #FECACA; }
+    .msg-box { padding:10px 14px !important; border-radius:14px !important; line-height:1.6; overflow-wrap:anywhere; }
+    table th { font-weight:700; color:var(--cocoa); white-space:nowrap; }
+    .btn-action { min-height:44px; display:inline-flex; align-items:center; justify-content:center; }
+    .skeleton { color:var(--mute); font-size:13px; padding:18px; }
+    .modal-sheet { border:1px solid var(--line); }
+    @media (max-width: 767px) {
+      section[id] { scroll-margin-top: 148px; }
+      .accounts-table thead { display:none; }
+      .accounts-table, .accounts-table tbody, .accounts-table tr, .accounts-table td { display:block; width:100%; }
+      .accounts-table tr { padding:14px 16px; border-bottom:1px solid var(--line); }
+      .accounts-table td { padding:3px 0 !important; text-align:left !important; overflow-wrap:anywhere; }
+      .accounts-table td::before { content:attr(data-label); display:inline-block; min-width:76px; color:var(--mute); font-size:12px; font-weight:600; }
+      .accounts-table td.cell-actions { padding-top:10px !important; white-space:normal !important; }
+      .accounts-table td.cell-actions::before { display:none; }
+      .accounts-table td.cell-actions .btn-action { margin:0 6px 6px 0 !important; padding:8px 14px !important; }
+      .modal-wrap { align-items:flex-end !important; padding:0 !important; }
+      .modal-sheet { border-radius:28px 28px 0 0 !important; max-height:92vh !important; padding:22px 18px calc(22px + env(safe-area-inset-bottom)) !important; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior:auto; }
+      *, *::before, *::after { transition:none !important; animation:none !important; }
+    }
+  </style>
+  <link rel="stylesheet" href="/apple.css" />
+</head>
+
+<body class="min-h-screen bg-cloud font-sans text-ink antialiased">
+
+  <!-- ====== 登录视图 ====== -->
+  <div id="view-login" class="min-h-screen flex items-center justify-center px-6 py-12">
+    <div class="w-full max-w-[400px]">
+      <div class="text-center mb-8">
+        <img src="/assets/xiaobai-logo.png" alt="小白" class="w-24 h-24 mx-auto mb-4 rounded-[28px] object-cover shadow-card" />
+        <h1 class="text-[28px] font-bold tracking-tightest">管理员后台</h1>
+        <p class="mt-2 text-[14px] text-mute font-medium">登录凭据存在服务器 .admin-credentials 文件中</p>
+      </div>
+      <div class="card rounded-3xl shadow-card p-6 sm:p-8">
+        <form id="form-login" class="space-y-4">
+          <div>
+            <label class="block text-[13px] font-semibold mb-2">用户名</label>
+            <input name="username" type="text" required autocomplete="username"
+                   class="w-full px-4 py-3 text-[15px] bg-cloud border border-line rounded-2xl font-medium" />
+          </div>
+          <div>
+            <label class="block text-[13px] font-semibold mb-2">密码</label>
+            <input name="password" type="password" required autocomplete="current-password"
+                   class="w-full px-4 py-3 text-[15px] bg-cloud border border-line rounded-2xl font-medium mono" />
+          </div>
+          <div id="msg-login" class="hidden text-[13px] font-medium px-3 py-2 rounded-xl"></div>
+          <button type="submit"
+                  class="btn-primary w-full mt-2 py-3.5 text-[15px] font-semibold text-white rounded-full transition-all">
+            登录
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== 主视图 ====== -->
+  <div id="view-main" class="hidden">
+    <header class="sticky top-0 z-40 border-b border-line backdrop-blur" style="background:rgba(255,251,243,.92)">
+      <div class="max-w-[1400px] mx-auto px-4 sm:px-6 pt-3 pb-2 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-3">
+          <img src="/assets/xiaobai-logo.png" alt="小白" class="w-10 h-10 rounded-xl object-cover" />
+          <span class="text-[15px] font-semibold tracking-tight">小白 · 管理员后台</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <button id="btn-reload-stickers" class="btn-ghost text-[13px] px-3 py-2 rounded-xl bg-white/70 border border-line text-ink font-semibold hover:bg-sakura-soft">重载表情包</button>
+          <button id="btn-regen-admin" class="btn-soft text-[13px] px-3 py-2 rounded-xl bg-sakura-soft text-sakura-deep font-semibold hover:bg-sakura/30">重置管理员密码</button>
+          <button id="btn-logout" class="btn-ghost text-[13px] px-3 py-2 rounded-xl bg-white/70 border border-line text-ink font-semibold hover:bg-sakura-soft">退出</button>
+        </div>
+      </div>
+      <nav class="max-w-[1400px] mx-auto px-4 sm:px-6 pb-3 flex gap-2 overflow-x-auto" aria-label="后台导航">
+        <a class="nav-link" href="#sec-overview">概览</a>
+        <a class="nav-link" href="#sec-cost">成本</a>
+        <a class="nav-link" href="#sec-search">联网搜索</a>
+        <a class="nav-link" href="#sec-embedding">Embedding</a>
+        <a class="nav-link" href="#sec-fallback">备用渠道</a>
+        <a class="nav-link" href="#sec-accounts">账号</a>
+        <a class="nav-link" href="#sec-feedback">用户反馈 <span id="feedback-open-count" class="hidden ml-1 px-2 py-0.5 rounded-full bg-red-100 text-red-600 text-[11px] font-bold"></span></a>
+      </nav>
+    </header>
+
+    <main class="max-w-[1400px] mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-8 sm:space-y-10">
+
+      <!-- 今日总览 -->
+      <section id="sec-overview">
+        <h2 class="text-[20px] font-bold tracking-tightest mb-4">今日总览</h2>
+        <div id="stats-grid" class="grid grid-cols-2 md:grid-cols-5 gap-3 sm:gap-4"><div class="stat-card skeleton">加载中…</div></div>
+      </section>
+
+      <!-- 成本概览 (P1-7) -->
+      <section id="sec-cost">
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="text-[20px] font-bold tracking-tightest">成本概览 <span id="cost-range" class="text-[13px] text-mute font-medium"></span></h2>
+          <select id="cost-days" class="text-[13px] border border-line rounded-lg px-2 py-1 bg-white">
+            <option value="1">今日</option><option value="7" selected>近 7 天</option><option value="30">近 30 天</option>
+          </select>
+        </div>
+        <div id="cost-grid" class="grid grid-cols-2 md:grid-cols-5 gap-3 sm:gap-4 mb-4"><div class="stat-card skeleton">加载中…</div></div>
+        <div class="grid md:grid-cols-2 gap-4">
+          <div class="card rounded-2xl p-5 shadow-card"><div class="text-[13px] font-bold mb-2">按能力（哪类最烧钱）</div><div id="cost-by-cap" class="text-[13px]"></div></div>
+          <div class="card rounded-2xl p-5 shadow-card"><div class="text-[13px] font-bold mb-2">按模型</div><div id="cost-by-model" class="text-[13px]"></div></div>
+        </div>
+        <div id="cost-note" class="text-[12px] text-mute mt-2"></div>
+      </section>
+
+      <!-- 联网搜索 API 管理 -->
+      <section id="sec-search">
+        <div class="flex items-center gap-3 mb-4">
+          <h2 class="text-[20px] font-bold tracking-tightest">联网搜索</h2>
+          <span id="search-status-badge" class="badge badge-off">加载中…</span>
+        </div>
+        <div class="card rounded-3xl shadow-card p-5 sm:p-6">
+          <p class="text-[13px] text-mute mb-5">伙伴回答金价、天气、新闻等实时问题时用的搜索服务。保存后立即生效，不用重启。推荐 Tavily（免费 1000 次/月）。</p>
+          <div class="grid md:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-[13px] font-semibold mb-2">服务商</label>
+              <select id="search-provider" class="w-full px-4 py-3 text-[15px] bg-cloud border border-line rounded-2xl font-medium">
+                <option value="off">关闭</option>
+                <option value="tavily">Tavily（推荐，免费 1000 次/月）</option>
+                <option value="serpapi">SerpAPI（免费 100 次/月）</option>
+                <option value="brave">Brave Search（免费 2000 次/月）</option>
+                <option value="searxng">SearXNG（自托管）</option>
+              </select>
+              <p id="search-provider-note" class="text-[12px] text-mute mt-2"></p>
+            </div>
+            <div id="search-key-row">
+              <label class="block text-[13px] font-semibold mb-2">API Key</label>
+              <input id="search-api-key" type="password" autocomplete="off" spellcheck="false"
+                     placeholder="粘贴 API Key（留空表示不修改）"
+                     class="w-full px-4 py-3 text-[15px] bg-cloud border border-line rounded-2xl font-medium mono" />
+              <p id="search-key-status" class="text-[12px] text-mute mt-2"></p>
+            </div>
+            <div id="search-base-row" class="hidden">
+              <label class="block text-[13px] font-semibold mb-2">SearXNG 地址</label>
+              <input id="search-base-url" type="url" autocomplete="off" spellcheck="false"
+                     placeholder="https://searx.example.com"
+                     class="w-full px-4 py-3 text-[15px] bg-cloud border border-line rounded-2xl font-medium mono" />
+              <p class="text-[12px] text-mute mt-2">自托管 SearXNG 实例的 base URL</p>
+            </div>
+          </div>
+          <div id="msg-search" class="hidden text-[13px] font-medium px-3 py-2 rounded-xl mt-4"></div>
+          <div class="flex flex-wrap gap-3 mt-5">
+            <button id="btn-search-save" class="btn-primary px-6 py-3 text-[14px] font-semibold text-white rounded-full transition-all">保存</button>
+            <button id="btn-search-test" class="btn-soft px-6 py-3 text-[14px] font-semibold bg-sakura-soft text-sakura-deep rounded-full hover:bg-sakura/30">测试连通</button>
+            <button id="btn-search-clear-key" class="btn-danger-soft px-6 py-3 text-[14px] font-semibold bg-white border border-red-100 text-danger rounded-full hover:bg-red-50">清除已存 Key</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 记忆 Embedding 管理 -->
+      <section id="sec-embedding">
+        <div class="flex items-center gap-3 mb-4">
+          <h2 class="text-[20px] font-bold tracking-tightest">记忆 Embedding</h2>
+          <span id="embedding-status-badge" class="badge badge-off">加载中…</span>
+        </div>
+        <div class="card rounded-3xl shadow-card p-5 sm:p-6">
+          <p class="text-[13px] text-mute mb-5">伙伴长期记忆的语义检索靠它：聊到相关话题时能想起以前的事。没配时降级为关键词召回。保存后立即生效，已有记忆会自动补向量。推荐硅基流动 BAAI/bge-m3（免费）。</p>
+          <div class="grid md:grid-cols-3 gap-4">
+            <div>
+              <label class="block text-[13px] font-semibold mb-2">服务商</label>
+              <select id="embedding-provider" class="w-full px-4 py-3 text-[15px] bg-cloud border border-line rounded-2xl font-medium">
+                <option value="off">关闭</option>
+                <option value="siliconflow">硅基流动（免费）</option>
+                <option value="zhipu">智谱</option>
+                <option value="gemini">Google Gemini</option>
+                <option value="openai">OpenAI</option>
+                <option value="qwen">通义千问 DashScope</option>
+              </select>
+              <p id="embedding-provider-note" class="text-[12px] text-mute mt-2"></p>
+            </div>
+            <div id="embedding-key-row">
+              <label class="block text-[13px] font-semibold mb-2">API Key</label>
+              <input id="embedding-api-key" type="password" autocomplete="off" spellcheck="false"
+                     placeholder="粘贴 API Key（留空表示不修改）"
+                     class="w-full px-4 py-3 text-[15px] bg-cloud border border-line rounded-2xl font-medium mono" />
+              <p id="embedding-key-status" class="text-[12px] text-mute mt-2"></p>
+            </div>
+            <div id="embedding-model-row">
+              <label class="block text-[13px] font-semibold mb-2">模型名</label>
+              <input id="embedding-model" type="text" autocomplete="off" spellcheck="false"
+                     placeholder="embedding-3"
+                     class="w-full px-4 py-3 text-[15px] bg-cloud border border-line rounded-2xl font-medium mono" />
+              <p class="text-[12px] text-mute mt-2">留空用服务商默认模型</p>
+            </div>
+          </div>
+          <div id="msg-embedding" class="hidden text-[13px] font-medium px-3 py-2 rounded-xl mt-4"></div>
+          <div class="flex flex-wrap gap-3 mt-5">
+            <button id="btn-embedding-save" class="btn-primary px-6 py-3 text-[14px] font-semibold text-white rounded-full transition-all">保存</button>
+            <button id="btn-embedding-test" class="btn-soft px-6 py-3 text-[14px] font-semibold bg-sakura-soft text-sakura-deep rounded-full hover:bg-sakura/30">测试连通</button>
+            <button id="btn-embedding-clear-key" class="btn-danger-soft px-6 py-3 text-[14px] font-semibold bg-white border border-red-100 text-danger rounded-full hover:bg-red-50">清除已存 Key</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 第二聊天渠道兜底管理 -->
+      <section id="sec-fallback">
+        <div class="flex items-center gap-3 mb-4">
+          <h2 class="text-[20px] font-bold tracking-tightest">备用渠道</h2>
+          <span id="fallback-status-badge" class="badge badge-off">加载中…</span>
+        </div>
+        <div class="card rounded-3xl shadow-card p-5 sm:p-6">
+          <p class="text-[13px] text-mute mb-5">主渠道（全局配置 / 每用户专属 API）全失败或熔断时，自动切这条渠道回复，伙伴不断线。默认智谱 GLM-5.3-Flash。保存后立即生效。</p>
+          <div class="grid md:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-[13px] font-semibold mb-2">开关</label>
+              <select id="fallback-enabled" class="w-full px-4 py-3 text-[15px] bg-cloud border border-line rounded-2xl font-medium">
+                <option value="1">启用兜底</option>
+                <option value="0">关闭</option>
+              </select>
+              <p id="fallback-note" class="text-[12px] text-mute mt-2"></p>
+            </div>
+            <div>
+              <label class="block text-[13px] font-semibold mb-2">API Key</label>
+              <input id="fallback-api-key" type="password" autocomplete="off" spellcheck="false"
+                     placeholder="粘贴 API Key（留空表示不修改）"
+                     class="w-full px-4 py-3 text-[15px] bg-cloud border border-line rounded-2xl font-medium mono" />
+              <p id="fallback-key-status" class="text-[12px] text-mute mt-2"></p>
+            </div>
+            <div>
+              <label class="block text-[13px] font-semibold mb-2">Base URL</label>
+              <input id="fallback-base-url" type="url" autocomplete="off" spellcheck="false"
+                     placeholder="https://open.bigmodel.cn/api/paas/v4"
+                     class="w-full px-4 py-3 text-[15px] bg-cloud border border-line rounded-2xl font-medium mono" />
+              <p class="text-[12px] text-mute mt-2">留空用智谱默认地址</p>
+            </div>
+            <div>
+              <label class="block text-[13px] font-semibold mb-2">模型名</label>
+              <input id="fallback-model" type="text" autocomplete="off" spellcheck="false"
+                     placeholder="glm-5.3-flash"
+                     class="w-full px-4 py-3 text-[15px] bg-cloud border border-line rounded-2xl font-medium mono" />
+              <p class="text-[12px] text-mute mt-2">留空用默认 glm-5.3-flash</p>
+            </div>
+          </div>
+          <div id="msg-fallback" class="hidden text-[13px] font-medium px-3 py-2 rounded-xl mt-4"></div>
+          <div class="flex flex-wrap gap-3 mt-5">
+            <button id="btn-fallback-save" class="btn-primary px-6 py-3 text-[14px] font-semibold text-white rounded-full transition-all">保存</button>
+            <button id="btn-fallback-test" class="btn-soft px-6 py-3 text-[14px] font-semibold bg-sakura-soft text-sakura-deep rounded-full hover:bg-sakura/30">测试连通</button>
+            <button id="btn-fallback-clear-key" class="btn-danger-soft px-6 py-3 text-[14px] font-semibold bg-white border border-red-100 text-danger rounded-full hover:bg-red-50">清除已存 Key</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 账号列表 -->
+      <section id="sec-accounts">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
+          <h2 class="text-[20px] font-bold tracking-tightest">账号列表</h2>
+          <div class="flex gap-2">
+            <input id="search-input" type="text" placeholder="按用户名 / 邮箱搜索"
+                   class="flex-1 sm:w-72 px-4 py-2 text-[14px] bg-white border border-line rounded-2xl" />
+            <button id="btn-search" class="btn-ghost px-5 py-2 text-[13px] font-semibold bg-white border border-line rounded-2xl hover:bg-sakura-soft">搜索</button>
+          </div>
+        </div>
+        <div class="card rounded-3xl shadow-card overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="accounts-table w-full text-[13px]">
+              <thead class="bg-cloud border-b border-line">
+                <tr>
+                  <th class="text-left px-4 py-3">ID</th>
+                  <th class="text-left px-4 py-3">用户名</th>
+                  <th class="text-left px-4 py-3">邮箱</th>
+                  <th class="text-left px-4 py-3">状态</th>
+                  <th class="text-left px-4 py-3">微信</th>
+                  <th class="text-left px-4 py-3">API</th>
+                  <th class="text-right px-4 py-3">今日 tokens</th>
+                  <th class="text-right px-4 py-3">今日消息</th>
+                  <th class="text-right px-4 py-3">累计 tokens</th>
+                  <th class="text-left px-4 py-3">注册时间</th>
+                  <th class="text-right px-4 py-3">操作</th>
+                </tr>
+              </thead>
+              <tbody id="accounts-tbody"><tr><td colspan="11" class="skeleton text-center">加载中…</td></tr></tbody>
+            </table>
+          </div>
+          <div class="px-4 py-3 border-t border-line flex items-center justify-between text-[12px] text-mute">
+            <span id="pager-info">—</span>
+            <div class="flex gap-2">
+              <button id="btn-prev" class="btn-ghost px-4 py-2 rounded-xl bg-sakura-soft text-sakura-deep font-semibold disabled:opacity-40" disabled>上一页</button>
+              <button id="btn-next" class="btn-ghost px-4 py-2 rounded-xl bg-sakura-soft text-sakura-deep font-semibold disabled:opacity-40" disabled>下一页</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 用户反馈 -->
+      <section id="sec-feedback">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
+          <h2 class="text-[20px] font-bold tracking-tightest">用户反馈</h2>
+          <div class="flex gap-2">
+            <select id="feedback-filter" class="px-4 py-2 min-h-[44px] text-[14px] bg-white border border-line rounded-2xl font-medium">
+              <option value="all">全部</option><option value="open">未处理</option><option value="done">已处理</option>
+            </select>
+            <button id="btn-feedback-reload" class="btn-ghost px-5 py-2 min-h-[44px] text-[13px] font-semibold bg-white border border-line rounded-2xl hover:bg-sakura-soft">刷新</button>
+          </div>
+        </div>
+        <div id="feedback-list" class="space-y-3"><div class="card rounded-3xl p-5 skeleton">加载中…</div></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ====== 详情弹窗 ====== -->
+  <div id="modal" class="modal-wrap hidden fixed inset-0 bg-black/40 z-50 flex items-center justify-center p-4">
+    <div class="modal-sheet bg-white rounded-3xl max-w-[600px] w-full max-h-[90vh] overflow-y-auto p-6 shadow-card">
+      <div class="flex items-start justify-between mb-4">
+        <h3 id="modal-title" class="text-[18px] font-bold tracking-tightest">账号详情</h3>
+        <button id="modal-close" class="btn-ghost w-11 h-11 rounded-full bg-sakura-soft text-sakura-deep font-bold" aria-label="关闭">✕</button>
+      </div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+
+  <!-- ====== 每用户 API 配置弹窗 ====== -->
+  <div id="api-modal" class="modal-wrap hidden fixed inset-0 bg-black/40 z-50 flex items-center justify-center p-4">
+    <div class="modal-sheet bg-white rounded-3xl max-w-[560px] w-full max-h-[90vh] overflow-y-auto p-6 shadow-card">
+      <div class="flex items-start justify-between mb-2">
+        <h3 id="api-modal-title" class="text-[18px] font-bold tracking-tightest">API 配置</h3>
+        <button id="api-modal-close" class="btn-ghost w-11 h-11 rounded-full bg-sakura-soft text-sakura-deep font-bold" aria-label="关闭">✕</button>
+      </div>
+      <p class="text-[13px] text-mute mb-5">给这个用户单独配一个 OpenAI 兼容 API，他的全部聊天（微信/网页/主动消息/后台任务）走这份配置，额度和模型与别人隔离。没配或清除后走全局默认。保存立即生效。</p>
+      <div class="space-y-4">
+        <div>
+          <label class="block text-[13px] font-semibold mb-2">Base URL</label>
+          <input id="api-base-url" type="url" autocomplete="off" spellcheck="false"
+                 placeholder="https://api.example.com/v1"
+                 class="w-full px-4 py-3 text-[15px] bg-cloud border border-line rounded-2xl font-medium mono" />
+        </div>
+        <div>
+          <label class="block text-[13px] font-semibold mb-2">API Key</label>
+          <input id="api-key" type="password" autocomplete="off" spellcheck="false"
+                 placeholder="粘贴 API Key（留空表示不修改已存 Key）"
+                 class="w-full px-4 py-3 text-[15px] bg-cloud border border-line rounded-2xl font-medium mono" />
+          <p id="api-key-status" class="text-[12px] text-mute mt-2"></p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-[13px] font-semibold mb-2">模型</label>
+            <input id="api-model" type="text" autocomplete="off" spellcheck="false"
+                   placeholder="your-model-name"
+                   class="w-full px-4 py-3 text-[15px] bg-cloud border border-line rounded-2xl font-medium mono" />
+          </div>
+          <div>
+            <label class="block text-[13px] font-semibold mb-2">备用模型（可选）</label>
+            <input id="api-fallback-model" type="text" autocomplete="off" spellcheck="false"
+                   placeholder="your-fallback-model"
+                   class="w-full px-4 py-3 text-[15px] bg-cloud border border-line rounded-2xl font-medium mono" />
+          </div>
+        </div>
+        <label class="flex items-center gap-2 text-[14px] font-medium">
+          <input id="api-enabled" type="checkbox" checked class="w-6 h-6 accent-[#7F5539]" /> 启用专属 API（关闭则暂时走全局默认）
+        </label>
+      </div>
+      <div id="msg-api-config" class="hidden text-[13px] font-medium px-3 py-2 rounded-xl mt-4"></div>
+      <div class="flex flex-wrap gap-3 mt-5">
+        <button id="btn-api-save" class="btn-primary px-6 py-3 text-[14px] font-semibold text-white rounded-full transition-all">保存</button>
+        <button id="btn-api-test" class="btn-soft px-6 py-3 text-[14px] font-semibold bg-sakura-soft text-sakura-deep rounded-full hover:bg-sakura/30">测试连通</button>
+        <button id="btn-api-clear" class="btn-danger-soft px-6 py-3 text-[14px] font-semibold bg-white border border-red-100 text-danger rounded-full hover:bg-red-50">清除配置</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const API = '';
+    const TOKEN_KEY = 'xiyu_admin_token';
+
+    function getToken() { return localStorage.getItem(TOKEN_KEY) || ''; }
+    function setToken(t) { t ? localStorage.setItem(TOKEN_KEY, t) : localStorage.removeItem(TOKEN_KEY); }
+
+    async function call(path, opts = {}) {
+      const token = getToken();
+      const headers = { 'Content-Type': 'application/json', ...(opts.headers || {}) };
+      if (token) headers['Authorization'] = `Bearer ${token}`;
+      const r = await fetch(API + path, { ...opts, headers });
+      const data = await r.json().catch(() => ({}));
+      if (r.status === 401) {
+        setToken(null);
+        showLogin();
+      }
+      return { ok: r.ok, status: r.status, data };
+    }
+
+    function showLogin() {
+      document.getElementById('view-login').classList.remove('hidden');
+      document.getElementById('view-main').classList.add('hidden');
+    }
+    function showMain() {
+      document.getElementById('view-login').classList.add('hidden');
+      document.getElementById('view-main').classList.remove('hidden');
+      loadStats();
+      loadCost();
+      loadSearchConfig();
+      loadEmbeddingConfig();
+      loadFallbackConfig();
+      loadAccounts();
+      loadFeedback();
+    }
+
+    function showMsg(text, kind) {
+      const el = document.getElementById('msg-login');
+      el.textContent = text;
+      el.className = 'msg-box text-[13px] font-medium px-3 py-2 rounded-xl ' +
+        (kind === 'error' ? 'msg-err' : 'msg-ok');
+    }
+
+    // ─── 登录 ───
+    document.getElementById('form-login').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const f = e.target;
+      const { ok, data } = await call('/api/admin/login', {
+        method: 'POST',
+        body: JSON.stringify({ username: f.username.value, password: f.password.value }),
+      });
+      if (!ok) return showMsg(data.error || data.message || '登录失败', 'error');
+      setToken(data.data.token);
+      showMain();
+    });
+
+    document.getElementById('btn-logout').addEventListener('click', () => {
+      setToken(null);
+      showLogin();
+    });
+
+    // ─── 今日总览 ───
+    async function loadStats() {
+      const { ok, data } = await call('/api/admin/stats/today');
+      if (!ok) return;
+      const s = data.data;
+      const cells = [
+        { label: '今日 Tokens', val: s.today.total_tokens.toLocaleString() },
+        { label: '今日消息数', val: s.today.message_count.toLocaleString() },
+        { label: '今日活跃账号', val: s.today.active_accounts.toLocaleString() },
+        { label: '总账号数', val: `${s.total_accounts} (${s.banned_accounts} 封禁)` },
+        { label: '总人设数', val: s.total_companions.toLocaleString() },
+      ];
+      document.getElementById('stats-grid').innerHTML = cells.map(c => `
+        <div class="card rounded-2xl p-5 shadow-card">
+          <div class="text-[12px] text-mute font-medium">${c.label}</div>
+          <div class="text-[22px] font-bold tracking-tight mt-1">${c.val}</div>
+        </div>
+      `).join('');
+    }
+
+    // ─── 成本概览 (P1-7) ───
+    async function loadCost() {
+      const days = document.getElementById('cost-days').value || '7';
+      const { ok, data } = await call('/api/admin/stats/cost?days=' + days);
+      if (!ok) return;
+      const s = data.data;
+      const cur = s.currency || '';
+      const sym = cur === 'CNY' ? '¥' : cur === 'USD' ? '$' : '';
+      const money = (n) => n == null ? '—' : sym + Number(n).toFixed(4) + (sym ? '' : ' ' + cur);
+      document.getElementById('cost-range').textContent = '· 近 ' + s.days + ' 天';
+      const cells = [
+        { label: '总成本', val: money(s.total.cost) },
+        { label: '调用次数', val: (s.total.events || 0).toLocaleString() },
+        { label: '图片数', val: (s.total.images || 0).toLocaleString() },
+        { label: '失败率', val: ((s.failure_rate || 0) * 100).toFixed(1) + '%' },
+        { label: 'p95 延迟', val: s.p95_latency_ms == null ? '—' : s.p95_latency_ms + 'ms' },
+      ];
+      document.getElementById('cost-grid').innerHTML = cells.map(c => `
+        <div class="card rounded-2xl p-5 shadow-card">
+          <div class="text-[12px] text-mute font-medium">${c.label}</div>
+          <div class="text-[22px] font-bold tracking-tight mt-1">${c.val}</div>
+        </div>`).join('');
+      const rows = (arr) => ((arr || []).slice(0, 8).map(r => `
+        <div class="flex justify-between py-1 border-b border-line/40">
+          <span class="text-mute">${escapeHtml(r.key)} <span class="text-[11px]">×${r.count}</span></span>
+          <span class="mono font-semibold">${money(r.cost)}</span>
+        </div>`).join('') || '<div class="text-mute">暂无数据</div>');
+      document.getElementById('cost-by-cap').innerHTML = rows(s.by_capability);
+      document.getElementById('cost-by-model').innerHTML = rows(s.by_model);
+      document.getElementById('cost-note').textContent = s.pricing_configured
+        ? '成本为估算值（按 config/provider_pricing.json）。'
+        : '⚠️ 未配置 config/provider_pricing.json，成本显示为空——填入真实价格后才会计算。';
+    }
+    document.getElementById('cost-days').addEventListener('change', loadCost);
+
+    // ─── 联网搜索 API 管理 ───
+    let searchConfig = null;
+
+    function searchMsg(text, kind) {
+      const el = document.getElementById('msg-search');
+      el.textContent = text;
+      el.className = 'msg-box text-[13px] font-medium px-3 py-2 rounded-xl mt-4 ' +
+        (kind === 'error' ? 'msg-err' : 'msg-ok');
+    }
+
+    function renderSearchConfig() {
+      if (!searchConfig) return;
+      const badge = document.getElementById('search-status-badge');
+      const active = searchConfig.provider;
+      if (!active) {
+        badge.textContent = '已关闭';
+        badge.className = 'badge badge-off';
+      } else if (searchConfig.configured) {
+        badge.textContent = '已配置 · ' + (searchConfig.providers[active]?.label || active);
+        badge.className = 'badge badge-ok';
+      } else {
+        const st = searchConfig.providers[active]?.status;
+        badge.textContent = st === 'placeholder' ? '占位符未填 Key' : '未配置 Key';
+        badge.className = 'badge badge-warn';
+      }
+      document.getElementById('search-provider').value = active || 'off';
+      updateSearchForm();
+    }
+
+    function updateSearchForm() {
+      const p = document.getElementById('search-provider').value;
+      const info = searchConfig?.providers?.[p];
+      document.getElementById('search-key-row').classList.toggle('hidden', p === 'off' || p === 'searxng');
+      document.getElementById('search-base-row').classList.toggle('hidden', p !== 'searxng');
+      document.getElementById('btn-search-clear-key').classList.toggle('hidden', p === 'off' || p === 'searxng');
+      const note = document.getElementById('search-provider-note');
+      if (p === 'off') {
+        note.textContent = '关闭后伙伴只靠模型知识回答，实时问题可能答不上。';
+      } else if (info) {
+        note.innerHTML = escapeHtml(info.note || '') +
+          (info.link ? ` · <a class="text-sakura-deep hover:underline" href="${escapeHtml(info.link)}" target="_blank" rel="noopener">去注册拿 Key</a>` : '');
+      }
+      const keyStatus = document.getElementById('search-key-status');
+      if (info && p !== 'searxng') {
+        if (info.configured) keyStatus.textContent = `已保存 Key：${info.masked_key}（${info.key_source === 'env' ? '来自服务器配置' : '后台保存'}），留空不修改`;
+        else if (info.status === 'placeholder') keyStatus.textContent = '服务器里还是占位符，在这里粘贴真实 Key 保存即可';
+        else keyStatus.textContent = '尚未配置 Key';
+      }
+      if (p === 'searxng' && info?.base_url) {
+        document.getElementById('search-base-url').value = info.base_url;
+      }
+    }
+
+    async function loadSearchConfig() {
+      const { ok, data } = await call('/api/admin/search-config');
+      if (!ok) return;
+      searchConfig = data.data;
+      renderSearchConfig();
+    }
+
+    document.getElementById('search-provider').addEventListener('change', updateSearchForm);
+
+    document.getElementById('btn-search-save').addEventListener('click', async () => {
+      const btn = document.getElementById('btn-search-save');
+      const provider = document.getElementById('search-provider').value;
+      const apiKey = document.getElementById('search-api-key').value.trim();
+      const baseUrl = document.getElementById('search-base-url').value.trim();
+      btn.disabled = true;
+      const { ok, data } = await call('/api/admin/search-config', {
+        method: 'POST',
+        body: JSON.stringify({ provider, api_key: apiKey, base_url: baseUrl }),
+      });
+      btn.disabled = false;
+      if (!ok) return searchMsg(data.error || data.message || '保存失败', 'error');
+      document.getElementById('search-api-key').value = '';
+      searchConfig = data.data;
+      renderSearchConfig();
+      searchMsg(provider === 'off' ? '已关闭联网搜索' : '已保存，立即生效。可以点「测试连通」验证。', 'ok');
+    });
+
+    document.getElementById('btn-search-test').addEventListener('click', async () => {
+      const btn = document.getElementById('btn-search-test');
+      const provider = document.getElementById('search-provider').value;
+      if (provider === 'off') return searchMsg('先选择一个服务商再测试', 'error');
+      const apiKey = document.getElementById('search-api-key').value.trim();
+      const baseUrl = document.getElementById('search-base-url').value.trim();
+      btn.disabled = true;
+      btn.textContent = '测试中…';
+      const { ok, data } = await call('/api/admin/search-config/test', {
+        method: 'POST',
+        body: JSON.stringify({ provider, api_key: apiKey, base_url: baseUrl }),
+      });
+      btn.disabled = false;
+      btn.textContent = '测试连通';
+      if (ok && data.data) {
+        searchMsg(`连通成功：${data.data.label || provider}，耗时 ${data.data.latency_ms}ms，返回 ${data.data.hits} 条结果` +
+          (apiKey ? '（这是未保存的 Key，记得点保存）' : ''), 'ok');
+      } else {
+        searchMsg('连通失败：' + (data.error || data.message || '未知错误'), 'error');
+      }
+    });
+
+    document.getElementById('btn-search-clear-key').addEventListener('click', async () => {
+      const provider = document.getElementById('search-provider').value;
+      if (provider === 'off' || provider === 'searxng') return;
+      if (!confirm('确认清除已保存的 API Key？清除后联网搜索将不可用。')) return;
+      const { ok, data } = await call('/api/admin/search-config', {
+        method: 'POST',
+        body: JSON.stringify({ provider, clear_key: true }),
+      });
+      if (!ok) return searchMsg(data.error || data.message || '清除失败', 'error');
+      document.getElementById('search-api-key').value = '';
+      searchConfig = data.data;
+      renderSearchConfig();
+      searchMsg('已清除 Key', 'ok');
+    });
+
+    // ─── 记忆 Embedding 管理 ───
+    let embeddingConfig = null;
+
+    function embeddingMsg(text, kind) {
+      const el = document.getElementById('msg-embedding');
+      el.textContent = text;
+      el.className = 'msg-box text-[13px] font-medium px-3 py-2 rounded-xl mt-4 ' +
+        (kind === 'error' ? 'msg-err' : 'msg-ok');
+    }
+
+    function renderEmbeddingConfig() {
+      if (!embeddingConfig) return;
+      const badge = document.getElementById('embedding-status-badge');
+      const active = embeddingConfig.provider;
+      if (!active) {
+        badge.textContent = '已关闭';
+        badge.className = 'badge badge-off';
+      } else if (embeddingConfig.configured) {
+        badge.textContent = '已配置 · ' + (embeddingConfig.providers[active]?.label || active);
+        badge.className = 'badge badge-ok';
+      } else {
+        const st = embeddingConfig.providers[active]?.status;
+        badge.textContent = st === 'placeholder' ? '占位符未填 Key' : '未配置 Key';
+        badge.className = 'badge badge-warn';
+      }
+      document.getElementById('embedding-provider').value = active || 'off';
+      const modelInput = document.getElementById('embedding-model');
+      if (document.activeElement !== modelInput) {
+        modelInput.value = embeddingConfig.model_source === 'missing' || embeddingConfig.model_source === 'placeholder'
+          ? '' : (embeddingConfig.model || '');
+      }
+      updateEmbeddingForm();
+    }
+
+    function updateEmbeddingForm() {
+      const p = document.getElementById('embedding-provider').value;
+      const info = embeddingConfig?.providers?.[p];
+      document.getElementById('embedding-key-row').classList.toggle('hidden', p === 'off');
+      document.getElementById('embedding-model-row').classList.toggle('hidden', p === 'off');
+      document.getElementById('btn-embedding-clear-key').classList.toggle('hidden', p === 'off');
+      if (info) document.getElementById('embedding-model').placeholder = info.default_model || '';
+      const note = document.getElementById('embedding-provider-note');
+      if (p === 'off') {
+        note.textContent = '关闭后记忆只靠关键词召回，语义相关但用词不同的事可能想不起来。';
+      } else if (info) {
+        note.innerHTML = escapeHtml(info.note || '') +
+          (info.link ? ` · <a class="text-sakura-deep hover:underline" href="${escapeHtml(info.link)}" target="_blank" rel="noopener">去注册拿 Key</a>` : '');
+      }
+      const keyStatus = document.getElementById('embedding-key-status');
+      if (info) {
+        if (info.configured) keyStatus.textContent = `已保存 Key：${info.masked_key}（${info.key_source === 'env' ? '来自服务器配置' : '后台保存'}），留空不修改`;
+        else if (info.status === 'placeholder') keyStatus.textContent = '服务器里还是占位符，在这里粘贴真实 Key 保存即可';
+        else keyStatus.textContent = '尚未配置 Key';
+      }
+    }
+
+    async function loadEmbeddingConfig() {
+      const { ok, data } = await call('/api/admin/embedding-config');
+      if (!ok) return;
+      embeddingConfig = data.data;
+      renderEmbeddingConfig();
+    }
+
+    document.getElementById('embedding-provider').addEventListener('change', updateEmbeddingForm);
+
+    document.getElementById('btn-embedding-save').addEventListener('click', async () => {
+      const btn = document.getElementById('btn-embedding-save');
+      const provider = document.getElementById('embedding-provider').value;
+      const apiKey = document.getElementById('embedding-api-key').value.trim();
+      const model = document.getElementById('embedding-model').value.trim();
+      btn.disabled = true;
+      const { ok, data } = await call('/api/admin/embedding-config', {
+        method: 'POST',
+        body: JSON.stringify({ provider, api_key: apiKey, model }),
+      });
+      btn.disabled = false;
+      if (!ok) return embeddingMsg(data.error || data.message || '保存失败', 'error');
+      document.getElementById('embedding-api-key').value = '';
+      embeddingConfig = data.data;
+      renderEmbeddingConfig();
+      embeddingMsg(provider === 'off' ? '已关闭记忆 Embedding' : '已保存，立即生效，已有记忆会在后台补向量。可以点「测试连通」验证。', 'ok');
+    });
+
+    document.getElementById('btn-embedding-test').addEventListener('click', async () => {
+      const btn = document.getElementById('btn-embedding-test');
+      const provider = document.getElementById('embedding-provider').value;
+      if (provider === 'off') return embeddingMsg('先选择一个服务商再测试', 'error');
+      const apiKey = document.getElementById('embedding-api-key').value.trim();
+      const model = document.getElementById('embedding-model').value.trim();
+      btn.disabled = true;
+      btn.textContent = '测试中…';
+      const { ok, data } = await call('/api/admin/embedding-config/test', {
+        method: 'POST',
+        body: JSON.stringify({ provider, api_key: apiKey, model }),
+      });
+      btn.disabled = false;
+      btn.textContent = '测试连通';
+      if (ok && data.data) {
+        embeddingMsg(`连通成功：${data.data.label || provider} ${data.data.model}，向量 ${data.data.dim} 维，耗时 ${data.data.latency_ms}ms` +
+          (apiKey ? '（这是未保存的 Key，记得点保存）' : ''), 'ok');
+      } else {
+        embeddingMsg('连通失败：' + (data.error || data.message || '未知错误'), 'error');
+      }
+    });
+
+    document.getElementById('btn-embedding-clear-key').addEventListener('click', async () => {
+      const provider = document.getElementById('embedding-provider').value;
+      if (provider === 'off') return;
+      if (!confirm('确认清除已保存的 API Key？清除后记忆语义检索将降级。')) return;
+      const { ok, data } = await call('/api/admin/embedding-config', {
+        method: 'POST',
+        body: JSON.stringify({ provider, clear_key: true }),
+      });
+      if (!ok) return embeddingMsg(data.error || data.message || '清除失败', 'error');
+      document.getElementById('embedding-api-key').value = '';
+      embeddingConfig = data.data;
+      renderEmbeddingConfig();
+      embeddingMsg('已清除 Key', 'ok');
+    });
+
+    // ─── 第二聊天渠道兜底管理 ───
+    let fallbackConfig = null;
+
+    function fallbackMsg(text, kind) {
+      const el = document.getElementById('msg-fallback');
+      el.textContent = text;
+      el.className = 'msg-box text-[13px] font-medium px-3 py-2 rounded-xl mt-4 ' +
+        (kind === 'error' ? 'msg-err' : 'msg-ok');
+    }
+
+    function renderFallbackConfig() {
+      if (!fallbackConfig) return;
+      const badge = document.getElementById('fallback-status-badge');
+      if (!fallbackConfig.enabled) {
+        badge.textContent = '已关闭';
+        badge.className = 'badge badge-off';
+      } else if (fallbackConfig.configured) {
+        badge.textContent = '已配置 · ' + fallbackConfig.model;
+        badge.className = 'badge badge-ok';
+      } else {
+        badge.textContent = fallbackConfig.key_status === 'placeholder' ? '占位符未填 Key' : '未配置 Key';
+        badge.className = 'badge badge-warn';
+      }
+      document.getElementById('fallback-enabled').value = fallbackConfig.enabled ? '1' : '0';
+      const baseInput = document.getElementById('fallback-base-url');
+      if (document.activeElement !== baseInput) {
+        baseInput.value = fallbackConfig.base_url_source === 'app_settings' ? fallbackConfig.base_url : '';
+      }
+      const modelInput = document.getElementById('fallback-model');
+      if (document.activeElement !== modelInput) {
+        modelInput.value = fallbackConfig.model_source === 'app_settings' ? fallbackConfig.model : '';
+      }
+      document.getElementById('fallback-note').innerHTML =
+        '智谱开放平台标准 API Key，资源包按模型抵扣。' +
+        (fallbackConfig.link ? ` · <a class="text-sakura-deep hover:underline" href="${escapeHtml(fallbackConfig.link)}" target="_blank" rel="noopener">去拿 Key</a>` : '');
+      const keyStatus = document.getElementById('fallback-key-status');
+      if (fallbackConfig.masked_key) keyStatus.textContent = `已保存 Key：${fallbackConfig.masked_key}（${fallbackConfig.key_source === 'env' ? '来自服务器配置' : '后台保存'}），留空不修改`;
+      else if (fallbackConfig.key_status === 'placeholder') keyStatus.textContent = '服务器里还是占位符，在这里粘贴真实 Key 保存即可';
+      else keyStatus.textContent = '尚未配置 Key';
+    }
+
+    async function loadFallbackConfig() {
+      const { ok, data } = await call('/api/admin/fallback-channel-config');
+      if (!ok) return;
+      fallbackConfig = data.data;
+      renderFallbackConfig();
+    }
+
+    document.getElementById('btn-fallback-save').addEventListener('click', async () => {
+      const btn = document.getElementById('btn-fallback-save');
+      btn.disabled = true;
+      const { ok, data } = await call('/api/admin/fallback-channel-config', {
+        method: 'POST',
+        body: JSON.stringify({
+          enabled: document.getElementById('fallback-enabled').value === '1',
+          api_key: document.getElementById('fallback-api-key').value.trim(),
+          base_url: document.getElementById('fallback-base-url').value.trim(),
+          model: document.getElementById('fallback-model').value.trim(),
+        }),
+      });
+      btn.disabled = false;
+      if (!ok) return fallbackMsg(data.error || data.message || '保存失败', 'error');
+      document.getElementById('fallback-api-key').value = '';
+      fallbackConfig = data.data;
+      renderFallbackConfig();
+      fallbackMsg('已保存，立即生效。可以点「测试连通」验证。', 'ok');
+    });
+
+    document.getElementById('btn-fallback-test').addEventListener('click', async () => {
+      const btn = document.getElementById('btn-fallback-test');
+      const apiKey = document.getElementById('fallback-api-key').value.trim();
+      btn.disabled = true;
+      btn.textContent = '测试中…';
+      const { ok, data } = await call('/api/admin/fallback-channel-config/test', {
+        method: 'POST',
+        body: JSON.stringify({
+          api_key: apiKey,
+          base_url: document.getElementById('fallback-base-url').value.trim(),
+          model: document.getElementById('fallback-model').value.trim(),
+        }),
+      });
+      btn.disabled = false;
+      btn.textContent = '测试连通';
+      if (ok && data.data) {
+        fallbackMsg(`连通成功：${data.data.label || ''} ${data.data.model}，耗时 ${data.data.latency_ms}ms` +
+          (apiKey ? '（这是未保存的 Key，记得点保存）' : ''), 'ok');
+      } else {
+        fallbackMsg('连通失败：' + (data.error || data.message || '未知错误'), 'error');
+      }
+    });
+
+    document.getElementById('btn-fallback-clear-key').addEventListener('click', async () => {
+      if (!confirm('确认清除已保存的 API Key？清除后备用渠道将不可用。')) return;
+      const { ok, data } = await call('/api/admin/fallback-channel-config', {
+        method: 'POST',
+        body: JSON.stringify({ clear_key: true }),
+      });
+      if (!ok) return fallbackMsg(data.error || data.message || '清除失败', 'error');
+      document.getElementById('fallback-api-key').value = '';
+      fallbackConfig = data.data;
+      renderFallbackConfig();
+      fallbackMsg('已清除 Key', 'ok');
+    });
+
+    // ─── 账号列表 ───
+    let pagerState = { limit: 50, offset: 0, total: 0, search: null };
+
+    async function loadAccounts() {
+      const params = new URLSearchParams();
+      params.set('limit', pagerState.limit);
+      params.set('offset', pagerState.offset);
+      if (pagerState.search) params.set('search', pagerState.search);
+      const { ok, data } = await call('/api/admin/accounts?' + params.toString());
+      if (!ok) return;
+      pagerState.total = data.data.total;
+
+      const rows = data.data.accounts.map(a => `
+        <tr class="border-b border-line/60 hover:bg-cloud/60">
+          <td class="px-4 py-3 mono" data-label="ID">${a.id}</td>
+          <td class="px-4 py-3 font-semibold" data-label="用户名">${escapeHtml(a.username)}</td>
+          <td class="px-4 py-3 mono text-mute" data-label="邮箱">${escapeHtml(a.email)}</td>
+          <td class="px-4 py-3" data-label="状态">
+            ${a.is_banned ? `<span class="badge badge-ban" title="${escapeHtml(a.banned_reason || '')}">已封禁</span>` : '<span class="badge badge-ok">正常</span>'}
+          </td>
+          <td class="px-4 py-3 text-mute" data-label="微信">${a.wechat_bound ? '已绑定' : '未绑定'}</td>
+          <td class="px-4 py-3" data-label="API">${a.api_config?.configured
+            ? (a.api_config.enabled
+              ? `<span class="badge badge-ok" title="${escapeHtml(a.api_config.model || '')}">专属 API</span>`
+              : '<span class="badge badge-off">专属·已停用</span>')
+            : '<span class="badge badge-off">全局默认</span>'}</td>
+          <td class="px-4 py-3 text-right mono" data-label="今日 tokens">${a.today_tokens.toLocaleString()}</td>
+          <td class="px-4 py-3 text-right mono" data-label="今日消息">${a.today_messages.toLocaleString()}</td>
+          <td class="px-4 py-3 text-right mono" data-label="累计 tokens">${a.total_tokens.toLocaleString()}</td>
+          <td class="px-4 py-3 text-mute text-[12px]" data-label="注册时间">${a.created_at || ''}</td>
+          <td class="cell-actions px-4 py-3 text-right whitespace-nowrap">
+            <button class="btn-action text-[12px] px-3 py-2 rounded-xl bg-sakura-soft text-sakura-deep hover:bg-sakura/30 font-semibold" data-act="detail" data-id="${a.id}">详情</button>
+            <button class="btn-action text-[12px] px-3 py-2 rounded-xl bg-sakura-soft text-sakura-deep hover:bg-sakura/30 font-semibold ml-1" data-act="api-config" data-id="${a.id}" data-username="${escapeHtml(a.username)}">API 配置</button>
+            <!-- v1.9.11: 画像入口 -->
+            <a href="/app/admin-user-profile.html?account_id=${a.id}" class="btn-action text-[12px] px-3 py-2 rounded-xl bg-sakura-soft text-sakura-deep hover:bg-sakura/30 font-semibold ml-1 align-middle">画像</a>
+            ${a.is_banned
+              ? `<button class="btn-action text-[12px] px-3 py-2 rounded-xl bg-emerald-50 text-emerald-700 hover:bg-emerald-100 font-semibold ml-1" data-act="unban" data-id="${a.id}">解封</button>`
+              : `<button class="btn-action text-[12px] px-3 py-2 rounded-xl bg-red-50 text-danger hover:bg-red-100 font-semibold ml-1" data-act="ban" data-id="${a.id}">封禁</button>`}
+            <button class="btn-action text-[12px] px-3 py-2 rounded-xl bg-sakura-soft text-sakura-deep hover:bg-sakura/30 font-semibold ml-1" data-act="reset" data-id="${a.id}">重置密码</button>
+          </td>
+        </tr>
+      `).join('');
+      document.getElementById('accounts-tbody').innerHTML = rows || `<tr><td colspan="11" class="text-center py-12 text-mute">暂无账号，换个关键词试试</td></tr>`;
+
+      const pageStart = pagerState.offset + 1;
+      const pageEnd = Math.min(pagerState.offset + data.data.accounts.length, pagerState.total);
+      document.getElementById('pager-info').textContent = pagerState.total === 0
+        ? '共 0 条'
+        : `第 ${pageStart}–${pageEnd} 条，共 ${pagerState.total} 条`;
+      document.getElementById('btn-prev').disabled = pagerState.offset === 0;
+      document.getElementById('btn-next').disabled = pageEnd >= pagerState.total;
+
+      // 绑定操作按钮
+      document.querySelectorAll('.btn-action').forEach(btn => {
+        btn.addEventListener('click', () => handleAction(btn.dataset.act, btn.dataset.id));
+      });
+    }
+
+    document.getElementById('btn-search').addEventListener('click', () => {
+      pagerState.search = document.getElementById('search-input').value.trim() || null;
+      pagerState.offset = 0;
+      loadAccounts();
+    });
+    document.getElementById('search-input').addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') document.getElementById('btn-search').click();
+    });
+    document.getElementById('btn-prev').addEventListener('click', () => {
+      pagerState.offset = Math.max(0, pagerState.offset - pagerState.limit);
+      loadAccounts();
+    });
+    document.getElementById('btn-next').addEventListener('click', () => {
+      pagerState.offset += pagerState.limit;
+      loadAccounts();
+    });
+
+    // ─── 操作 ───
+    async function handleAction(action, id) {
+      if (action === 'detail') {
+        const { ok, data } = await call(`/api/admin/accounts/${id}`);
+        if (!ok) return alert(data.error || '获取详情失败');
+        showDetail(data.data);
+      } else if (action === 'api-config') {
+        openApiConfig(id);
+      } else if (action === 'ban') {
+        const reason = prompt('封禁原因（可选）：') || '';
+        const { ok, data } = await call(`/api/admin/accounts/${id}/ban`, {
+          method: 'POST', body: JSON.stringify({ reason }),
+        });
+        if (!ok) return alert(data.error || '封禁失败');
+        loadAccounts();
+      } else if (action === 'unban') {
+        if (!confirm('确认解封该账号？')) return;
+        const { ok, data } = await call(`/api/admin/accounts/${id}/unban`, { method: 'POST' });
+        if (!ok) return alert(data.error || '解封失败');
+        loadAccounts();
+      } else if (action === 'reset') {
+        if (!confirm('确认重置该账号密码？\n旧密码将立即失效。')) return;
+        const { ok, data } = await call(`/api/admin/accounts/${id}/reset-password`, { method: 'POST' });
+        if (!ok) return alert(data.error || '重置失败');
+        showResetResult(data.data);
+      }
+    }
+
+    function showDetail(d) {
+      const a = d.account, u = d.usage, h = d.history || [];
+      const historyRows = h.map(r => `
+        <tr class="border-b border-line/40">
+          <td class="px-3 py-2 mono">${r.day}</td>
+          <td class="px-3 py-2 text-right mono">${r.total_tokens.toLocaleString()}</td>
+          <td class="px-3 py-2 text-right mono">${r.message_count}</td>
+        </tr>
+      `).join('') || `<tr><td colspan="3" class="text-center py-4 text-mute text-[12px]">暂无用量记录</td></tr>`;
+
+      document.getElementById('modal-title').textContent = `账号 #${a.id} · ${a.username}`;
+      document.getElementById('modal-body').innerHTML = `
+        <dl class="grid grid-cols-2 gap-3 text-[13px] mb-5">
+          <dt class="text-mute">用户名</dt><dd class="font-semibold">${escapeHtml(a.username)}</dd>
+          <dt class="text-mute">邮箱</dt><dd class="mono">${escapeHtml(a.email)}</dd>
+          <dt class="text-mute">注册时间</dt><dd>${a.created_at || '-'}</dd>
+          <dt class="text-mute">状态</dt><dd>${a.is_banned ? `<span class="badge badge-ban">已封禁</span> ${escapeHtml(a.banned_reason || '')}` : '<span class="badge badge-ok">正常</span>'}</dd>
+          <dt class="text-mute">微信绑定</dt><dd>${d.binding ? `已绑定 (${escapeHtml(d.binding.wechat_user_id.slice(0,16))}…)` : '未绑定'}</dd>
+          <dt class="text-mute">人设</dt><dd>${d.companion ? `${escapeHtml(d.companion.name)} · 好感 ${d.companion.affection_level} (${escapeHtml(d.companion.relationship_stage || '')})` : '未创建'}</dd>
+          <dt class="text-mute">互动历史</dt><dd>${d.companion ? `<button onclick="adminBackfill(${d.companion.id})" class="text-[12px] text-sakura-deep hover:underline">重生成 90 天历史</button> <span id="backfill-result-${d.companion.id}" class="text-[11px] text-mute"></span>` : '-'}</dd>
+        </dl>
+        <div class="bg-cloud rounded-2xl p-4 mb-5">
+          <div class="text-[12px] text-mute font-semibold mb-2">用量统计</div>
+          <div class="grid grid-cols-2 gap-3 text-[13px]">
+            <div>今日 tokens：<span class="font-bold mono">${u.today.total_tokens.toLocaleString()}</span></div>
+            <div>今日消息数：<span class="font-bold mono">${u.today.message_count}</span></div>
+            <div>累计 tokens：<span class="font-bold mono">${u.total.total_tokens.toLocaleString()}</span></div>
+            <div>累计消息数：<span class="font-bold mono">${u.total.message_count}</span></div>
+          </div>
+        </div>
+        <div class="text-[12px] text-mute font-semibold mb-2">近 30 天明细</div>
+        <table class="w-full text-[12px]">
+          <thead><tr class="bg-cloud"><th class="text-left px-3 py-2">日期</th><th class="text-right px-3 py-2">Tokens</th><th class="text-right px-3 py-2">消息数</th></tr></thead>
+          <tbody>${historyRows}</tbody>
+        </table>
+      `;
+      document.getElementById('modal').classList.remove('hidden');
+    }
+
+    // v1.21.3 PR-D: admin 手动重生成互动历史（用户侧按钮已撤，自动化接管）
+    window.adminBackfill = async function(companionId) {
+      const el = document.getElementById('backfill-result-' + companionId);
+      if (!confirm('重生成 90 天互动历史？会覆盖现有虚拟历史（真实对话不受影响）。')) return;
+      if (el) el.textContent = '生成中… 10-30 秒';
+      try {
+        const r = await fetch(`/api/companions/${companionId}/backfill-history`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${localStorage.getItem(TOKEN_KEY) || ''}` },
+          body: JSON.stringify({ force: true, tier: 'full' }),
+        });
+        const d = await r.json();
+        if (el) el.textContent = d.ok ? `✓ ${d.data.turnCount} 条对话 / ${d.data.memoryCount} 条记忆` : ('失败：' + (d.error || ''));
+      } catch (e) { if (el) el.textContent = '失败：' + e.message; }
+    };
+
+    function showResetResult(d) {
+      document.getElementById('modal-title').textContent = '密码已重置';
+      document.getElementById('modal-body').innerHTML = `
+        <p class="text-[14px] mb-4">用户 <span class="font-semibold">${escapeHtml(d.username)}</span>（${escapeHtml(d.email)}）的新密码：</p>
+        <div class="bg-cloud rounded-2xl p-5 text-center mb-4">
+          <div class="mono text-[20px] font-bold tracking-wider select-all">${escapeHtml(d.new_password)}</div>
+        </div>
+        <p class="text-[12px] text-danger mb-4">${escapeHtml(d.note)}</p>
+        <button id="btn-copy-pw" class="btn-primary w-full py-3 text-[14px] font-semibold text-white rounded-full">复制密码</button>
+      `;
+      document.getElementById('modal').classList.remove('hidden');
+      document.getElementById('btn-copy-pw').addEventListener('click', () => {
+        navigator.clipboard.writeText(d.new_password).then(() => {
+          document.getElementById('btn-copy-pw').textContent = '已复制 ✓';
+        });
+      });
+    }
+
+    document.getElementById('modal-close').addEventListener('click', () => {
+      document.getElementById('modal').classList.add('hidden');
+    });
+    document.getElementById('modal').addEventListener('click', (e) => {
+      if (e.target.id === 'modal') document.getElementById('modal').classList.add('hidden');
+    });
+
+    // ─── 重载表情包 ───
+    document.getElementById('btn-reload-stickers').addEventListener('click', async () => {
+      const btn = document.getElementById('btn-reload-stickers');
+      const orig = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = '加载中...';
+      const { ok, data } = await call('/api/admin/stickers/reload', { method: 'POST' });
+      btn.disabled = false;
+      btn.textContent = orig;
+      if (!ok) return alert(data.error || '重载失败');
+      alert(`表情包已重载：${data.data.count} 张`);
+    });
+
+    // ─── 管理员密码重置 ───
+    document.getElementById('btn-regen-admin').addEventListener('click', async () => {
+      if (!confirm('确认重置管理员密码？\n旧密码会立即失效，下次登录需用新密码。')) return;
+      const { ok, data } = await call('/api/admin/regenerate-password', { method: 'POST' });
+      if (!ok) return alert(data.error || '重置失败');
+      document.getElementById('modal-title').textContent = '管理员密码已重置';
+      document.getElementById('modal-body').innerHTML = `
+        <p class="text-[14px] mb-4">新的管理员密码：</p>
+        <div class="bg-cloud rounded-2xl p-5 text-center mb-4">
+          <div class="mono text-[18px] font-bold tracking-wider select-all break-all">${escapeHtml(data.data.new_password)}</div>
+        </div>
+        <p class="text-[12px] text-danger mb-4">${escapeHtml(data.data.note)}</p>
+        <p class="text-[12px] text-mute">同时已写入服务器 <span class="mono">.admin-credentials</span> 文件。</p>
+      `;
+      document.getElementById('modal').classList.remove('hidden');
+    });
+
+    function escapeHtml(s) {
+      return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({
+        '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;',
+      }[c]));
+    }
+
+
+    // ─── 每用户 API 配置 ───
+    let apiConfigAccountId = null;
+    function apiConfigMsg(text, kind) {
+      const el = document.getElementById('msg-api-config');
+      el.textContent = text;
+      el.className = 'msg-box text-[13px] font-medium px-3 py-2 rounded-xl mt-4 ' +
+        (kind === 'ok' ? 'msg-ok' : 'msg-err');
+    }
+    async function openApiConfig(id) {
+      apiConfigAccountId = id;
+      const { ok, data } = await call(`/api/admin/accounts/${id}/api-config`);
+      if (!ok) return alert(data.error || '获取 API 配置失败');
+      const c = data.data;
+      document.getElementById('api-modal-title').textContent = `API 配置 · 账号 #${id}`;
+      document.getElementById('api-base-url').value = c.base_url || 'https://api.example.com/v1';
+      document.getElementById('api-key').value = '';
+      document.getElementById('api-model').value = c.model || '';
+      document.getElementById('api-fallback-model').value = c.fallback_model || '';
+      document.getElementById('api-enabled').checked = c.configured ? !!c.enabled : true;
+      document.getElementById('api-key-status').textContent = c.configured
+        ? `已存 Key：${c.api_key_masked || '***'}（加密存储，留空不修改）`
+        : '尚未配置，当前走全局默认';
+      document.getElementById('msg-api-config').className = 'hidden';
+      document.getElementById('api-modal').classList.remove('hidden');
+    }
+    function apiConfigPayload() {
+      return {
+        base_url: document.getElementById('api-base-url').value.trim(),
+        api_key: document.getElementById('api-key').value.trim(),
+        model: document.getElementById('api-model').value.trim(),
+        fallback_model: document.getElementById('api-fallback-model').value.trim(),
+        enabled: document.getElementById('api-enabled').checked,
+      };
+    }
+    document.getElementById('btn-api-save').addEventListener('click', async () => {
+      const { ok, data } = await call(`/api/admin/accounts/${apiConfigAccountId}/api-config`, {
+        method: 'POST', body: JSON.stringify(apiConfigPayload()),
+      });
+      if (!ok) return apiConfigMsg(data.error || '保存失败', 'err');
+      apiConfigMsg('已保存，立即生效', 'ok');
+      document.getElementById('api-key').value = '';
+      document.getElementById('api-key-status').textContent =
+        `已存 Key：${data.data.api_key_masked || '***'}（加密存储，留空不修改）`;
+      loadAccounts();
+    });
+    document.getElementById('btn-api-test').addEventListener('click', async () => {
+      apiConfigMsg('测试中…', 'ok');
+      const { ok, data } = await call(`/api/admin/accounts/${apiConfigAccountId}/api-config/test`, {
+        method: 'POST', body: JSON.stringify(apiConfigPayload()),
+      });
+      if (ok) apiConfigMsg(`连通成功 · ${data.data.model} · ${data.data.latency_ms}ms`, 'ok');
+      else apiConfigMsg('连通失败：' + (data.error || '未知错误'), 'err');
+    });
+    document.getElementById('btn-api-clear').addEventListener('click', async () => {
+      if (!confirm('清除该用户的专属 API 配置？清除后走全局默认。')) return;
+      const { ok, data } = await call(`/api/admin/accounts/${apiConfigAccountId}/api-config`, { method: 'DELETE' });
+      if (!ok) return apiConfigMsg(data.error || '清除失败', 'err');
+      apiConfigMsg('已清除，回全局默认', 'ok');
+      document.getElementById('api-key-status').textContent = '尚未配置，当前走全局默认';
+      loadAccounts();
+    });
+    document.getElementById('api-modal-close').addEventListener('click', () => {
+      document.getElementById('api-modal').classList.add('hidden');
+    });
+    document.getElementById('api-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'api-modal') document.getElementById('api-modal').classList.add('hidden');
+    });
+
+    // ─── 启动 ───
+
+    // ─── 用户反馈 ───
+    const FEEDBACK_CAT = { suggestion: '反馈建议', account: '账号问题', privacy: '隐私/删除', bug: 'Bug', other: '其他' };
+    function escHtml(t) { return String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+    async function loadFeedback() {
+      const box = document.getElementById('feedback-list');
+      if (!box) return;
+      const status = document.getElementById('feedback-filter')?.value || 'all';
+      const { ok, data } = await call('/api/admin/feedback?status=' + encodeURIComponent(status));
+      if (!ok) { box.innerHTML = '<div class="card rounded-3xl p-5 text-[13px] text-mute">加载失败</div>'; return; }
+      const items = data.data.items || [];
+      const badge = document.getElementById('feedback-open-count');
+      if (badge) { const n = data.data.open_count || 0; badge.textContent = n; badge.classList.toggle('hidden', !n); }
+      if (!items.length) { box.innerHTML = '<div class="card rounded-3xl p-5 text-[13px] text-mute">暂无反馈</div>'; return; }
+      box.innerHTML = items.map(f => `
+        <div class="card rounded-3xl p-5 shadow-card">
+          <div class="flex flex-wrap items-center gap-2 mb-2">
+            <span class="badge ${f.status === 'done' ? 'badge-off' : 'badge-warn'}">${f.status === 'done' ? '已处理' : '未处理'}</span>
+            <span class="text-[13px] font-bold">${escHtml(FEEDBACK_CAT[f.category] || f.category)}</span>
+            <span class="text-[12px] text-mute">${escHtml(f.created_at || '')} · ${f.account_username ? escHtml(f.account_username) : '未登录用户'}${f.contact ? ' · ' + escHtml(f.contact) : ''}</span>
+            <button data-feedback-id="${f.id}" data-feedback-status="${f.status === 'done' ? 'open' : 'done'}" class="feedback-toggle ml-auto px-4 py-2 min-h-[44px] text-[13px] font-semibold rounded-full bg-sakura-soft text-sakura-deep hover:bg-sakura/30">${f.status === 'done' ? '标为未处理' : '标记已处理'}</button>
+          </div>
+          <p class="text-[14px] leading-relaxed whitespace-pre-wrap break-words">${escHtml(f.content)}</p>
+        </div>`).join('');
+      box.querySelectorAll('.feedback-toggle').forEach(btn => btn.addEventListener('click', async () => {
+        const { ok } = await call('/api/admin/feedback/' + btn.dataset.feedbackId + '/status', { method: 'POST', body: JSON.stringify({ status: btn.dataset.feedbackStatus }) });
+        if (ok) loadFeedback();
+      }));
+    }
+    document.getElementById('btn-feedback-reload')?.addEventListener('click', loadFeedback);
+    document.getElementById('feedback-filter')?.addEventListener('change', loadFeedback);
+
+    if (getToken()) showMain(); else showLogin();
+  </script>
+</body>
+</html>

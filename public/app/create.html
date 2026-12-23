@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
+  <meta name="color-scheme" content="light" />
+  <meta name="theme-color" content="#FFFBF3" />
+  <title>定义她 · 小白</title>
+  <link rel="icon" href="/logo.png?v=2" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/app/glass.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            sakura:'#B08968','sakura-soft':'#F6EFE3','sakura-deep':'#7F5539',
+            ink:'#1D1D1F', mute:'#86868B', line:'#F0F0F2', cloud:'#FAFAFA',
+          },
+          fontFamily: { sans: ['-apple-system','BlinkMacSystemFont','"PingFang SC"','"Hiragino Sans GB"','"Microsoft YaHei"','sans-serif'] },
+          boxShadow: {
+            sakura: '0 4px 24px rgba(176, 137, 104, 0.15)',
+            card: '0 12px 48px rgba(0,0,0,0.06)',
+          },
+          letterSpacing: { tightest: '-0.04em' },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    html { -webkit-font-smoothing: antialiased; }
+    input:focus, textarea:focus, select:focus { outline:none; box-shadow: 0 0 0 3px rgba(176,137,104,.25); border-color: #B08968 !important; }
+    .chip {
+      display:inline-flex; align-items:center; gap:6px;
+      padding: 9px 16px; border-radius:9999px; font-size:14px; font-weight:500;
+      background:#FAFAFA; border:1px solid #F0F0F2; color:#1D1D1F;
+      cursor:pointer; transition: all .2s ease;
+    }
+    .chip:hover { border-color:#B08968; }
+    .chip.selected { background: linear-gradient(135deg, #B08968, #7F5539); color:white; border-color: transparent; box-shadow: 0 4px 16px rgba(127,85,57,.3); }
+    .chip.selected .check { display:inline-block; }
+    .chip .check { display:none; }
+    .step-dot { width:8px; height:8px; border-radius:50%; background:#F0F0F2; transition: all .3s ease; }
+    .step-dot.active { background: linear-gradient(135deg, #B08968, #7F5539); width: 28px; border-radius: 9999px; }
+    .step-dot.done { background: #B08968; }
+    .btn-primary { background: linear-gradient(135deg, #B08968 0%, #7F5539 100%); }
+    .btn-primary:hover:not(:disabled) { box-shadow: 0 16px 48px rgba(127,85,57,.32); transform: translateY(-1px); }
+    .slider {
+      -webkit-appearance:none; appearance:none; width:100%; height:6px; border-radius:9999px;
+      background: linear-gradient(to right, #B08968 var(--val,50%), #F0F0F2 var(--val,50%));
+    }
+    .slider::-webkit-slider-thumb {
+      -webkit-appearance:none; appearance:none;
+      width:22px; height:22px; border-radius:50%; background:white; cursor:pointer;
+      box-shadow: 0 2px 8px rgba(127,85,57,.5); border: 2px solid #B08968;
+    }
+    .slider::-moz-range-thumb {
+      width:22px; height:22px; border-radius:50%; background:white; cursor:pointer;
+      box-shadow: 0 2px 8px rgba(127,85,57,.5); border: 2px solid #B08968;
+    }
+    @keyframes fadeUp { from { opacity:0; transform: translateY(16px); } to { opacity:1; transform: translateY(0); } }
+    .step-content { animation: fadeUp .5s cubic-bezier(.16,1,.3,1); }
+    .spinner { animation: spin .8s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+  <!-- v1.13 双语：整页中文→英文字典（chip 的 data-val 保持中文不动，仅可见文字翻译） -->
+  <script>
+    window.XIYU_I18N_TEXT = {
+      "登出": "Log out",
+      "定义你的她": "Define your her",
+      "每一个细节，都让她更像你想象中的样子。": "Every detail makes her closer to the one you imagine.",
+      "她叫什么？": "What's her name?",
+      "先从最基础的开始。": "Let's start with the basics.",
+      "名字": "Name",
+      "年龄": "Age",
+      "身高 (cm)": "Height (cm)",
+      "它是谁？（身份标签）": "Who is she? (identity)",
+      "穿衣风格": "Clothing style",
+      "她的性格": "Her personality",
+      "最多选 4 个标签，描绘她的性格。": "Pick up to 4 tags to shape her personality.",
+      "性格标签": "Personality tags",
+      "内向 → 外向": "Introvert → Extrovert",
+      "她怎么和你说话": "How she talks to you",
+      "这些会影响她每一条回复的语气。": "These shape the tone of every reply.",
+      "说话风格（可多选）": "Speaking style (multi-select)",
+      "回复长度": "Reply length",
+      "表情使用频率": "Emoji frequency",
+      "越高表示她越爱在消息里加表情": "Higher means she adds more emoji to messages",
+      "使用颜文字": "Use kaomoji",
+      "(｡♥‿♥｡) (≧▽≦) 这种风格": "(｡♥‿♥｡) (≧▽≦) style",
+      "你们的故事": "Your story",
+      "这些细节让她对你独一无二。": "These details make her uniquely yours.",
+      "她怎么叫你": "What she calls you",
+      "你怎么叫她": "What you call her",
+      "我们是怎么认识的": "How you met",
+      "她的爱好": "Her hobbies",
+      "（用逗号分隔，聊到这些她会特别来劲）": "(comma-separated; she lights up talking about these)",
+      "共同回忆": "Shared memories",
+      "（选填）": "(optional)",
+      "额外人设": "Extra persona",
+      "她不喜欢的东西": "Things she dislikes",
+      "（聊到这些她会直接说不喜欢，不假装共鸣）": "(she'll say she dislikes these outright — no fake empathy)",
+      "避免提及": "Avoid mentioning",
+      "（完全不会聊的话题）": "(topics she'll never discuss)",
+      "上一步": "Back",
+      "下一步": "Next",
+      "它**默认就对你有好感**（亲近起步，好感 35/100），心里很黏你，但不会直接说。聊得越多关系越深，可以一路走到「信赖 → 家人」。": "She already likes you by default (starts in the \"flirting\" stage, affection 35/100) — secretly into you, but she won't say it outright. The more you chat, the deeper it grows: all the way to \"together → deeply in love.\"",
+      "邻家女孩": "Girl next door",
+      "青梅竹马": "Childhood sweetheart",
+      "学姐": "Senior at school",
+      "傲娇大小姐": "Tsundere lady",
+      "温柔御姐": "Gentle older woman",
+      "同班同学": "Classmate",
+      "网恋对象": "Online crush",
+      "学妹": "Junior at school",
+      "同事": "Coworker",
+      "相亲对象": "Blind date",
+      "校花": "Campus belle",
+      "网友": "Online friend",
+      "甜美": "Sweet",
+      "温柔": "Gentle",
+      "学生装": "School uniform",
+      "帅气": "Cool",
+      "性感": "Sexy",
+      "森系": "Natural/earthy",
+      "活泼": "Lively",
+      "傲娇": "Tsundere",
+      "治愈": "Soothing",
+      "冷静": "Calm",
+      "腹黑": "Scheming",
+      "天然": "Airhead",
+      "毒舌": "Sharp-tongued",
+      "爱撒娇": "Affectionate",
+      "知性": "Intellectual",
+      "文艺": "Artsy",
+      "开朗": "Cheerful",
+      "自然口语": "Casual",
+      "会撒娇": "Coquettish",
+      "偶尔吐槽": "Occasionally snarky",
+      "喜欢鼓励": "Encouraging",
+      "简短直接": "Short & direct",
+      "甜一点": "A bit sweet",
+      "简短 1-2 句": "Short (1–2)",
+      "适中 3-4 句": "Medium (3–4)",
+      "喜欢长聊": "Loves long chats",
+      "听抱怨": "Listening to complaints",
+      "吃辣": "Spicy food",
+      "狗血剧": "Cheesy dramas",
+      "网络梗": "Internet memes",
+      "夜店": "Nightclubs",
+      "说教": "Lecturing",
+      "爹味": "Mansplaining",
+      "算计的人": "Calculating people",
+      "前任": "Exes",
+      "分手": "Breakups",
+      "工作压力": "Work stress",
+      "政治": "Politics",
+      "第": "Step ",
+      "步，共 4 步": " of 4",
+      "例如：宝宝": "e.g. babe",
+      "例如：小溪": "e.g. Xiaoxi",
+      "例如：高中时是邻桌同学": "e.g. we sat next to each other in high school",
+      "例如：看动漫, 喝奶茶, 听周杰伦, 拍照": "e.g. anime, milk tea, J-pop, photography",
+      "自由描述你们之间发生过的事情...": "Describe what happened between you...",
+      "她还有什么独特之处？比如：笑起来有酒窝 / 总去便利店买关东煮 / 认真时会皱眉…": "What else makes her unique? e.g. she has dimples when she smiles / always grabs oden at the convenience store / frowns when she's focused…",
+      "保存并绑定微信": "Save & bind WeChat",
+      "保存修改": "Save changes",
+      "调整她的人设": "Adjust her persona",
+      "保存中...": "Saving...",
+      "保存失败": "Save failed",
+      "人设已更新，即将返回控制台...": "Persona updated, returning to dashboard...",
+      "保存失败，请稍后再试": "Save failed, please try again",
+      "配置已保存，即将进入微信绑定...": "Saved, heading to WeChat binding...",
+      "正在加载已有配置...": "Loading existing config...",
+      "加载失败": "Load failed",
+      "加载失败，请稍后再试": "Load failed, please try again",
+      "缺少 companion_id，无法保存修改": "Missing companion_id, cannot save changes",
+      "缺少 companion_id，无法加载人设": "Missing companion_id, cannot load persona",
+      "账号": "Account"
+};
+  </script>
+  <script src="/app/i18n.js" defer></script>
+  <link rel="stylesheet" href="/apple.css" />
+</head>
+
+<body class="min-h-screen bg-cloud font-sans text-ink antialiased">
+
+  <header class="border-b border-line bg-white/80 backdrop-blur-xl sticky top-0 z-20">
+    <div class="max-w-3xl mx-auto px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="/" class="flex items-center gap-2.5">
+        <img src="/logo-256.webp?v=2" alt="小白" class="w-8 h-8 rounded-lg" />
+        <span class="text-[15px] font-semibold tracking-tight">小白</span>
+      </a>
+      <div class="flex items-center gap-4">
+        <span id="user-badge" class="hidden text-[13px] font-medium text-mute"></span>
+        <button id="btn-logout" class="hidden text-[13px] font-medium text-mute hover:text-ink transition-colors">登出</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-3xl mx-auto px-6 py-10 lg:py-16 relative">
+
+    <!-- 顶部装饰光斑 + 浮动插图 -->
+    <div class="hero-blob is-pink"   style="width:320px;height:320px;top:-60px;left:-40px;"></div>
+    <div class="hero-blob is-violet" style="width:260px;height:260px;top:80px;right:-60px;"></div>
+
+    <div class="text-center mb-10 relative">
+      <img src="/assets/landing/feature-persona.svg" alt=""
+           class="hidden sm:block w-24 h-24 mx-auto mb-5 rounded-2xl shadow-sakura object-cover" loading="lazy" />
+      <p class="text-[14px] font-semibold text-sakura-deep tracking-wider mb-3">第 <span id="step-num">1</span> 步，共 4 步</p>
+      <h1 id="page-title" class="text-[32px] sm:text-[42px] font-bold tracking-tightest leading-tight">定义你的小白</h1>
+      <p class="mt-3 text-[15px] text-mute font-medium">默认是一只叼着信封的白色小狗；也可以创建人类伙伴（朋友、家人、恋人）。名字、性别、年龄都能改成你想象中的样子。</p>
+
+      <div class="flex justify-center gap-2 mt-8" id="step-dots">
+        <span class="step-dot active"></span>
+        <span class="step-dot"></span>
+        <span class="step-dot"></span>
+        <span class="step-dot"></span>
+      </div>
+    </div>
+
+    <div class="glass rounded-3xl p-7 sm:p-10">
+
+      <!-- STEP 1: 基础身份 -->
+      <section data-step="1" class="step-content">
+        <h2 class="text-[22px] font-bold mb-1">她叫什么？</h2>
+        <p class="text-[14px] text-mute font-medium mb-7">先从最基础的开始。</p>
+
+        <div class="space-y-5">
+          <div>
+            <label class="block text-[13px] font-semibold mb-3">伙伴类型</label>
+            <div class="flex flex-wrap gap-2" data-single="type">
+              <button type="button" class="chip" data-val="pet">宠物伙伴</button>
+              <button type="button" class="chip" data-val="human">人类伙伴</button>
+            </div>
+            <p id="type-hint" class="text-[12px] text-mute font-medium mt-2">宠物按动物的生活陪你：睡觉、玩耍、讨摸摸。</p>
+          </div>
+          <div>
+            <label class="block text-[13px] font-semibold mb-2">名字</label>
+            <input name="name" type="text" maxlength="20" value="小白"
+              class="w-full px-4 py-3 text-[15px] bg-cloud border border-line rounded-2xl font-medium" />
+          </div>
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label class="block text-[13px] font-semibold mb-2">年龄（岁）</label>
+              <input name="age" type="number" min="18" max="80" value="22"
+                class="w-full px-4 py-3 text-[15px] bg-cloud border border-line rounded-2xl font-medium" />
+            </div>
+            <div id="height-block" class="hidden">
+              <label class="block text-[13px] font-semibold mb-2">身高 (cm)</label>
+              <input name="height" type="number" min="140" max="200" value="165"
+                class="w-full px-4 py-3 text-[15px] bg-cloud border border-line rounded-2xl font-medium" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-[13px] font-semibold mb-3">性别</label>
+            <div class="flex flex-wrap gap-2" data-single="gender" id="gender-chips">
+              <button type="button" class="chip" data-val="女">妹妹</button>
+              <button type="button" class="chip" data-val="男">弟弟</button>
+              <button type="button" class="chip" data-val="其他">其他</button>
+            </div>
+          </div>
+          <div>
+            <label class="block text-[13px] font-semibold mb-3">星座（可选）</label>
+            <div class="flex flex-wrap gap-2" data-single="zodiac">
+              <button type="button" class="chip" data-val="">不填</button>
+              <button type="button" class="chip" data-val="__random__">随机</button>
+              <button type="button" class="chip" data-val="白羊座">白羊座</button>
+              <button type="button" class="chip" data-val="金牛座">金牛座</button>
+              <button type="button" class="chip" data-val="双子座">双子座</button>
+              <button type="button" class="chip" data-val="巨蟹座">巨蟹座</button>
+              <button type="button" class="chip" data-val="狮子座">狮子座</button>
+              <button type="button" class="chip" data-val="处女座">处女座</button>
+              <button type="button" class="chip" data-val="天秤座">天秤座</button>
+              <button type="button" class="chip" data-val="天蝎座">天蝎座</button>
+              <button type="button" class="chip" data-val="射手座">射手座</button>
+              <button type="button" class="chip" data-val="摩羯座">摩羯座</button>
+              <button type="button" class="chip" data-val="水瓶座">水瓶座</button>
+              <button type="button" class="chip" data-val="双鱼座">双鱼座</button>
+            </div>
+            <p class="text-[12px] text-mute font-medium mt-2">星座会轻轻影响它的性格底色（比如射手座小狗更爱玩），不填也没关系。</p>
+          </div>
+          <div id="species-block">
+            <label class="block text-[13px] font-semibold mb-3">种类</label>
+            <div class="flex flex-wrap gap-2" data-single="species">
+              <button type="button" class="chip" data-val="狗">狗</button>
+              <button type="button" class="chip" data-val="猫">猫</button>
+              <button type="button" class="chip" data-val="兔子">兔子</button>
+              <button type="button" class="chip" data-val="仓鼠">仓鼠</button>
+              <button type="button" class="chip" data-val="鸟">鸟</button>
+              <button type="button" class="chip" data-val="__custom__">自定义动物…</button>
+            </div>
+            <input name="species_custom" type="text" maxlength="20" placeholder="填一种动物，例如：小熊猫 / 柯基 / 布偶猫 / 鹦鹉"
+              class="hidden mt-3 w-full px-4 py-3 text-[15px] bg-cloud border border-line rounded-2xl font-medium" />
+            <p class="text-[12px] text-mute font-medium mt-2">它的生活作息会按种类来过（比如狗不会自称大学生上课）。年龄设定须 18 岁以上（合规要求）。</p>
+          </div>
+          <div id="human-role-block" class="hidden">
+            <label class="block text-[13px] font-semibold mb-3">你们的关系</label>
+            <div class="flex flex-wrap gap-2" data-single="relationship_status">
+              <button type="button" class="chip" data-val="朋友">朋友</button>
+              <button type="button" class="chip" data-val="家人">家人</button>
+              <button type="button" class="chip" data-val="恋人">恋人</button>
+              <button type="button" class="chip" data-val="__custom__">自定义…</button>
+            </div>
+            <input name="relationship_custom" type="text" maxlength="20" placeholder="例如：青梅竹马 / 室友 / 姐姐"
+              class="hidden mt-3 w-full px-4 py-3 text-[15px] bg-cloud border border-line rounded-2xl font-medium" />
+            <p class="text-[12px] text-mute font-medium mt-2">人类伙伴按人的生活陪你：上学上班、吃饭出门、和朋友家人相处。年龄设定须 18 岁以上（合规要求）。</p>
+          </div>
+          <div>
+            <label id="role-title-label" class="block text-[13px] font-semibold mb-3">它是谁？（身份标签）</label>
+            <div class="flex flex-wrap gap-2" data-single="role_title" id="role-title-chips">
+              <button type="button" class="chip" data-val="白色小狗"><i data-lucide="check" class="w-3.5 h-3.5 check"></i>白色小狗</button>
+              <button type="button" class="chip" data-val="黏人小狗"><i data-lucide="check" class="w-3.5 h-3.5 check"></i>黏人小狗</button>
+              <button type="button" class="chip" data-val="傲娇猫咪"><i data-lucide="check" class="w-3.5 h-3.5 check"></i>傲娇猫咪</button>
+              <button type="button" class="chip" data-val="垂耳兔"><i data-lucide="check" class="w-3.5 h-3.5 check"></i>垂耳兔</button>
+              <button type="button" class="chip" data-val="小仓鼠"><i data-lucide="check" class="w-3.5 h-3.5 check"></i>小仓鼠</button>
+              <button type="button" class="chip" data-val="鹦鹉"><i data-lucide="check" class="w-3.5 h-3.5 check"></i>鹦鹉</button>
+              <button type="button" class="chip" data-val="拆家哈士奇"><i data-lucide="check" class="w-3.5 h-3.5 check"></i>拆家哈士奇</button>
+              <button type="button" class="chip" data-val="橘猫"><i data-lucide="check" class="w-3.5 h-3.5 check"></i>橘猫</button>
+              <button type="button" class="chip" data-val="布偶猫"><i data-lucide="check" class="w-3.5 h-3.5 check"></i>布偶猫</button>
+              <button type="button" class="chip" data-val="柯基"><i data-lucide="check" class="w-3.5 h-3.5 check"></i>柯基</button>
+              <button type="button" class="chip" data-val="金毛"><i data-lucide="check" class="w-3.5 h-3.5 check"></i>金毛</button>
+              <button type="button" class="chip" data-val="柴犬"><i data-lucide="check" class="w-3.5 h-3.5 check"></i>柴犬</button>
+              <button type="button" class="chip" data-val="小熊猫"><i data-lucide="check" class="w-3.5 h-3.5 check"></i>小熊猫</button>
+            </div>
+          </div>
+          <div id="clothing-block" class="hidden">
+            <label class="block text-[13px] font-semibold mb-3">穿衣风格</label>
+            <div class="flex flex-wrap gap-2" data-single="clothing_style">
+              <button type="button" class="chip" data-val="甜美"><i data-lucide="check" class="w-3.5 h-3.5 check"></i>甜美</button>
+              <button type="button" class="chip" data-val="温柔"><i data-lucide="check" class="w-3.5 h-3.5 check"></i>温柔</button>
+              <button type="button" class="chip" data-val="学生装"><i data-lucide="check" class="w-3.5 h-3.5 check"></i>学生装</button>
+              <button type="button" class="chip" data-val="帅气"><i data-lucide="check" class="w-3.5 h-3.5 check"></i>帅气</button>
+              <button type="button" class="chip" data-val="性感"><i data-lucide="check" class="w-3.5 h-3.5 check"></i>性感</button>
+              <button type="button" class="chip" data-val="森系"><i data-lucide="check" class="w-3.5 h-3.5 check"></i>森系</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STEP 2: 性格 + 亲密度 -->
+      <section data-step="2" class="step-content hidden">
+        <h2 class="text-[22px] font-bold mb-1">她的性格</h2>
+        <p class="text-[14px] text-mute font-medium mb-7">最多选 4 个标签，描绘她的性格。</p>
+
+        <div class="space-y-7">
+          <div>
+            <label class="block text-[13px] font-semibold mb-3">性格标签</label>
+            <div class="flex flex-wrap gap-2" data-multi="personality_tags" data-max="4">
+              <button type="button" class="chip" data-val="温柔"><i data-lucide="check" class="w-3.5 h-3.5 check"></i>温柔</button>
+              <button type="button" class="chip" data-val="温顺"><i data-lucide="check" class="w-3.5 h-3.5 check"></i>温顺</button>
+              <button type="button" class="chip" data-val="粘人"><i data-lucide="check" class="w-3.5 h-3.5 check"></i>粘人</button>
+              <button type="button" class="chip" data-val="活泼"><i data-lucide="check" class="w-3.5 h-3.5 check"></i>活泼</button>
+              <button type="button" class="chip" data-val="傲娇"><i data-lucide="check" class="w-3.5 h-3.5 check"></i>傲娇</button>
+              <button type="button" class="chip" data-val="治愈"><i data-lucide="check" class="w-3.5 h-3.5 check"></i>治愈</button>
+              <button type="button" class="chip" data-val="冷静"><i data-lucide="check" class="w-3.5 h-3.5 check"></i>冷静</button>
+              <button type="button" class="chip" data-val="腹黑"><i data-lucide="check" class="w-3.5 h-3.5 check"></i>腹黑</button>
+              <button type="button" class="chip" data-val="天然"><i data-lucide="check" class="w-3.5 h-3.5 check"></i>天然</button>
+              <button type="button" class="chip" data-val="毒舌"><i data-lucide="check" class="w-3.5 h-3.5 check"></i>毒舌</button>
+              <button type="button" class="chip" data-val="爱撒娇"><i data-lucide="check" class="w-3.5 h-3.5 check"></i>爱撒娇</button>
+              <button type="button" class="chip" data-val="知性"><i data-lucide="check" class="w-3.5 h-3.5 check"></i>知性</button>
+              <button type="button" class="chip" data-val="文艺"><i data-lucide="check" class="w-3.5 h-3.5 check"></i>文艺</button>
+              <button type="button" class="chip" data-val="开朗"><i data-lucide="check" class="w-3.5 h-3.5 check"></i>开朗</button>
+            </div>
+          </div>
+
+          <div class="bg-sakura-soft/40 rounded-2xl px-4 py-3">
+            <p class="text-[12px] text-sakura-deep font-medium leading-relaxed">
+              <i data-lucide="heart" class="inline w-3.5 h-3.5 align-[-2px]"></i>
+              它**默认就对你有好感**（亲近起步，好感 35/100），心里很黏你，但不会直接说。聊得越多关系越深，可以一路走到「信赖 → 家人」。
+            </p>
+          </div>
+
+          <div>
+            <label class="flex items-center justify-between mb-3">
+              <span class="text-[13px] font-semibold">内向 → 外向</span>
+              <span class="text-[13px] font-semibold text-sakura-deep"><span id="introvert-val">5</span> / 10</span>
+            </label>
+            <input type="range" min="1" max="10" value="5" class="slider" name="introvert_level" />
+          </div>
+        </div>
+      </section>
+
+      <!-- STEP 3: 说话风格 -->
+      <section data-step="3" class="step-content hidden">
+        <h2 class="text-[22px] font-bold mb-1">她怎么和你说话</h2>
+        <p class="text-[14px] text-mute font-medium mb-7">这些会影响她每一条回复的语气。</p>
+
+        <div class="space-y-7">
+          <div>
+            <label class="block text-[13px] font-semibold mb-3">说话风格（可多选）</label>
+            <div class="flex flex-wrap gap-2" data-multi="speech_styles">
+              <button type="button" class="chip" data-val="自然口语"><i data-lucide="check" class="w-3.5 h-3.5 check"></i>自然口语</button>
+              <button type="button" class="chip" data-val="会撒娇"><i data-lucide="check" class="w-3.5 h-3.5 check"></i>会撒娇</button>
+              <button type="button" class="chip" data-val="偶尔吐槽"><i data-lucide="check" class="w-3.5 h-3.5 check"></i>偶尔吐槽</button>
+              <button type="button" class="chip" data-val="喜欢鼓励"><i data-lucide="check" class="w-3.5 h-3.5 check"></i>喜欢鼓励</button>
+              <button type="button" class="chip" data-val="简短直接"><i data-lucide="check" class="w-3.5 h-3.5 check"></i>简短直接</button>
+              <button type="button" class="chip" data-val="甜一点"><i data-lucide="check" class="w-3.5 h-3.5 check"></i>甜一点</button>
+              <button type="button" class="chip" data-val="文艺"><i data-lucide="check" class="w-3.5 h-3.5 check"></i>文艺</button>
+              <button type="button" class="chip" data-val="活泼"><i data-lucide="check" class="w-3.5 h-3.5 check"></i>活泼</button>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-[13px] font-semibold mb-3">回复长度</label>
+            <div class="flex flex-wrap gap-2" data-single="reply_length">
+              <button type="button" class="chip" data-val="简短(1-2句)"><i data-lucide="check" class="w-3.5 h-3.5 check"></i>简短 1-2 句</button>
+              <button type="button" class="chip" data-val="适中(3-4句)"><i data-lucide="check" class="w-3.5 h-3.5 check"></i>适中 3-4 句</button>
+              <button type="button" class="chip" data-val="喜欢长聊"><i data-lucide="check" class="w-3.5 h-3.5 check"></i>喜欢长聊</button>
+            </div>
+          </div>
+
+          <div>
+            <label class="flex items-center justify-between mb-3">
+              <span class="text-[13px] font-semibold">表情使用频率</span>
+              <span class="text-[13px] font-semibold text-sakura-deep"><span id="emoji-val">5</span> / 10</span>
+            </label>
+            <input type="range" min="0" max="10" value="5" class="slider" name="use_emoji_level" />
+            <p class="text-[12px] text-mute font-medium mt-2">越高表示她越爱在消息里加表情</p>
+          </div>
+
+          <label class="flex items-center justify-between p-4 bg-cloud rounded-2xl cursor-pointer hover:bg-sakura-soft/50 transition-colors">
+            <div>
+              <div class="text-[14px] font-semibold">使用颜文字</div>
+              <div class="text-[12px] text-mute font-medium mt-0.5">(｡♥‿♥｡) (≧▽≦) 这种风格</div>
+            </div>
+            <input type="checkbox" name="use_kaomoji" class="w-5 h-5 accent-sakura-deep" />
+          </label>
+        </div>
+      </section>
+
+      <!-- STEP 4: 称呼 + 关系背景 -->
+      <section data-step="4" class="step-content hidden">
+        <h2 class="text-[22px] font-bold mb-1">你们的故事</h2>
+        <p class="text-[14px] text-mute font-medium mb-7">这些细节让她对你独一无二。</p>
+
+        <div class="space-y-5">
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label class="block text-[13px] font-semibold mb-2">她怎么叫你</label>
+              <input name="call_user_as" type="text" maxlength="10" value="主人" placeholder="例如：主人"
+                class="w-full px-4 py-3 text-[15px] bg-cloud border border-line rounded-2xl font-medium" />
+            </div>
+            <div>
+              <label class="block text-[13px] font-semibold mb-2">你怎么叫她</label>
+              <input name="user_call_her_as" type="text" maxlength="10" value="小白" placeholder="例如：小白"
+                class="w-full px-4 py-3 text-[15px] bg-cloud border border-line rounded-2xl font-medium" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-[13px] font-semibold mb-2">我们是怎么认识的</label>
+            <input name="how_met" type="text" maxlength="80" placeholder="例如：高中时是邻桌同学"
+              class="w-full px-4 py-3 text-[15px] bg-cloud border border-line rounded-2xl font-medium" />
+          </div>
+
+          <div>
+            <label class="block text-[13px] font-semibold mb-2">她的爱好 <span class="text-mute font-medium">（用逗号分隔，聊到这些她会特别来劲）</span></label>
+            <input name="hobbies" type="text" maxlength="120" value="散步, 玩球, 晒太阳, 讨摸摸" placeholder="例如：散步, 玩球, 晒太阳, 讨摸摸"
+              class="w-full px-4 py-3 text-[15px] bg-cloud border border-line rounded-2xl font-medium" />
+          </div>
+
+          <div>
+            <label class="block text-[13px] font-semibold mb-2">共同回忆 <span class="text-mute font-medium">（选填）</span></label>
+            <textarea name="shared_memory" rows="3" maxlength="200" placeholder="自由描述你们之间发生过的事情..."
+              class="w-full px-4 py-3 text-[15px] bg-cloud border border-line rounded-2xl font-medium resize-none"></textarea>
+          </div>
+
+          <div>
+            <label class="block text-[13px] font-semibold mb-2">额外人设 <span class="text-mute font-medium">（选填）</span></label>
+            <textarea name="persona_prompt" rows="3" maxlength="300" placeholder="它还有什么独特之处？比如：白色毛发、喜欢叼着信封、温顺粘人…"
+              class="w-full px-4 py-3 text-[15px] bg-cloud border border-line rounded-2xl font-medium resize-none">一只白色小狗，毛茸茸的白色毛发，喜欢叼着信封跑来跑去，温顺粘人，最爱陪在主人身边。</textarea>
+          </div>
+
+          <div class="flex flex-wrap gap-2" data-multi="dislikes">
+            <span class="block w-full text-[13px] font-semibold mb-1">她不喜欢的东西 <span class="text-mute font-normal">（聊到这些她会直接说不喜欢，不假装共鸣）</span></span>
+            <button type="button" class="chip" data-val="听抱怨"><i data-lucide="check" class="w-3.5 h-3.5 check"></i>听抱怨</button>
+            <button type="button" class="chip" data-val="吃辣"><i data-lucide="check" class="w-3.5 h-3.5 check"></i>吃辣</button>
+            <button type="button" class="chip" data-val="狗血剧"><i data-lucide="check" class="w-3.5 h-3.5 check"></i>狗血剧</button>
+            <button type="button" class="chip" data-val="网络梗"><i data-lucide="check" class="w-3.5 h-3.5 check"></i>网络梗</button>
+            <button type="button" class="chip" data-val="夜店"><i data-lucide="check" class="w-3.5 h-3.5 check"></i>夜店</button>
+            <button type="button" class="chip" data-val="说教"><i data-lucide="check" class="w-3.5 h-3.5 check"></i>说教</button>
+            <button type="button" class="chip" data-val="爹味"><i data-lucide="check" class="w-3.5 h-3.5 check"></i>爹味</button>
+            <button type="button" class="chip" data-val="算计的人"><i data-lucide="check" class="w-3.5 h-3.5 check"></i>算计的人</button>
+          </div>
+
+          <div class="flex flex-wrap gap-2" data-multi="forbidden_topics">
+            <span class="block w-full text-[13px] font-semibold mb-1">避免提及 <span class="text-mute font-normal">（完全不会聊的话题）</span></span>
+            <button type="button" class="chip" data-val="前任"><i data-lucide="check" class="w-3.5 h-3.5 check"></i>前任</button>
+            <button type="button" class="chip" data-val="分手"><i data-lucide="check" class="w-3.5 h-3.5 check"></i>分手</button>
+            <button type="button" class="chip" data-val="工作压力"><i data-lucide="check" class="w-3.5 h-3.5 check"></i>工作压力</button>
+            <button type="button" class="chip" data-val="政治"><i data-lucide="check" class="w-3.5 h-3.5 check"></i>政治</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Buttons -->
+      <div class="mt-10 pt-7 border-t border-line flex items-center justify-between gap-3">
+        <button id="btn-back" class="px-6 py-3 text-[14px] font-semibold text-ink rounded-full border border-line hover:border-mute transition-all hidden">
+          <i data-lucide="chevron-left" class="inline w-4 h-4 align-[-3px]"></i>
+          上一步
+        </button>
+        <div class="flex-1"></div>
+        <button id="btn-next" class="btn-primary px-7 py-3 text-[14px] font-semibold text-white rounded-full shadow-sakura transition-all">
+          下一步
+          <i data-lucide="chevron-right" class="inline w-4 h-4 align-[-3px]"></i>
+        </button>
+      </div>
+    </div>
+
+    <p id="msg" class="hidden text-center text-[14px] font-medium mt-6 px-4 py-3 rounded-xl"></p>
+  </main>
+
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script>
+    lucide.createIcons({ attrs: { 'stroke-width': 1.8 } });
+
+    // ─── Auth guard ────────────────────────────────────────────────────────
+    // 如果 token 在但 user 不在（早期 setup wizard 漏存了 xiyu_user），
+    // 异步从 /api/auth/me 回填一次，避免无谓地弹回登录页。
+    let user = JSON.parse(localStorage.getItem('xiyu_user') || 'null');
+    const token = localStorage.getItem('xiyu_token') || '';
+    if (!token) location.href = '/app/auth.html';
+    if (token && !user) {
+      // 用占位 user 让初始化代码不崩；/auth/me 回来后再覆盖
+      user = { id: 0, username: '账号' };
+      fetch('/api/auth/me', { headers: { Authorization: `Bearer ${token}` } })
+        .then(r => r.json())
+        .then(d => {
+          if (d.ok && d.data?.authenticated && d.data?.user) {
+            const u = { id: d.data.user.id, username: d.data.user.display_name };
+            localStorage.setItem('xiyu_user', JSON.stringify(u));
+            user.id = u.id; user.username = u.username;
+            const badge = document.getElementById('user-badge');
+            if (badge) badge.textContent = u.username;
+          } else {
+            localStorage.removeItem('xiyu_token');
+            location.href = '/app/auth.html';
+          }
+        })
+        .catch(() => { /* 网络瞬时失败先不强弹，给用户机会 */ });
+    }
+
+    const _origFetch = window.fetch;
+    window.fetch = function(url, init = {}) {
+      const isApi = typeof url === 'string' && url.startsWith('/api/');
+      if (isApi) init.headers = { ...(init.headers || {}), Authorization: `Bearer ${token}` };
+      return _origFetch(url, init).then(res => {
+        if (isApi && res.status === 401) {
+          localStorage.removeItem('xiyu_token'); localStorage.removeItem('xiyu_user');
+          location.href = '/app/auth.html';
+        }
+        return res;
+      });
+    };
+    const params = new URLSearchParams(location.search);
+    const isEditMode = params.get('edit') === 'true';
+    const editCompanionId = params.get('id');
+    if (isEditMode) {
+      document.title = '调整她的人设 · 小白';
+      document.getElementById('page-title').textContent = '调整她的人设';
+    }
+    document.getElementById('user-badge').classList.remove('hidden');
+    document.getElementById('user-badge').textContent = user.username;
+    document.getElementById('btn-logout').classList.remove('hidden');
+    document.getElementById('btn-logout').addEventListener('click', () => {
+      localStorage.removeItem('xiyu_user');
+      localStorage.removeItem('xiyu_pending_companion');
+      location.href = '/app/auth.html';
+    });
+
+    // ─── Wizard state ──────────────────────────────────────────────────────
+    const state = {
+      // text fields read from inputs at submit
+      type: 'pet',
+      relationship_status: '朋友',
+      role_title: '白色小狗',
+      gender: '女',
+      zodiac: '',
+      species: '狗',
+      clothing_style: '甜美',
+      personality_tags: ['温顺', '粘人'],
+      speech_styles: ['自然口语'],
+      reply_length: '适中(3-4句)',
+      forbidden_topics: [],
+      dislikes: [],  // v1.7.0
+    };
+
+    let stepIdx = 1;
+    const totalSteps = 4;
+
+    // ─── Chip selection (single / multi) ───────────────────────────────────
+    function bindChips(root = document) {
+      root.querySelectorAll('[data-single]').forEach(group => {
+        const key = group.dataset.single;
+        // Pre-select state value
+        group.querySelectorAll('.chip').forEach(c => {
+          if (c.dataset.val === state[key]) c.classList.add('selected');
+        });
+        group.addEventListener('click', (e) => {
+          const chip = e.target.closest('.chip'); if (!chip) return;
+          group.querySelectorAll('.chip').forEach(c => c.classList.remove('selected'));
+          chip.classList.add('selected');
+          state[key] = chip.dataset.val;
+        });
+      });
+      root.querySelectorAll('[data-multi]').forEach(group => {
+        const key = group.dataset.multi;
+        const max = Number(group.dataset.max || 99);
+        group.querySelectorAll('.chip').forEach(c => {
+          if ((state[key] || []).includes(c.dataset.val)) c.classList.add('selected');
+        });
+        group.addEventListener('click', (e) => {
+          const chip = e.target.closest('.chip'); if (!chip) return;
+          const v = chip.dataset.val;
+          state[key] = state[key] || [];
+          if (chip.classList.contains('selected')) {
+            chip.classList.remove('selected');
+            state[key] = state[key].filter(x => x !== v);
+          } else {
+            if (state[key].length >= max) return;
+            chip.classList.add('selected');
+            state[key].push(v);
+          }
+        });
+      });
+    }
+    bindChips();
+
+    // ─── 双类型伙伴 UI ─────────────────────────────────────────────────────
+    const PET_ROLE_TITLES = ['白色小狗','黏人小狗','傲娇猫咪','垂耳兔','小仓鼠','鹦鹉','拆家哈士奇','橘猫','布偶猫','柯基','金毛','柴犬','小熊猫'];
+    const HUMAN_ROLE_TITLES = ['邻家女孩','阳光男孩','温柔姐姐','可靠哥哥','青梅竹马','知心朋友','贴心恋人','温柔妈妈','慈祥爸爸','文艺青年','邻家哥哥','知性姐姐'];
+    const TYPE_DEFAULTS = {
+      pet:   { name:'小白', call_user_as:'主人', user_call_her_as:'小白',
+               hobbies:'散步, 玩球, 晒太阳, 讨摸摸',
+               persona_prompt:'一只白色小狗，毛茸茸的白色毛发，喜欢叼着信封跑来跑去，温顺粘人，最爱陪在主人身边。',
+               role_title:'白色小狗' },
+      human: { name:'小溪', call_user_as:'你', user_call_her_as:'小溪',
+               hobbies:'看电影, 喝奶茶, 散步, 听歌',
+               persona_prompt:'性格温柔体贴，喜欢分享日常，记得你说过的每一件小事。',
+               role_title:'邻家女孩' },
+    };
+    function renderRoleTitleChips(type) {
+      const box = document.getElementById('role-title-chips');
+      const labels = type === 'human' ? HUMAN_ROLE_TITLES : PET_ROLE_TITLES;
+      if (!labels.includes(state.role_title)) state.role_title = labels[0];
+      box.innerHTML = labels.map(v =>
+        `<button type="button" class="chip${v === state.role_title ? ' selected' : ''}" data-val="${v}">${v}</button>`).join('');
+    }
+    function applyTypeUI(type, swapDefaults = true) {
+      const human = type === 'human';
+      document.getElementById('species-block').classList.toggle('hidden', human);
+      document.getElementById('human-role-block').classList.toggle('hidden', !human);
+      document.getElementById('clothing-block').classList.toggle('hidden', !human);
+      document.getElementById('height-block').classList.toggle('hidden', !human);
+      document.getElementById('type-hint').textContent = human
+        ? '人类伙伴按人的生活陪你：上学上班、吃饭出门、分享日常。'
+        : '宠物按动物的生活陪你：睡觉、玩耍、讨摸摸。';
+      document.getElementById('role-title-label').textContent = human ? '他/她是谁？（身份标签）' : '它是谁？（身份标签）';
+      document.querySelectorAll('#gender-chips .chip').forEach(c => {
+        c.textContent = human ? c.dataset.val : (c.dataset.val === '女' ? '妹妹' : c.dataset.val === '男' ? '弟弟' : '其他');
+      });
+      if (swapDefaults) {
+        const from = TYPE_DEFAULTS[human ? 'pet' : 'human'];
+        const to = TYPE_DEFAULTS[type];
+        for (const k of ['name','call_user_as','user_call_her_as','hobbies','persona_prompt']) {
+          const el = document.querySelector(`[name="${k}"]`);
+          if (el && el.value.trim() === from[k]) el.value = to[k];
+        }
+        if (state.role_title === from.role_title) state.role_title = to.role_title;
+      }
+      renderRoleTitleChips(type);
+      refreshChipSelection();
+    }
+    document.querySelector('[data-single="type"]')?.addEventListener('click', () => applyTypeUI(state.type));
+    document.querySelector('[data-single="relationship_status"]')?.addEventListener('click', () => {
+      const inp = document.querySelector('[name="relationship_custom"]');
+      if (inp) inp.classList.toggle('hidden', state.relationship_status !== '__custom__');
+    });
+    // 小白：种类选「自定义」时显示文本框
+    document.querySelector('[data-single="species"]')?.addEventListener('click', () => {
+      const inp = document.querySelector('[name="species_custom"]');
+      if (inp) inp.classList.toggle('hidden', state.species !== '__custom__');
+    });
+
+    function refreshChipSelection() {
+      document.querySelectorAll('[data-single]').forEach(group => {
+        const key = group.dataset.single;
+        group.querySelectorAll('.chip').forEach(c => {
+          c.classList.toggle('selected', c.dataset.val === state[key]);
+        });
+      });
+      document.querySelectorAll('[data-multi]').forEach(group => {
+        const key = group.dataset.multi;
+        const vals = state[key] || [];
+        group.querySelectorAll('.chip').forEach(c => {
+          c.classList.toggle('selected', vals.includes(c.dataset.val));
+        });
+      });
+    }
+
+    // ─── Sliders ───────────────────────────────────────────────────────────
+    function bindSlider(name, labelId) {
+      const sl = document.querySelector(`input[name="${name}"]`);
+      const lb = document.getElementById(labelId);
+      const upd = () => {
+        sl.style.setProperty('--val', ((sl.value - sl.min) / (sl.max - sl.min) * 100) + '%');
+        if (lb) lb.textContent = sl.value;
+      };
+      sl.addEventListener('input', upd);
+      upd();
+    }
+    bindSlider('introvert_level', 'introvert-val');
+    bindSlider('use_emoji_level', 'emoji-val');
+
+    // ─── Step nav ──────────────────────────────────────────────────────────
+    const dots = document.querySelectorAll('.step-dot');
+    const stepNum = document.getElementById('step-num');
+    const btnBack = document.getElementById('btn-back');
+    const btnNext = document.getElementById('btn-next');
+
+    function showStep(n) {
+      document.querySelectorAll('[data-step]').forEach(s => s.classList.toggle('hidden', Number(s.dataset.step) !== n));
+      dots.forEach((d, i) => {
+        d.classList.toggle('active', i === n - 1);
+        d.classList.toggle('done', i < n - 1);
+      });
+      stepNum.textContent = n;
+      btnBack.classList.toggle('hidden', n === 1);
+      btnNext.innerHTML = n === totalSteps
+        ? (isEditMode
+            ? '保存修改 <i data-lucide="check" class="inline w-4 h-4 align-[-3px]"></i>'
+            : '保存并绑定微信 <i data-lucide="check" class="inline w-4 h-4 align-[-3px]"></i>')
+        : '下一步 <i data-lucide="chevron-right" class="inline w-4 h-4 align-[-3px]"></i>';
+      lucide.createIcons({ attrs: { 'stroke-width': 1.8 } });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    btnBack.addEventListener('click', () => { if (stepIdx > 1) showStep(--stepIdx); });
+    btnNext.addEventListener('click', async () => {
+      if (stepIdx < totalSteps) {
+        showStep(++stepIdx);
+      } else {
+        await submitAll();
+      }
+    });
+
+    // ─── Submit ────────────────────────────────────────────────────────────
+    function collectAllInputs() {
+      const inp = (n) => document.querySelector(`[name="${n}"]`);
+      const val = (n, fb) => { const e = inp(n); return e ? (e.type === 'number' ? Number(e.value) : e.value.trim() || fb) : fb; };
+      const bool = (n) => { const e = inp(n); return e ? e.checked : false; };
+
+      const hobbiesRaw = val('hobbies', '');
+      const hobbies = typeof hobbiesRaw === 'string'
+        ? hobbiesRaw.split(/[，,、\s]+/).map(s => s.trim()).filter(Boolean).slice(0, 10)
+        : [];
+
+      const isHuman = state.type === 'human';
+      return {
+        ...state,
+        type:             isHuman ? 'human' : 'pet',
+        name:             val('name', isHuman ? '小溪' : '小白'),
+        gender:           state.gender || '女',
+        zodiac:           state.zodiac === '__random__'
+          ? ['白羊座','金牛座','双子座','巨蟹座','狮子座','处女座','天秤座','天蝎座','射手座','摩羯座','水瓶座','双鱼座'][Math.floor(Math.random() * 12)]
+          : (state.zodiac || null),
+        species:          isHuman ? '人类' : (state.species === '__custom__' ? (val('species_custom', '') || '狗') : (state.species || '狗')),
+        relationship_status: isHuman
+          ? (state.relationship_status === '__custom__' ? (val('relationship_custom', '') || '朋友') : (state.relationship_status || '朋友'))
+          : '普通朋友',
+        age:              val('age', 22),
+        height:           val('height', 165),
+        introvert_level:  Number(inp('introvert_level')?.value || 5),
+        use_emoji_level:  Number(inp('use_emoji_level')?.value || 5),
+        use_kaomoji:      bool('use_kaomoji'),
+        call_user_as:     val('call_user_as', '你'),
+        user_call_her_as: val('user_call_her_as', null),
+        how_met:          val('how_met', null),
+        shared_memory:    val('shared_memory', null),
+        persona_prompt:   val('persona_prompt', ''),
+        hobbies:          hobbies,
+      };
+    }
+
+    function showMsg(text, kind = 'info') {
+      const el = document.getElementById('msg');
+      el.textContent = text;
+      el.className = 'text-center text-[14px] font-medium mt-6 px-4 py-3 rounded-xl ' +
+        (kind === 'error' ? 'bg-red-50 text-red-500' :
+         kind === 'success' ? 'bg-emerald-50 text-emerald-600' :
+         'bg-sakura-soft text-sakura-deep');
+    }
+
+    async function submitAll() {
+      const config = collectAllInputs();
+      if (!Number.isFinite(config.age) || config.age < 18) {
+        showMsg('伙伴年龄设定须 18 岁以上哦', 'error');
+        showStep(1); stepIdx = 1;
+        return;
+      }
+
+      if (isEditMode) {
+        if (!editCompanionId) {
+          showMsg('缺少 companion_id，无法保存修改', 'error');
+          return;
+        }
+
+        btnNext.disabled = true;
+        btnNext.innerHTML = '<i data-lucide="loader-2" class="inline w-4 h-4 spinner align-[-3px]"></i> 保存中...';
+        lucide.createIcons({ attrs: { 'stroke-width': 1.8 } });
+
+        try {
+          const res = await fetch('/api/companions/' + encodeURIComponent(editCompanionId), {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(config),
+          });
+          const payload = await res.json();
+          if (!res.ok || !payload.ok) throw new Error(payload.error || '保存失败');
+
+          localStorage.setItem('xiyu_companion_id', String(editCompanionId));
+          localStorage.setItem('xiyu_companion_summary', JSON.stringify(payload.data));
+          localStorage.removeItem('xiyu_pending_companion');
+          showMsg('人设已更新，即将返回控制台...', 'success');
+          setTimeout(() => { location.href = '/app/dashboard.html'; }, 600);
+        } catch (e) {
+          btnNext.disabled = false;
+          showStep(stepIdx);
+          showMsg(e.message || '保存失败，请稍后再试', 'error');
+        }
+        return;
+      }
+
+      // 已有伙伴（添加新伙伴）或 ?new=1：直接创建，不再走绑定草稿流程
+      let directCreate = params.get('new') === '1';
+      if (!directCreate) {
+        try {
+          const r = await fetch('/api/me/companions');
+          const d = await r.json();
+          if (d.ok && (d.data?.companions?.length || 0) > 0) directCreate = true;
+        } catch {}
+      }
+      if (directCreate) {
+        btnNext.disabled = true;
+        btnNext.innerHTML = '<i data-lucide="loader-2" class="inline w-4 h-4 spinner align-[-3px]"></i> 保存中...';
+        lucide.createIcons({ attrs: { 'stroke-width': 1.8 } });
+        try {
+          const res = await fetch('/api/companions', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ ...config, set_current: true }),
+          });
+          const payload = await res.json();
+          if (!res.ok || !payload.ok) throw new Error(payload.error || '创建失败');
+          localStorage.setItem('xiyu_companion_id', String(payload.data.id));
+          showMsg('伙伴已创建，即将返回控制台...（微信里发「切换 ' + payload.data.name + '」也能切换）', 'success');
+          setTimeout(() => { location.href = '/app/dashboard.html'; }, 700);
+        } catch (e) {
+          btnNext.disabled = false;
+          showStep(stepIdx);
+          showMsg(e.message || '创建失败，请稍后再试', 'error');
+        }
+        return;
+      }
+
+      // Save to localStorage as pending companion (will POST after wechat bind)
+      localStorage.setItem('xiyu_pending_companion', JSON.stringify(config));
+
+      btnNext.disabled = true;
+      btnNext.innerHTML = '<i data-lucide="loader-2" class="inline w-4 h-4 spinner align-[-3px]"></i> 保存中...';
+      lucide.createIcons({ attrs: { 'stroke-width': 1.8 } });
+
+      showMsg('配置已保存，即将进入微信绑定...', 'success');
+
+      setTimeout(() => { location.href = '/app/bind.html'; }, 600);
+    }
+
+    function populateForm(config) {
+      if (!config) return;
+      // Pre-fill state from draft for chip selectors
+      Object.assign(state, config);
+      if (!state.zodiac) state.zodiac = '';
+      if (!state.type) state.type = config.species === '人类' ? 'human' : 'pet';
+      if (state.type === 'human' && config.relationship_status
+          && !['朋友','家人','恋人'].includes(config.relationship_status)) {
+        const inp = document.querySelector('[name="relationship_custom"]');
+        if (inp) { inp.value = config.relationship_status; inp.classList.remove('hidden'); }
+        state.relationship_status = '__custom__';
+      }
+      applyTypeUI(state.type, false);
+      const SPECIES_PRESET = ['狗','猫','兔子','仓鼠','鸟'];
+      if (config.species && !SPECIES_PRESET.includes(config.species)) {
+        const inp = document.querySelector('[name="species_custom"]');
+        if (inp) { inp.value = config.species; inp.classList.remove('hidden'); }
+        state.species = '__custom__';
+      }
+      // Re-bind chips to reflect state
+      refreshChipSelection();
+      // Pre-fill text inputs
+      ['name','age','height','call_user_as','user_call_her_as','how_met','shared_memory','persona_prompt'].forEach(k => {
+        const e = document.querySelector(`[name="${k}"]`);
+        if (e && config[k] !== undefined && config[k] !== null) e.value = config[k];
+      });
+      // hobbies 数组 → 文本
+      const hobbiesEl = document.querySelector('[name="hobbies"]');
+      if (hobbiesEl && Array.isArray(config.hobbies)) hobbiesEl.value = config.hobbies.join(', ');
+      // Sliders
+      ['introvert_level','use_emoji_level'].forEach(k => {
+        const e = document.querySelector(`[name="${k}"]`);
+        if (e && config[k] !== undefined) { e.value = config[k]; e.dispatchEvent(new Event('input')); }
+      });
+      // Bool
+      const k = document.querySelector('[name="use_kaomoji"]');
+      if (k && config.use_kaomoji !== undefined) k.checked = !!config.use_kaomoji;
+    }
+
+    async function loadEditConfig() {
+      if (!editCompanionId) {
+        showMsg('缺少 companion_id，无法加载人设', 'error');
+        return;
+      }
+
+      try {
+        showMsg('正在加载已有配置...');
+        const res = await fetch('/api/companions/' + encodeURIComponent(editCompanionId));
+        const payload = await res.json();
+        if (!res.ok || !payload.ok) throw new Error(payload.error || '加载失败');
+        populateForm(payload.data);
+        document.getElementById('msg').classList.add('hidden');
+      } catch (e) {
+        showMsg(e.message || '加载失败，请稍后再试', 'error');
+      }
+    }
+
+    if (isEditMode) {
+      loadEditConfig();
+    } else {
+      // Restore previous draft if any
+      const draft = JSON.parse(localStorage.getItem('xiyu_pending_companion') || 'null');
+      populateForm(draft);
+    }
+  </script>
+</body>
+</html>

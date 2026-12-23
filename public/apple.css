@@ -1,0 +1,120 @@
+/* ============================================================================
+ * 小白 · 记忆陪伴 · Apple 风视觉层 (2026-12-23, Kai 确认预览后上线)
+ * 参考 Framework7 / Apple HIG 排版纪律，保留奶白品牌，只改样式不改逻辑。
+ * 大标题紧字距 / 毛玻璃导航 / 胶囊按钮 / 大圆角卡片 / 柔和暖阴影 /
+ * 交替色带 / 系统字体栈 / 弹簧感动效。强制浅色，无深色模式。
+ * ========================================================================== */
+:root {
+  color-scheme: light;
+  --milk: #FFFBF3; --cream: #F6EFE3; --latte: #B08968; --cocoa: #7F5539;
+  --ink: #1d1d1f; --sub: #6e6e73;
+  --spring: cubic-bezier(.34, 1.56, .64, 1);
+  --silk: cubic-bezier(.22, 1, .36, 1);
+  --warm-shadow: 0 4px 24px rgba(127, 85, 57, .07);
+  --warm-shadow-lg: 0 24px 60px rgba(127, 85, 57, .14);
+}
+html { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
+    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", sans-serif !important;
+  letter-spacing: -.01em;
+  overflow-x: hidden;
+}
+h1, h2, h3 { letter-spacing: -.025em !important; }
+h1 { line-height: 1.05 !important; }
+h2 { line-height: 1.1 !important; }
+p { line-height: 1.55; }
+
+/* ── 毛玻璃导航：不透明兜底在前，支持 backdrop-filter 才半透明 ── */
+header, nav, .sticky.top-0, .fixed.top-0 {
+  background: rgba(255, 251, 243, .96);
+}
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  header, nav, .sticky.top-0, .fixed.top-0 {
+    background: rgba(255, 251, 243, .72) !important;
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    backdrop-filter: saturate(180%) blur(20px);
+    border-bottom: .5px solid rgba(127, 85, 57, .15);
+  }
+}
+/* 低端安卓 / 微信内置浏览器：减少模糊半径防掉帧 */
+@media (max-width: 640px) {
+  @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    header, nav, .sticky.top-0, .fixed.top-0 {
+      background: rgba(255, 251, 243, .88) !important;
+      -webkit-backdrop-filter: saturate(160%) blur(12px);
+      backdrop-filter: saturate(160%) blur(12px);
+    }
+  }
+}
+
+/* ── 胶囊按钮 + 弹簧按压 ── */
+button, a[class*="rounded"], input[type="submit"] {
+  border-radius: 980px !important;
+  transition: transform .3s var(--spring), box-shadow .3s var(--silk),
+    background-color .25s var(--silk), color .25s var(--silk) !important;
+}
+button:active, a[class*="rounded"]:active { transform: scale(.96); }
+@media (hover: hover) {
+  button:hover, a[class*="rounded"]:hover { transform: translateY(-1px); }
+}
+
+/* ── 大圆角卡片 + 柔和暖阴影 ── */
+article, .card, [class*="rounded-3xl"], [class*="rounded-[28px]"], [class*="rounded-[32px]"] {
+  border-radius: 28px !important;
+  box-shadow: var(--warm-shadow) !important;
+}
+[class*="rounded-2xl"] { border-radius: 22px !important; }
+img[class*="rounded"] { border-radius: 20px; }
+
+/* ── 输入框：大圆角、奶油底、聚焦拿铁环 ── */
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+select, textarea {
+  border-radius: 16px !important;
+  font-family: inherit;
+}
+input:focus, select:focus, textarea:focus {
+  outline: none !important;
+  box-shadow: 0 0 0 3px rgba(176, 137, 104, .35) !important;
+  border-color: var(--latte) !important;
+}
+
+/* ── 落地页：交替色带 + 大标题 + 首屏 ── */
+#hero { background: var(--milk); }
+#hero h1 { font-weight: 700; }
+#hero .logo-float img {
+  border-radius: 48px !important;
+  box-shadow: 0 30px 60px rgba(127, 85, 57, .18) !important;
+}
+#features, #human-partners, #memories, #pricing, #safety { background: var(--milk) !important; }
+#customize, #metacognition, #relationship, #chat, #import, #steps, #roadmap, #faq {
+  background: var(--cream) !important;
+}
+#daily-life { background: #fff !important; }
+#customize article, #metacognition article, #relationship article, #chat article,
+#import article, #steps article, #roadmap article, #faq article,
+#customize .card, #faq .card { background: #fff !important; }
+#daily-life article, #daily-life .card { background: var(--milk) !important; }
+.reveal { transition: opacity .8s var(--silk), transform .8s var(--silk) !important; }
+
+/* ── 细节 ── */
+::selection { background: rgba(176, 137, 104, .32); color: #2B2118; }
+a, button { -webkit-tap-highlight-color: transparent; }
+a:focus-visible, button:focus-visible {
+  outline: 2px solid var(--latte); outline-offset: 3px; border-radius: 980px;
+}
+img { max-width: 100%; }
+
+@media (max-width: 640px) {
+  h1 { font-size: clamp(38px, 11vw, 44px) !important; }
+  h2 { font-size: clamp(28px, 8.5vw, 32px) !important; }
+  #hero .logo-float img { border-radius: 36px !important; }
+  article, .card { border-radius: 24px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important; animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important; scroll-behavior: auto !important;
+  }
+  .reveal, .demo-msg, .chat-msg { opacity: 1 !important; transform: none !important; }
+}

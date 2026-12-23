@@ -1,0 +1,30 @@
+# 小白 · 记忆陪伴 systemd unit 模板
+# server-setup.sh 会按实际路径生成同名 unit 到 /etc/systemd/system/；
+# 手动安装：sudo cp deploy/xiaobai.service /etc/systemd/system/ && sudo systemctl daemon-reload
+# 看日志：journalctl -u xiaobai -f
+
+[Unit]
+Description=Xiaobai · 记忆陪伴 (WeChat AI companion)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=xiaobai
+Group=xiaobai
+WorkingDirectory=/opt/xiaobai
+ExecStart=/usr/bin/node index.mjs
+EnvironmentFile=/opt/xiaobai/.env
+Environment=NODE_ENV=production
+Restart=on-failure
+RestartSec=5s
+LimitNOFILE=65535
+MemoryMax=1400M
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/xiaobai/data /opt/xiaobai/logs /opt/xiaobai/public/avatars
+
+[Install]
+WantedBy=multi-user.target

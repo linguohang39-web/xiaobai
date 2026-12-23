@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
+  <meta name="color-scheme" content="light" />
+  <meta name="theme-color" content="#FFFBF3" />
+  <title>登录注册 · 小白</title>
+  <link rel="icon" href="/logo.png?v=2" />
+  <link rel="apple-touch-icon" href="/logo.png?v=2" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/app/glass.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            sakura:'#B08968','sakura-soft':'#F6EFE3','sakura-deep':'#7F5539',
+            ink:'#1D1D1F', mute:'#86868B', line:'#F0F0F2', cloud:'#FAFAFA',
+            danger:'#FF4D4F',
+          },
+          fontFamily: { sans: ['-apple-system','BlinkMacSystemFont','"PingFang SC"','"Hiragino Sans GB"','"Microsoft YaHei"','sans-serif'] },
+          boxShadow: {
+            sakura: '0 4px 24px rgba(176, 137, 104, 0.15)',
+            'sakura-lg':'0 16px 48px rgba(127, 85, 57, 0.22)',
+            card: '0 12px 48px rgba(0,0,0,0.06)',
+          },
+          letterSpacing: { tightest: '-0.04em' },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    html { -webkit-font-smoothing: antialiased; }
+    body { background:
+      radial-gradient(ellipse 60% 50% at 50% 0%, rgba(176,137,104,.35), transparent 60%),
+      radial-gradient(ellipse 50% 40% at 90% 100%, rgba(255,232,242,.6), transparent 70%),
+      #FAFAFA;
+    }
+    input:focus { outline: none; box-shadow: 0 0 0 3px rgba(176,137,104,.25); border-color: #B08968 !important; }
+    .petal { position:absolute; top:-40px; pointer-events:none; animation: petal-fall linear infinite; opacity:0; }
+    @keyframes petal-fall {
+      0% { transform: translate3d(0,-40px,0) rotate(0deg); opacity:0; }
+      10% { opacity:.45; } 90% { opacity:.45; }
+      100% { transform: translate3d(60px,110vh,0) rotate(420deg); opacity:0; }
+    }
+    .tab-active { color: #1D1D1F; }
+    .tab-active::after { content:''; position:absolute; left:50%; bottom:-1px; transform: translateX(-50%); width:24px; height:2px; background: linear-gradient(90deg, #B08968, #7F5539); border-radius:2px; }
+    .btn-primary:disabled { opacity:.55; cursor: not-allowed; filter: saturate(0.8); }
+    .spinner { animation: spin .8s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    /* auth-card 玻璃质感由 glass.css 接管（class="glass" 命中） */
+  </style>
+  <!-- v1.10.0: Cloudflare Turnstile（仅注册场景使用） -->
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+  <script>
+    // Turnstile token 缓存（widget callback 写入）。失败 / 过期 → 清空 → 提交时拦截。
+    window.__xiyuTurnstileToken = null;
+    function onTurnstileSuccess(token) {
+      window.__xiyuTurnstileToken = token || null;
+      var hint = document.getElementById('turnstile-hint');
+      if (hint) hint.classList.add('hidden');
+    }
+    function onTurnstileError()   { window.__xiyuTurnstileToken = null; }
+    function onTurnstileExpired() { window.__xiyuTurnstileToken = null; }
+  </script>
+  <!-- v1.13 双语：整页中文→英文字典（默认中文，右下角「中/EN」开关切换） -->
+  <script>
+    window.XIYU_I18N_TEXT = {
+      "“等你登录呢，今天有几条新消息想说。”": "\"Waiting for you to log in — I have a few new messages to share today.\"",
+      "和她，从一个账号开始。": "It starts with one account — and her.",
+      "注册后你和她的每一条对话、每一段记忆、每一篇日记都属于你自己，可以随时导出，也可以永久删除。": "After you sign up, every chat, memory and diary entry between you and her belongs to you — export anytime, or delete it for good.",
+      "欢迎来到小白": "Welcome to Xiyu",
+      "用一个账号，记住你和她之间的一切。": "One account to remember everything between you and her.",
+      "登录 · 注册": "Sign in · Sign up",
+      "欢迎回来": "Welcome back",
+      "还没有账号？切到下面的“注册”标签即可。": "No account yet? Switch to the \"Sign up\" tab below.",
+      "登录": "Sign in",
+      "注册": "Sign up",
+      "账号": "Account",
+      "用户名 或 邮箱": "Username or email",
+      "密码": "Password",
+      "忘记密码？": "Forgot password?",
+      "本地账号至少 6 位 / 邮箱账号至少 8 位": "Local account 6+ chars / email account 8+ chars",
+      "用户名": "Username",
+      "3-32 位字母/数字/下划线": "3–32 letters / digits / underscores",
+      "邮箱": "Email",
+      "邮箱验证码": "Email code",
+      "6 位数字": "6 digits",
+      "发送验证码": "Send code",
+      "发送": "Send",
+      "请先完成人机验证": "Please complete the human verification first",
+      "设置密码": "Set a password",
+      "至少 8 位": "At least 8 characters",
+      "我已年满 18 周岁，理解并同意": "I am 18 or older, and I agree to the",
+      "《用户协议》": "Terms of Service",
+      "和": "and",
+      "《隐私政策》": "Privacy Policy",
+      "创建账号": "Create account",
+      "遇到问题？": "Having trouble?",
+      "联系我们": "Contact us",
+      "\"等你登录呢，今天有几条新消息想说。\"": "\"Waiting for you to log in — I have a few new messages to share today.\"",
+      "还没有账号？切到下面的\"注册\"标签即可。": "No account yet? Switch to the \"Sign up\" tab below.",
+      "处理中...": "Processing...",
+      "发送中...": "Sending...",
+      "网络异常，请检查网络后重试": "Network error, please check and retry",
+      "请先填写正确的邮箱地址": "Please enter a valid email first",
+      "请先完成下方人机验证": "Please complete the verification below first",
+      "正在验证": "Verifying",
+      "发送失败，请稍后再试": "Send failed, please try again",
+      "验证码已发送至邮箱，5 分钟内有效": "Code sent to your email, valid for 5 minutes",
+      "重新发送": "Resend",
+      "需要勾选同意《用户协议》和《隐私政策》": "Please agree to the Terms of Service and Privacy Policy",
+      "注册失败": "Registration failed",
+      "注册成功，即将进入...": "Registered! Entering...",
+      "用本地账号登录后继续。": "Sign in with a local account to continue.",
+      "账号或密码错误": "Wrong account or password",
+      "登录成功，即将进入...": "Signed in! Entering...",
+      "忘记密码": "Forgot password"
+};
+  </script>
+  <script src="/app/i18n.js" defer></script>
+  <link rel="stylesheet" href="/apple.css" />
+</head>
+
+<body class="min-h-screen bg-cloud font-sans text-ink antialiased flex flex-col">
+
+  <!-- Petals -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden z-0" aria-hidden="true">
+    <svg width="0" height="0" style="position:absolute"><defs>
+      <symbol id="petal" viewBox="0 0 100 100"><path d="M50 8 C30 28, 28 58, 50 92 C72 58, 70 28, 50 8 Z" fill="#B08968"/></symbol>
+    </defs></svg>
+    <svg class="petal" style="left:10%; width:20px; animation-duration:15s; animation-delay:0s"><use href="#petal"/></svg>
+    <svg class="petal" style="left:35%; width:18px; animation-duration:17s; animation-delay:6s"><use href="#petal"/></svg>
+    <svg class="petal" style="left:65%; width:22px; animation-duration:14s; animation-delay:3s"><use href="#petal"/></svg>
+    <svg class="petal" style="left:85%; width:18px; animation-duration:16s; animation-delay:9s"><use href="#petal"/></svg>
+  </div>
+
+  <!-- Top bar -->
+  <header class="relative z-10 px-6 lg:px-10 py-5">
+    <a href="/" class="inline-flex items-center gap-2.5 group">
+      <img src="/logo-256.webp?v=2" alt="小白" class="w-8 h-8 rounded-lg" />
+      <span class="text-[15px] font-semibold tracking-tight">小白</span>
+    </a>
+  </header>
+
+  <!-- Main -->
+  <main class="relative z-10 flex-1 flex items-center justify-center px-6 py-10 lg:py-16">
+    <div class="w-full max-w-[1080px] grid lg:grid-cols-[1.05fr_1fr] gap-10 lg:gap-16 items-center">
+
+      <!-- Left: hero illustration + 文案 (桌面才显示) -->
+      <aside class="hidden lg:block relative">
+        <div class="hero-blob is-pink"   style="width:380px;height:380px;top:-40px;left:-60px;"></div>
+        <div class="hero-blob is-violet" style="width:300px;height:300px;bottom:-30px;right:-40px;"></div>
+        <div class="relative">
+          <img src="/assets/landing/auth-hero.svg" alt="" class="w-full max-w-[460px] rounded-[28px] shadow-sakura-lg" loading="eager" />
+          <!-- 浮在插图上的玻璃小卡 -->
+          <div class="floating-card absolute -bottom-6 -left-6 px-5 py-4 max-w-[240px]" style="animation-delay:0.4s">
+            <div class="flex items-center gap-2 mb-1">
+              <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+              <span class="text-[11px] tracking-wider text-mute font-bold">SHE'S ONLINE</span>
+            </div>
+            <p class="text-[13px] text-ink font-medium leading-snug">"等你登录呢，今天有几条新消息想说。"</p>
+          </div>
+        </div>
+        <h2 class="mt-12 text-[36px] xl:text-[44px] font-bold tracking-tightest leading-[1.05]">和她，从一个账号开始。</h2>
+        <p class="mt-4 text-[15px] text-mute font-medium max-w-md leading-relaxed">注册后你和她的每一条对话、每一段记忆、每一篇日记都属于你自己，可以随时导出，也可以永久删除。</p>
+      </aside>
+
+      <!-- Right: 表单 -->
+      <div class="w-full max-w-[440px] mx-auto lg:mx-0 lg:ml-auto">
+
+      <div class="text-center mb-10 lg:hidden">
+        <h1 class="text-[36px] font-bold tracking-tightest leading-tight">欢迎来到小白</h1>
+        <p class="mt-3 text-[15px] text-mute font-medium">用一个账号，记住你和她之间的一切。</p>
+      </div>
+      <div class="hidden lg:block mb-8">
+        <span class="glass-chip">登录 · 注册</span>
+        <h1 class="mt-3 text-[28px] font-bold tracking-tightest leading-tight">欢迎回来</h1>
+        <p class="mt-1.5 text-[14px] text-mute font-medium">还没有账号？切到下面的"注册"标签即可。</p>
+      </div>
+
+      <!-- Card -->
+      <div class="auth-card glass rounded-3xl p-8 sm:p-10">
+
+        <!-- Tabs -->
+        <div class="flex items-center justify-center border-b border-line mb-8 -mt-2">
+          <button id="tab-login"    class="relative px-6 py-3 text-[15px] font-semibold tab-active">登录</button>
+          <button id="tab-register" class="relative px-6 py-3 text-[15px] font-semibold text-mute">注册</button>
+        </div>
+
+        <!-- Login Form -->
+        <form id="form-login" class="space-y-4">
+          <div>
+            <label class="block text-[13px] font-semibold text-ink mb-2">账号</label>
+            <input id="input-account" name="account" type="text" autocomplete="username" required
+                   placeholder="用户名 或 邮箱"
+                   class="w-full px-4 py-3 text-[15px] bg-cloud border border-line rounded-2xl font-medium placeholder:text-mute/60 transition-all" />
+          </div>
+          <div>
+            <label class="flex items-center justify-between mb-2">
+              <span class="text-[13px] font-semibold text-ink">密码</span>
+              <a id="link-forgot" href="/app/forgot.html" class="text-[12px] text-mute hover:text-sakura-deep transition-colors">忘记密码？</a>
+            </label>
+            <input name="password" type="password" autocomplete="current-password" required minlength="6"
+                   placeholder="本地账号至少 6 位 / 邮箱账号至少 8 位"
+                   class="w-full px-4 py-3 text-[15px] bg-cloud border border-line rounded-2xl font-medium placeholder:text-mute/60 transition-all" />
+          </div>
+          <div id="msg-login" class="hidden text-[13px] font-medium px-3 py-2 rounded-xl"></div>
+          <button type="submit" id="btn-login"
+                  class="btn-primary w-full mt-2 py-3.5 text-[15px] font-semibold text-white rounded-full shadow-sakura transition-all">
+            登录
+          </button>
+        </form>
+
+        <!-- Register Form -->
+        <form id="form-register" class="space-y-4 hidden">
+          <div>
+            <label class="block text-[13px] font-semibold text-ink mb-2">用户名</label>
+            <input name="username" type="text" autocomplete="username" required pattern="[一-龥a-zA-Z0-9_]{2,20}"
+                   placeholder="2-20 位，支持中文/字母/数字"
+                   class="w-full px-4 py-3 text-[15px] bg-cloud border border-line rounded-2xl font-medium placeholder:text-mute/60 transition-all" />
+          </div>
+          <div>
+            <label class="block text-[13px] font-semibold text-ink mb-2">邮箱</label>
+            <input name="email" type="email" autocomplete="email" required
+                   placeholder="you@example.com"
+                   class="w-full px-4 py-3 text-[15px] bg-cloud border border-line rounded-2xl font-medium placeholder:text-mute/60 transition-all" />
+          </div>
+          <div>
+            <label class="block text-[13px] font-semibold text-ink mb-2">邮箱验证码</label>
+            <div class="flex gap-2 items-stretch">
+              <input name="code" type="text" inputmode="numeric" pattern="\d{6}" maxlength="6" required
+                     placeholder="6 位数字"
+                     class="flex-1 min-w-0 px-4 py-3 text-[15px] bg-cloud border border-line rounded-2xl font-medium placeholder:text-mute/60 tracking-widest transition-all" />
+              <button type="button" id="btn-send-code"
+                      class="shrink-0 px-3 sm:px-4 py-3 text-[13px] font-semibold text-sakura-deep bg-sakura-soft rounded-2xl hover:bg-sakura/30 transition-all whitespace-nowrap">
+                <span class="hidden sm:inline">发送验证码</span>
+                <span class="sm:hidden">发送</span>
+              </button>
+            </div>
+            <!-- v1.10.0: Cloudflare Turnstile（仅注册 tab；登录/重置走 .env 控制） -->
+            <div class="cf-turnstile mt-3"
+                 data-sitekey="__TURNSTILE_SITEKEY__"
+                 data-theme="light"
+                 data-size="flexible"
+                 data-callback="onTurnstileSuccess"
+                 data-error-callback="onTurnstileError"
+                 data-expired-callback="onTurnstileExpired"></div>
+            <!-- v1.13 双语：英文模式让 Cloudflare Turnstile 控件也说英文（渲染前设 data-language） -->
+            <script>try{if(localStorage.getItem('xiyu_lang')==='en'){var _t=document.querySelector('.cf-turnstile');if(_t)_t.setAttribute('data-language','en');}}catch(e){}</script>
+            <p id="turnstile-hint" class="hidden mt-1 text-[12px] text-red-500 font-medium">请先完成人机验证</p>
+          </div>
+          <div>
+            <label class="block text-[13px] font-semibold text-ink mb-2">设置密码</label>
+            <input name="password" type="password" autocomplete="new-password" required minlength="8"
+                   placeholder="至少 8 位"
+                   class="w-full px-4 py-3 text-[15px] bg-cloud border border-line rounded-2xl font-medium placeholder:text-mute/60 transition-all" />
+          </div>
+          <div class="flex items-start gap-2.5 pt-1">
+            <input id="terms-accept" name="terms_accepted" type="checkbox" required
+                   class="mt-1 w-4 h-4 accent-sakura-deep" />
+            <label for="terms-accept" class="text-[12px] text-mute font-medium leading-relaxed">
+              我已年满 18 周岁，理解并同意
+              <a href="/app/terms.html" class="text-sakura-deep hover:underline">《用户协议》</a>
+              和
+              <a href="/app/privacy.html" class="text-sakura-deep hover:underline">《隐私政策》</a>
+            </label>
+          </div>
+          <div id="msg-register" class="hidden text-[13px] font-medium px-3 py-2 rounded-xl"></div>
+          <button type="submit" id="btn-register"
+                  class="btn-primary w-full mt-2 py-3.5 text-[15px] font-semibold text-white rounded-full shadow-sakura transition-all">
+            创建账号
+          </button>
+        </form>
+      </div>
+
+      <p class="text-center lg:text-left text-[13px] text-mute mt-8 font-medium">
+        遇到问题？
+        <a href="/#contact" class="text-sakura-deep hover:underline ml-1">联系我们</a>
+      </p>
+      </div><!-- /right -->
+    </div>
+  </main>
+
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script>
+    lucide.createIcons({ attrs: { 'stroke-width': 1.8 } });
+
+    const API = ''; // same-origin via nginx proxy
+
+    // ─── Tab switching ─────────────────────────────────────────────────────
+    const tabLogin = document.getElementById('tab-login');
+    const tabReg   = document.getElementById('tab-register');
+    const formLogin = document.getElementById('form-login');
+    const formReg   = document.getElementById('form-register');
+
+    function activate(tab) {
+      if (tab === 'login') {
+        tabLogin.classList.add('tab-active');     tabLogin.classList.remove('text-mute');
+        tabReg.classList.remove('tab-active');    tabReg.classList.add('text-mute');
+        formLogin.classList.remove('hidden');     formReg.classList.add('hidden');
+      } else {
+        tabReg.classList.add('tab-active');       tabReg.classList.remove('text-mute');
+        tabLogin.classList.remove('tab-active');  tabLogin.classList.add('text-mute');
+        formReg.classList.remove('hidden');       formLogin.classList.add('hidden');
+      }
+    }
+    tabLogin.addEventListener('click', () => activate('login'));
+    tabReg.addEventListener('click',   () => activate('register'));
+
+    // URL ?tab=register
+    if (new URLSearchParams(location.search).get('tab') === 'register') activate('register');
+
+    // ─── Utilities ─────────────────────────────────────────────────────────
+    function showMsg(elId, text, kind) {
+      const el = document.getElementById(elId);
+      el.textContent = (window.XiyuI18n && window.XiyuI18n.t) ? window.XiyuI18n.t(text, text) : text;
+      el.className = 'text-[13px] font-medium px-3 py-2 rounded-xl ' +
+        (kind === 'error' ? 'bg-red-50 text-danger' :
+         kind === 'success' ? 'bg-emerald-50 text-emerald-600' :
+         'bg-sakura-soft text-sakura-deep');
+    }
+    // v1.9.3: 永远不抛。fetch 网络错（断网/CSP/CORS）会被吞成 { ok:false, status:0, data:{message:...} }
+    // 修真实 bug：之前 fetch reject → 调用方 await 抛错 → click handler 没 try/catch → 按钮永远卡在"发送中..."
+    async function apiPost(path, body) {
+      try {
+        const r = await fetch(API + path, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(body),
+        });
+        const data = await r.json().catch(() => ({}));
+        return { ok: r.ok, status: r.status, data };
+      } catch (err) {
+        return { ok: false, status: 0, data: { message: '网络异常，请检查网络后重试' }, networkError: true };
+      }
+    }
+    function setLoading(btn, loading, originalText) {
+      btn.disabled = loading;
+      btn.innerHTML = loading
+        ? '<i data-lucide="loader-2" class="inline w-4 h-4 spinner align-[-2px]"></i> 处理中...'
+        : originalText;
+      lucide.createIcons({ attrs: { 'stroke-width': 1.8 } });
+    }
+
+    // ─── 发送验证码 ─────────────────────────────────────────────────────────
+    const btnSendCode = document.getElementById('btn-send-code');
+    let cooldownTimer = null;
+    btnSendCode.addEventListener('click', async () => {
+      const email = formReg.email.value.trim();
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        return showMsg('msg-register', '请先填写正确的邮箱地址', 'error');
+      }
+
+      // v1.10.0: Turnstile 前置拦截，避免无脑请求消耗邮件配额
+      const tsToken = window.__xiyuTurnstileToken;
+      if (!tsToken) {
+        const hint = document.getElementById('turnstile-hint');
+        if (hint) hint.classList.remove('hidden');
+        return showMsg('msg-register', '请先完成下方人机验证', 'error');
+      }
+
+      btnSendCode.disabled = true;
+      btnSendCode.textContent = '发送中...';
+
+      const { ok, data } = await apiPost('/api/auth/send-code', { email, purpose: 'register', turnstile_token: tsToken });
+      if (!ok) {
+        // v1.10.2 fix: 仅在失败时重置人机验证（下次重试需重新验证）。
+        // 旧实现发码成功后也立刻 reset()，widget 会马上又转一圈"正在验证" → 用户观感就是"刚验证完又弹一次"。
+        // token 一次性由后端 siteverify 兜底（重放被 timeout-or-duplicate 拒），成功后无需前端 reset。
+        window.__xiyuTurnstileToken = null;
+        try { if (window.turnstile) window.turnstile.reset(); } catch {}
+        showMsg('msg-register', data.message || '发送失败，请稍后再试', 'error');
+        btnSendCode.disabled = false;
+        btnSendCode.textContent = '发送验证码';
+        return;
+      }
+      showMsg('msg-register', '验证码已发送至邮箱，5 分钟内有效', 'success');
+
+      // Cooldown 60s
+      let left = 60;
+      btnSendCode.textContent = left + ' s';
+      cooldownTimer = setInterval(() => {
+        left--;
+        if (left <= 0) {
+          clearInterval(cooldownTimer);
+          btnSendCode.disabled = false;
+          btnSendCode.textContent = '重新发送';
+        } else {
+          btnSendCode.textContent = left + ' s';
+        }
+      }, 1000);
+    });
+
+    // ─── 注册 ───────────────────────────────────────────────────────────────
+    formReg.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('btn-register');
+      const original = btn.innerHTML;
+
+      const termsAccepted = formReg.terms_accepted && formReg.terms_accepted.checked;
+      if (!termsAccepted) {
+        return showMsg('msg-register', '需要勾选同意《用户协议》和《隐私政策》', 'error');
+      }
+
+      const body = {
+        username: formReg.username.value.trim(),
+        email:    formReg.email.value.trim(),
+        code:     formReg.code.value.trim(),
+        password: formReg.password.value,
+        terms_accepted: true,
+        age_confirmed: true,   // 勾选框文案含「我已年满 18 周岁」
+      };
+
+      setLoading(btn, true, '创建账号');
+      const { ok, data } = await apiPost('/api/auth/register', body);
+      setLoading(btn, false, original);
+
+      if (!ok) {
+        return showMsg('msg-register', data.message || '注册失败', 'error');
+      }
+      showMsg('msg-register', '注册成功，即将进入...', 'success');
+      localStorage.setItem('xiyu_user', JSON.stringify(data.user));
+      if (data.token) localStorage.setItem('xiyu_token', data.token);
+      setTimeout(() => { location.href = '/app/create.html'; }, 600);
+    });
+
+    // ─── Local 模式感知 ─────────────────────────────────────────────────────
+    // 根据 /api/setup/status 中的 auth_mode / initialized / single_user 字段
+    (async function checkLocalMode() {
+      try {
+        const r = await fetch('/api/setup/status');
+        const d = await r.json();
+        if (!d.ok) return;
+        const mode        = d.data?.auth_mode;
+        const initialized = d.data?.initialized;
+        const singleUser  = d.data?.single_user;
+
+        // v1.5.1: SINGLE_USER 模式 — 全自动登录，跳过整个登录页
+        if (singleUser) {
+          try {
+            const resp = await fetch('/api/auth/single-user-login', { method: 'POST' });
+            const data = await resp.json();
+            if (data.success && data.token) {
+              localStorage.setItem('xiyu_user', JSON.stringify(data.user));
+              localStorage.setItem('xiyu_token', data.token);
+              // 没有 companion 就跳 create.html，否则跳 dashboard.html
+              try {
+                const meR = await fetch('/api/me/companion', {
+                  headers: { Authorization: 'Bearer ' + data.token },
+                });
+                const meD = await meR.json();
+                const hasCompanion = meD?.data?.companion_id;
+                location.replace(hasCompanion ? '/app/dashboard.html' : '/app/create.html');
+              } catch {
+                location.replace('/app/dashboard.html');
+              }
+              return;
+            }
+          } catch (e) {
+            console.warn('[single-user] auto-login failed, falling back to manual', e);
+          }
+        }
+
+        if (mode === 'local' && !initialized) {
+          // 首次本地初始化 → 直接跳 setup.html，避免让用户对着没用的登录/注册表单发呆
+          location.replace('/app/setup.html');
+          return;
+        } else if (mode === 'local' && initialized) {
+          // 本地模式已初始化 → 隐藏"注册"tab，只允许登录
+          tabReg.style.display = 'none';
+          // 本地模式不需要邮箱：调整账号占位符，并隐藏"忘记密码"（无邮件通道可发重置）
+          const accountInput = document.getElementById('input-account');
+          if (accountInput) accountInput.placeholder = '用户名';
+          const forgotLink = document.getElementById('link-forgot');
+          if (forgotLink) forgotLink.style.display = 'none';
+          // 同时把卡片标题/副标题降一下"账号"的存在感
+          const h1 = document.querySelector('main h1');
+          if (h1) h1.textContent = '欢迎回来';
+          const sub = h1 && h1.nextElementSibling;
+          if (sub) sub.textContent = '用本地账号登录后继续。';
+        }
+        // AUTH_MODE=email：保持默认行为（邮箱验证码注册可用）
+      } catch {}
+    })();
+
+    // ─── 登录 ───────────────────────────────────────────────────────────────
+    formLogin.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('btn-login');
+      const original = btn.innerHTML;
+      const body = {
+        account:  formLogin.account.value.trim(),
+        password: formLogin.password.value,
+      };
+      setLoading(btn, true, '登录');
+      const { ok, data } = await apiPost('/api/auth/login', body);
+      setLoading(btn, false, original);
+
+      if (!ok) {
+        return showMsg('msg-login', data.message || '账号或密码错误', 'error');
+      }
+      showMsg('msg-login', '登录成功，即将进入...', 'success');
+      localStorage.setItem('xiyu_user', JSON.stringify(data.user));
+      if (data.token) localStorage.setItem('xiyu_token', data.token);
+      setTimeout(() => { location.href = '/app/dashboard.html'; }, 500);
+    });
+  </script>
+</body>
+</html>

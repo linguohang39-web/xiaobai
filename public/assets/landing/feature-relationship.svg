@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="小白插图">
+<rect width="800" height="600" fill="#FFFBF3"/>
+<circle cx="656.0" cy="96.0" r="168.00000000000003" fill="#F6EFE3"/>
+<circle cx="96.0" cy="528.0" r="144.0" fill="#F6EFE3"/>
+
+<path d="M170 430 Q400 180 630 430" fill="none" stroke="#B08968" stroke-width="7" stroke-linecap="round" stroke-dasharray="2 18"/>
+<g>
+<rect x="75.0" y="360.9" width="270" height="178.20000000000002" rx="26" fill="#FFFFFF" stroke="#B08968" stroke-width="7"/>
+<path d="M89.0 378.9 L210 456 L331.0 378.9" fill="none" stroke="#B08968" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M210 468 c-26-30-58-16-58 8 c0 22 30 34 58 52 c28-18 58-30 58-52 c0-24-32-38-58-8z" fill="#B08968"/></g><g>
+<rect x="455.0" y="360.9" width="270" height="178.20000000000002" rx="26" fill="#FFFFFF" stroke="#B08968" stroke-width="7"/>
+<path d="M469.0 378.9 L590 456 L711.0 378.9" fill="none" stroke="#B08968" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M590 468 c-26-30-58-16-58 8 c0 22 30 34 58 52 c28-18 58-30 58-52 c0-24-32-38-58-8z" fill="#B08968"/></g><path d="M400 215 c-30-36-72-20-72 10 c0 27 38 42 72 64 c34-22 72-37 72-64 c0-30-42-46-72-10z" fill="#B08968"/><path d="M400 100 L405.6 114.4 L420 120 L405.6 125.6 L400 140 L394.4 125.6 L380 120 L394.4 114.4 Z" fill="#B08968"/><path d="M270 236 L273.92 246.08 L284 250 L273.92 253.92 L270 264 L266.08 253.92 L256 250 L266.08 246.08 Z" fill="#B08968"/><path d="M535 236 L538.92 246.08 L549 250 L538.92 253.92 L535 264 L531.08 253.92 L521 250 L531.08 246.08 Z" fill="#B08968"/>
+</svg>

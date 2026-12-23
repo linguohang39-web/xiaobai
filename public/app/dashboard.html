@@ -1,0 +1,3461 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
+  <meta name="color-scheme" content="light" />
+  <meta name="theme-color" content="#FFFBF3" />
+  <title>控制台 · 小白</title>
+  <link rel="icon" href="/assets/xiaobai-logo.png" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/app/glass.css" />
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        colors: { sakura:'#B08968','sakura-soft':'#F6EFE3','sakura-deep':'#7F5539',
+          ink:'#2B2118', mute:'#8A7D6B', line:'#EDE3D3', cloud:'#FAF5EB' },
+        fontFamily: { sans: ['-apple-system','BlinkMacSystemFont','"PingFang SC"','"Hiragino Sans GB"','"Microsoft YaHei"','sans-serif'] },
+        boxShadow: { sakura: '0 4px 24px rgba(176, 137, 104, 0.15)', card: '0 12px 48px rgba(0,0,0,0.06)' },
+        letterSpacing: { tightest: '-0.04em' },
+      } },
+    };
+  </script>
+
+  <style>
+    html { -webkit-font-smoothing: antialiased; }
+    body { background:
+      radial-gradient(ellipse 80% 50% at 50% -10%, rgba(176,137,104,.32), transparent 60%),
+      radial-gradient(ellipse 60% 40% at 100% 20%, rgba(246,239,227,.65), transparent 60%),
+      #FFFBF3;
+      background-attachment: fixed;
+    }
+
+    /* 樱花花瓣装饰 */
+    .petal { position:absolute; top:-40px; pointer-events:none; animation: petal-fall linear infinite; opacity:0; will-change: transform; }
+    @keyframes petal-fall {
+      0% { transform: translate3d(0,-40px,0) rotate(0deg); opacity:0; }
+      10% { opacity:.35; } 90% { opacity:.35; }
+      100% { transform: translate3d(40px,110vh,0) rotate(360deg); opacity:0; }
+    }
+
+    /* 数据进度条：心动渐变 + shimmer 流光 */
+    .stat-bar { background: linear-gradient(90deg, #B08968, #7F5539); height: 100%; transition: width .8s cubic-bezier(.16,1,.3,1); position:relative; overflow:hidden; }
+    .stat-bar::after {
+      content:''; position:absolute; inset:0;
+      background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,.45) 50%, transparent 100%);
+      animation: shimmer 2.5s ease-in-out infinite;
+    }
+    @keyframes shimmer { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+
+    .mood-pill { background: linear-gradient(135deg, #F6EFE3, #E8DCC8); color:#7F5539; }
+
+    /* iOS 风格 toggle */
+    .toggle { position:relative; display:inline-block; width:42px; height:24px; }
+    .toggle input { display:none; }
+    .toggle .slider { position:absolute; inset:0; background:#E5E5EA; border-radius:999px; transition: background .25s; cursor:pointer; }
+    .toggle .slider::before { content:''; position:absolute; left:2px; top:2px; width:20px; height:20px; background:#fff; border-radius:999px; transition: transform .3s cubic-bezier(.16,1,.3,1); box-shadow:0 2px 6px rgba(0,0,0,.18); }
+    .toggle input:checked + .slider { background: linear-gradient(135deg, #B08968, #7F5539); }
+    .toggle input:checked + .slider::before { transform: translateX(18px); }
+
+    /* 主动消息频率：range slider（液态玻璃粉色 thumb） */
+    .proactive-slider { -webkit-appearance:none; appearance:none; height:6px; border-radius:999px;
+      background: linear-gradient(90deg, #B08968 var(--fill,33%), #F0F0F2 var(--fill,33%));
+      outline:none; cursor:pointer; transition: opacity .2s; }
+    .proactive-slider::-webkit-slider-thumb { -webkit-appearance:none; appearance:none;
+      width:20px; height:20px; border-radius:999px; cursor:grab;
+      background: linear-gradient(135deg, #E8DCC8, #7F5539);
+      box-shadow: 0 2px 10px rgba(127,85,57,.45), inset 0 1px 0 rgba(255,255,255,.7);
+      border: 2px solid #fff; transition: transform .15s; }
+    .proactive-slider::-moz-range-thumb { width:20px; height:20px; border-radius:999px; cursor:grab;
+      background: linear-gradient(135deg, #E8DCC8, #7F5539);
+      box-shadow: 0 2px 10px rgba(127,85,57,.45);
+      border: 2px solid #fff; }
+    .proactive-slider:active::-webkit-slider-thumb { transform: scale(1.15); cursor:grabbing; }
+    .proactive-slider[disabled] { opacity:.35; cursor:not-allowed; }
+    .proactive-slider[disabled]::-webkit-slider-thumb { cursor:not-allowed; }
+
+    /* v1.3.4: 开源版徽章（保留类名 pro-chip 兼容原有结构，含义改为"开源版"） */
+    .pro-chip { background: linear-gradient(135deg, #B08968, #7F5539); color:#fff; box-shadow: 0 2px 8px rgba(127,85,57,.32); }
+
+    /* 卡片悬浮反馈 */
+    .card { background:#fff; border-radius:24px; box-shadow: 0 12px 48px rgba(0,0,0,0.04), 0 1px 0 rgba(0,0,0,0.02); transition: transform .25s, box-shadow .25s; }
+    .card:hover { transform: translateY(-2px); box-shadow: 0 20px 56px rgba(127,85,57,0.10), 0 2px 0 rgba(0,0,0,0.02); }
+
+    /* 头像 mood 圆环 */
+    .avatar-ring {
+      position:relative;
+      padding:3px;
+      border-radius:9999px;
+      background: conic-gradient(from 0deg, #B08968, #E8DCC8, #B08968, #7F5539, #B08968);
+      animation: ring-rotate 8s linear infinite;
+    }
+    @keyframes ring-rotate { to { transform: rotate(360deg); } }
+    .avatar-ring > img { display:block; border-radius:9999px; background:#fff; }
+
+    /* Stage 进度条 - 5 段式 */
+    .stage-track { display:grid; grid-template-columns: repeat(5, 1fr); gap:4px; }
+    .stage-seg { height:6px; border-radius:999px; background:#F0F0F2; transition: background .4s; }
+    .stage-seg.on { background: linear-gradient(90deg, #B08968, #7F5539); }
+    .stage-seg.cur { background: linear-gradient(90deg, #B08968, #7F5539); box-shadow: 0 0 12px rgba(127,85,57,.5); }
+
+    /* 时间轴 */
+    .tl-item { position:relative; padding-left:32px; padding-bottom:14px; }
+    .tl-item::before { content:''; position:absolute; left:9px; top:24px; bottom:-4px; width:2px; background: linear-gradient(180deg, #E8DCC8, transparent); }
+    .tl-item:last-child::before { display:none; }
+    .tl-dot { position:absolute; left:0; top:6px; width:20px; height:20px; border-radius:50%; background: linear-gradient(135deg, #F6EFE3, #B08968); display:flex; align-items:center; justify-content:center; font-size:11px; box-shadow: 0 2px 8px rgba(127,85,57,.25); }
+    .tl-dot.stage { background: linear-gradient(135deg, #7F5539, #D946A0); color:#fff; box-shadow: 0 4px 16px rgba(217,70,160,.35); }
+
+    /* 现在状态卡片闪动 dot */
+    .live-dot { width:8px; height:8px; border-radius:50%; background:#34C759; box-shadow:0 0 0 0 rgba(52,199,89,.4); animation: live-pulse 2s infinite; }
+    @keyframes live-pulse {
+      0% { box-shadow: 0 0 0 0 rgba(52,199,89,.5); }
+      70% { box-shadow: 0 0 0 10px rgba(52,199,89,0); }
+      100% { box-shadow: 0 0 0 0 rgba(52,199,89,0); }
+    }
+
+    /* Reveal 动画 */
+    .reveal { opacity:0; transform: translateY(16px); transition: opacity .6s cubic-bezier(.16,1,.3,1), transform .6s cubic-bezier(.16,1,.3,1); }
+    .reveal.in { opacity:1; transform: translateY(0); }
+
+    /* ── 模型设置抽屉（右滑） ─────────────────────────────────────────── */
+    .model-mask {
+      position: fixed; inset: 0; background: rgba(29,29,31,0.3);
+      backdrop-filter: blur(4px); z-index: 50;
+      opacity: 0; pointer-events: none; transition: opacity .25s;
+    }
+    .model-mask.open { opacity: 1; pointer-events: auto; }
+    .model-drawer {
+      position: fixed; right: 0; top: 0; bottom: 0;
+      width: min(440px, 92vw); background: #fff;
+      box-shadow: -12px 0 48px rgba(0,0,0,.08);
+      transform: translateX(100%); transition: transform .3s cubic-bezier(.16,1,.3,1);
+      z-index: 51; overflow-y: auto; overscroll-behavior: contain;
+    }
+    .model-drawer.open { transform: translateX(0); }
+    .ms-section { padding: 16px; border-radius: 14px; background: #FAF5EB; margin-bottom: 12px; }
+    .ms-label { font-size: 12px; font-weight: 600; color: #1D1D1F; margin-bottom: 6px; display: block; }
+    .ms-input {
+      width: 100%; padding: 9px 13px; font-size: 14px;
+      border: 1.5px solid #E5E7EB; border-radius: 10px; outline: none;
+      transition: border .15s; background: #fff;
+    }
+    .ms-input:focus { border-color: #7F5539; }
+    .ms-select { appearance: none; padding-right: 32px; cursor: pointer;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2 4l4 4 4-4' stroke='%2386868B' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat; background-position: right 12px center;
+    }
+    .ms-btn-primary {
+      background: linear-gradient(135deg, #B08968 0%, #7F5539 100%);
+      color: #fff; padding: 10px 22px; border-radius: 9999px;
+      font-size: 14px; font-weight: 700; transition: all .15s;
+    }
+    .ms-btn-primary:hover:not(:disabled) { box-shadow: 0 8px 24px rgba(127,85,57,.32); transform: translateY(-1px); }
+    .ms-btn-primary:disabled { opacity:.5; cursor:not-allowed; }
+    .ms-btn-outline {
+      border: 1.5px solid #7F5539; color: #7F5539; padding: 9px 20px;
+      border-radius: 9999px; font-size: 14px; font-weight: 600; background: transparent;
+      transition: all .15s;
+    }
+    .ms-btn-outline:hover:not(:disabled) { background: #F6EFE3; }
+    .ms-btn-outline:disabled { opacity:.5; cursor:not-allowed; }
+    .ms-msg-ok  { color:#28A745; font-size:13px; }
+    .ms-msg-err { color:#D63B3B; font-size:13px; }
+    .ms-msg-info{ color:#86868B; font-size:13px; }
+    .ms-status-chip { font-size:11px; font-weight:600; padding:3px 10px; border-radius:9999px; }
+    .ms-status-ok   { background:#E3F8E5; color:#28A745; }
+    .ms-status-off  { background:#F5F5F7; color:#86868B; }
+    /* Header 上的 ⚙ 模型按钮 */
+    .header-model-btn {
+      display: flex; align-items: center; gap: 6px;
+      padding: 6px 12px; border-radius: 9999px;
+      background: #F6EFE3; color: #7F5539;
+      font-size: 12px; font-weight: 600; transition: all .15s;
+      max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .header-model-btn:hover { background: #F6EFE3; }
+    /* v1.9.7: 手机窄屏（<640px）model 按钮只显示图标，省横向空间 */
+    @media (max-width: 639px) {
+      .header-model-btn { padding: 6px 8px; }
+      #header-model-label { display: none; }
+    }
+
+    /* 2026-12-23 控制台奶白统一 + 移动端 */
+    html, body { overflow-x: hidden; }
+    ::selection { background: rgba(176,137,104,.32); }
+    a:focus-visible, button:focus-visible { outline: 2px solid #B08968; outline-offset: 3px; }
+    @media (max-width: 640px) {
+      button, a { -webkit-tap-highlight-color: transparent; }
+      .toggle { width: 48px; height: 28px; }
+      .toggle .slider::before { width: 24px; height: 24px; }
+      .toggle input:checked + .slider::before { transform: translateX(20px); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .petal, .stat-bar::after { animation: none !important; }
+    }
+  </style>
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <!-- v1.13 双语：主干字典（section 标题 + 主按钮）。深层设置细则本轮留中文，优雅降级。 -->
+  <script>
+    window.XIYU_I18N_TEXT = {
+      "随她": "Up to her",
+      "少一些": "A bit less",
+      "· 她按自己的节奏来 · 忙起来会少 · 想你了会多": "· She moves at her own pace · less when she's busy · more when she misses you",
+      "· 她会更克制些 · 只在真的想起你时冒个泡": "· She holds back more · only pops in when you're really on her mind",
+      "· 她现在完全不主动 · 想让她偶尔冒泡就选一档 · 想完全安静用上面的「沉默陪伴模式」": "· She's fully quiet right now · pick a level to let her pop in, or use Quiet companion mode above to stay silent",
+      "登出": "Log out",
+      "还没有创建她": "You haven't created her yet",
+      "🎨 重生形象": "🎨 Regenerate look",
+      "作息与睡眠": "Sleep & schedule",
+      "沉默陪伴模式": "Quiet companion mode",
+      "主动找你": "She reaches out",
+      "表情包回复": "Sticker replies",
+      "网页语音体验": "Web voice",
+      "时光胶囊": "Time capsule",
+      "刷新": "Refresh",
+      "她写一封离线留言": "She writes an offline letter",
+      "长期记忆": "Long-term memory",
+      "聊天模式": "Chat mode",
+      "小贴士": "Tips",
+      "我们的故事": "Our story",
+      "近 7 天情绪趋势": "Mood trend (last 7 days)",
+      "关系里程碑": "Relationship milestones",
+      "角色备份": "Character backup",
+      "⚙ 模型设置": "⚙ Model settings",
+      "API Key（已有可留空）": "API Key (leave blank to keep current)",
+      "保存": "Save",
+      "🔌 测试连通": "🔌 Test connection",
+      "重新生成": "Regenerate",
+      "关闭": "Close",
+      "更换头像": "Change avatar",
+      "复制": "Copy",
+      "CP 卡片": "Couple card",
+      "下载图片": "Download image",
+      "分享": "Share",
+      "让她现在打开": "Have her open it now",
+      "删除": "Delete",
+      "A. 甜美邻家女孩（默认推荐）": "A. Sweet girl next door (recommended)",
+      "B. 元气少女": "B. Energetic girl",
+      "C. 温柔学姐": "C. Gentle senior",
+      "D. 傲娇大小姐": "D. Tsundere lady",
+      "E. 文艺御姐": "E. Artsy older sister",
+      "F. 二次元御宅少女": "F. Otaku anime girl",
+      "AI 模型": "AI model",
+      "下面 4 张是按当前人设生成的候选自拍。挑一张你最满意的，它会作为后续所有照片的基准形象。": "These 4 candidate selfies are generated from her current persona. Pick your favorite — it becomes the reference look for every future photo.",
+      "今天她想对你说": "What she wants to tell you today",
+      "估算花费": "Estimated cost",
+      "使用默认": "Use default",
+      "关系阶段升级会解锁新的互动深度": "Leveling up the relationship unlocks deeper interaction",
+      "关键事件会自动入长期记忆；好感度从 5 演化到 30 亲近档；之后她聊天时会“想起来”这些事。每天最多 3 次。": "Key events are saved to long-term memory; affection grows from 5 to the 30 \"close\" tier, and later she'll \"recall\" them in chat. Up to 3× a day.",
+      "关闭后她不会记住你说过的事情。": "When off, she won't remember what you've told her.",
+      "其它能力": "Other features",
+      "刚才": "just now",
+      "加载中...": "Loading…",
+      "多和她聊聊日常，好感度会慢慢上升": "Chat with her day to day and affection slowly rises",
+      "她会自动记住你的习惯和喜好": "She automatically remembers your habits and preferences",
+      "她在做": "She's doing",
+      "她想你的程度": "How much she misses you",
+      "她每天写下的心里话": "The private thoughts she writes each day",
+      "她还在想该跟你说什么呢…多聊聊她就知道啦。": "She's still thinking about what to say… chat more and she'll know.",
+      "好感度": "Affection",
+      "完全自适应": "Fully adaptive",
+      "对话模式": "Conversation mode",
+      "将角色人设导出为 JSON 文件，可迁移或分享。导入时只恢复人设设定，不包含账号信息。": "Export her persona as a JSON file to migrate or share. Importing restores only the persona — never account info.",
+      "屏幕右下会显示一个粉色呼吸光点；你主动找她她依然会回。适合不想聊只想“在”的时刻。": "A soft pink dot breathes in the bottom-right; she still replies when you reach out. For moments you just want her \"there,\" not chatting.",
+      "开源版": "Open source",
+      "总 token": "Total tokens",
+      "合计 tokens": "Total tokens",
+      "回复 tokens": "Reply tokens",
+      "提示 tokens": "Prompt tokens",
+      "复制下面任一段到": "Copy any block below into",
+      "恋人": "Lover",
+      "亲近": "Close",
+      "朋友": "Friend",
+      "拖动 🌙 ☀️ 调整 · 每天自动小幅波动（睡 -15~+45、起 ±10 分钟）": "Drag 🌙 ☀️ to adjust · small daily drift (sleep −15~+45, wake ±10 min)",
+      "暂无情绪历史数据，聊几天后再来看看": "No mood history yet — check back after a few days of chatting",
+      "暂无用量数据": "No usage data yet",
+      "未配置": "Not configured",
+      "查看 / 编辑 / 归档": "View / Edit / Archive",
+      "正在生成 4 张候选自拍…": "Generating 4 candidate selfies…",
+      "每天目标条数": "Daily target",
+      "我的胶囊": "My capsules",
+      "☀️ 起床": "☀️ Wake up",
+      "半年后": "in 6 months",
+      "1 天后": "in 1 day",
+      "7 天后": "in 7 days",
+      "1 个月后": "in 1 month",
+      "3 个月后": "in 3 months",
+      "1 年后": "in 1 year",
+      "你好，": "Hi, ",
+      "这是你和她共同的小世界 ✿": "The little world you share with her ✿",
+      "花两分钟，定义那个独一无二的她。": "Take two minutes to define the one and only her.",
+      "现在创建": "Create now",
+      "熟悉": "Getting familiar",
+      "信赖": "Trusted",
+      "家人": "Family",
+      "自适应": "Adaptive",
+      "— 条": "— items",
+      "调整人设": "Edit persona",
+      "网页聊天": "Web chat",
+      "打开微信": "Open WeChat",
+      "请打开微信，找到小白与她聊天；或用上面「网页聊天」": "Open WeChat and find Xiyu to chat with her; or use \"Web chat\" above",
+      "记忆管理": "Memory manager",
+      "依恋风格": "Attachment style",
+      "你们的默契": "Your shared rituals",
+      "你聊天里教过她的、你们共建的默契——只属于你们俩。": "What you've taught her in chat — your shared, one-of-a-kind dynamic.",
+      "决定你们闹别扭和和好时她的样子：受伤多快、别扭多深、和好多慢。": "Shapes how she weathers rough patches: how quickly she gets hurt, how deep she withdraws, how slowly she warms back up.",
+      "安全型": "Secure",
+      "焦虑型": "Anxious",
+      "回避型": "Avoidant",
+      "她的日记": "Her diary",
+      "重新绑定微信": "Rebind WeChat",
+      "重置关系进度": "Reset relationship progress",
+      "删除她": "Delete her",
+      "她默认 00:30 入睡、07:30 起床，睡眠时段你发的消息她不会立刻回（起床后一起补回）。可在下方调整作息时间，或关闭。": "By default she sleeps at 00:30 and wakes at 07:30; messages sent while she sleeps aren't answered right away (she catches up after waking). Adjust her hours below, or turn it off.",
+      "睡眠时长": "Sleep duration",
+      "🌙 就寝": "🌙 Bedtime",
+      "启用作息（关闭则她不会睡觉）": "Enable schedule (off = she never sleeps)",
+      "保存作息": "Save schedule",
+      "📞 打电话叫醒她": "📞 Call to wake her",
+      "重置学习期（按你最近作息重新学）": "Reset learning period (re-learn from your recent hours)",
+      "打开后她不会主动发消息，但她还\"在\"。": "When on, she won't message first — but she's still \"there.\"",
+      "屏幕右下会显示一个粉色呼吸光点；你主动找她她依然会回。适合不想聊只想\"在\"的时刻。": "A soft pink dot breathes in the bottom-right; she still replies when you reach out. For moments you just want her \"there,\" not chatting.",
+      "打开后她会在日常时段主动找你聊天": "When on, she reaches out to chat during everyday hours",
+      "0 静默": "0 Silent",
+      "30 满档": "30 Max",
+      "让她在合适的时刻发表情包": "Let her send stickers at the right moments",
+      "开启后她在网页聊天的每条回复都能点 🔊 朗读，日记也能整段听。": "When on, every web-chat reply gets a 🔊 read-aloud button, and you can listen to whole diary entries too.",
+      "注：iLink 协议不支持 bot 在微信里发语音，所以仅网页生效。需先在 setup 配 TTS provider。": "Note: the iLink protocol doesn't support bots sending voice in WeChat, so this only works on the web. Configure a TTS provider in setup first.",
+      "试听": "Preview",
+      "近 7 天": "Last 7 days",
+      "近 30 天": "Last 30 days",
+      "近 90 天": "Last 90 days",
+      "消息数": "Messages",
+      "按当前 chat provider 价格估算。": "Estimated at your current chat provider's pricing.",
+      "本地 Ollama 走免费路径不计费。": "Local Ollama runs free and isn't billed.",
+      "给她写一段话，封存到未来某一天她替你打开。": "Write her a note, sealed until a future day when she opens it for you.",
+      "解封时她会读一遍你当时写的，附上\"现在的我\"对此的感想。": "When unsealed, she reads what you wrote, with thoughts from \"the her of now.\"",
+      "封存": "Seal",
+      "关键事件会自动入长期记忆；好感度从 5 演化到 30 亲近档；之后她聊天时会\"想起来\"这些事。每天最多 3 次。": "Key events are saved to long-term memory; affection grows from 5 to the 30 \"close\" tier; later she'll \"recall\" them in chat. Up to 3× a day.",
+      "让她按当前的心情和关系阶段写一段话，下载成 .txt 保存本地。": "Have her write something from her current mood and stage, downloaded as a .txt to keep locally.",
+      "无论将来发生什么，用记事本就能打开看；带 HMAC 签名可来": "Whatever happens, you can open it in any text editor; HMAC-signed so you can",
+      "验真页面": "verification page",
+      "验证未被篡改。": "confirm it's untampered.",
+      "生成并下载": "Generate & download",
+      "管理她的所有记忆（人生 / 我们之间 / 偏好）": "Manage all her memories (life / between us / preferences)",
+      "她会根据时间、心情和当前在做的事自动调整说话方式：早安会简短温暖、睡前会轻柔陪伴、心情低落时会专注倾听。": "She adapts how she talks to the time, her mood and what she's doing: brief and warm in the morning, gently present at bedtime, attentively listening when she's down.",
+      "生成 CP 卡片": "Generate couple card",
+      "消息条数": "Message count",
+      "Prompt 调试面板": "Prompt debug panel",
+      "导出角色 JSON": "Export persona JSON",
+      "导入角色 JSON": "Import persona JSON",
+      "💬 对话模型 Chat": "💬 Chat model",
+      "请选择…": "Please select…",
+      "🖼️ 图片理解": "🖼️ Image understanding",
+      "🎙️ 语音识别": "🎙️ Speech recognition",
+      "🔊 语音合成": "🔊 Text-to-speech",
+      "🌐 联网搜索": "🌐 Web search",
+      "完整配置（在 Setup Wizard 里改） →": "Full config (edit in Setup Wizard) →",
+      "保存后立即生效，不用重启服务。Key 仅存在本地 SQLite。": "Takes effect immediately, no restart needed. Keys are stored only in local SQLite.",
+      "秒": "sec",
+      "支持 PNG / JPG / WebP / GIF，最大 5MB。": "Supports PNG / JPG / WebP / GIF, up to 5MB.",
+      "会自动裁剪居中为 512×512 webp。": "Auto-cropped and centered to 512×512 webp.",
+      "为我精选 4 张": "Pick 4 for me",
+      "上传图片": "Upload image",
+      "点击选择喜欢的：": "Click to choose one you like:",
+      "没有现成头像？复制提示词去 AI 生成": "No avatar handy? Copy a prompt and generate one with AI",
+      "ChatGPT (DALL-E 3) / 即梦 / Midjourney / 智谱清言": "ChatGPT (DALL·E 3) / Jimeng / Midjourney / Zhipu",
+      "生成图片后下载上传：": "Generate, then download and upload:",
+      "柔和动漫风格的少女头像，圆脸大眼睛，乌黑长发自然垂下，温柔笑容，浅粉色衬衫，柔焦樱花背景，柔和暖色调，正面半身像，studio Ghibli 风格，高清细节": "Soft anime-style girl portrait, round face and big eyes, natural flowing black long hair, gentle smile, light-pink shirt, soft-focus cherry-blossom background, warm tones, front half-body, Studio Ghibli style, high detail",
+      "动漫风格头像，明亮的眼睛，棕色短发齐肩，扎双马尾，元气满满的笑容，校园制服或休闲卫衣，明亮粉色背景渐变，赛璐璐插画风格，圆润可爱": "Anime-style portrait, bright eyes, shoulder-length brown hair in twin tails, energetic smile, school uniform or casual hoodie, bright pink gradient background, cel-shaded illustration, round and cute",
+      "动漫女生头像，黑色微卷长发，温柔成熟气质，淡色针织衫，金色细框眼镜或不戴，柔光自然背景，文艺感氛围，half body portrait，京阿尼风格": "Anime girl portrait, slightly wavy long black hair, gentle mature vibe, light knit sweater, thin gold-rimmed glasses or none, soft natural-light background, artsy mood, half-body portrait, KyoAni style",
+      "动漫少女头像，金色长发卷发，碧蓝眼睛，骄傲但带害羞的表情，欧式礼服或学院制服带蝴蝶结，奢华浅色背景，精致五官，traditional anime style": "Anime girl portrait, long curly blonde hair, azure eyes, proud yet shy expression, European gown or academy uniform with a bow, luxe light background, refined features, traditional anime style",
+      "动漫风格成熟女性头像，黑色直发披肩，冷色调眼睛，淡淡的微笑，简约白色衬衫或针织开衫，浅灰色磨砂背景，极简构图，安静知性气质，high quality anime portrait": "Anime-style mature woman portrait, straight shoulder-length black hair, cool-toned eyes, faint smile, simple white shirt or knit cardigan, light-gray frosted background, minimal composition, quiet intellectual air, high quality anime portrait",
+      "动漫头像，紫粉色双色头发，巨大眼睛带星光，慵懒的笑，oversized 卫衣或动漫T恤，房间内书架背景或猫元素，moe style，pixiv top quality": "Anime portrait, purple-pink two-tone hair, huge sparkling eyes, lazy smile, oversized hoodie or anime tee, indoor bookshelf or cat elements, moe style, pixiv top quality",
+      "💡 强烈建议保持 1:1 正方形构图，头像在画面中央。": "💡 Strongly recommend a 1:1 square composition with the face centered.",
+      "确认上传": "Confirm upload",
+      "长按图片可以保存到手机相册分享朋友圈": "Long-press the image to save it and share to Moments",
+      "切换 AI 模型": "Switch AI model",
+      "一次生成 4 张候选自拍，选最满意的锁为后续生图基准": "Generate 4 candidate selfies at once and lock your favorite as the reference for future images",
+      "听她念给你": "Hear her read it to you",
+      "查看 / 编辑 / 置顶 / 归档所有记忆": "View / edit / pin / archive all memories",
+      "把好感度/关系/情绪拨回默认起步状态（亲近 35/100）": "Reset affection / relationship / mood to the default starting state (Close, 35/100)",
+      "（可选）标题，如：写给一年后的你": "(optional) title, e.g. To you, one year from now",
+      "想对未来的她（和未来的你）说点什么？": "What would you say to the future her (and the future you)?",
+      "（可选）想让她提到的事，比如：我们的第一次见面": "(optional) things you'd like her to mention, e.g. our first meeting",
+      "模型设置": "Model settings",
+      "自定义模型 ID": "Custom model ID",
+      "粘贴新 Key 来替换": "Paste a new key to replace",
+      "沉默陪伴模式开启中 · 点击退出": "Quiet companion mode is on · click to exit",
+      "删除中...": "Deleting...",
+      "删除失败": "Delete failed",
+      "已保存": "Saved",
+      "保存失败": "Save failed",
+      "正在保存...": "Saving...",
+      "已退出沉默陪伴模式": "Exited quiet companion mode",
+      "合成中…": "Synthesizing…",
+      "播放完毕": "Done playing",
+      "播放中…": "Playing…",
+      "✓ 已下载": "✓ Downloaded",
+      "上传中...": "Uploading...",
+      "上传失败": "Upload failed",
+      "头像已更新 ✓": "Avatar updated ✓",
+      "文件过大（>5MB）": "File too large (>5MB)",
+      "点确认上传以保存": "Tap Confirm upload to save",
+      "已复制 ✓": "Copied ✓",
+      "复制失败，请手动选中文本": "Copy failed, please select the text manually",
+      "加载失败": "Load failed",
+      "解析中...": "Parsing...",
+      "导入失败": "Import failed",
+      "导入成功！": "Imported!",
+      "匹配失败": "Match failed",
+      "已切换到新微信": "Switched to the new WeChat",
+      "今天还没开始活动": "No activities yet today",
+      "正在等今天的日程开始...": "Waiting for today's schedule to start...",
+      "今天日程加载失败": "Failed to load today's schedule",
+      "请先去 setup 配置 TTS provider": "Configure a TTS provider in setup first",
+      "companion 加载失败": "Failed to load companion",
+      "点击更换头像": "Click to change avatar",
+      "早安问候": "Morning greeting",
+      "日常聊天": "Casual chat",
+      "午间陪伴": "Midday company",
+      "晚间陪伴": "Evening company",
+      "睡前故事": "Bedtime story",
+      "深夜陪伴": "Late-night company",
+      "好感": "Affection",
+      "信任": "Trust",
+      "安全感": "Security",
+      "精力": "Energy",
+      "今天": "Today",
+      "昨天": "Yesterday",
+      "天前": " days ago",
+      "平静": "Calm",
+      "初识": "First meeting",
+      "✨ 自适应": "✨ Adaptive",
+      "已保存 · 每天": "Saved · daily",
+      "一件值得记住的事": "A moment worth remembering",
+      "她记下了你的喜好": "She noted what you like",
+      "她记住了": "She remembered",
+      "升级到「初识」": "Leveled up to First meeting",
+      "升级到「熟悉」": "Leveled up to Getting familiar",
+      "升级到「亲近」": "Leveled up to Close",
+      "升级到「信赖」": "Leveled up to Trusted",
+      "升级到「家人」": "Leveled up to Family",
+      "清醒": "Awake"
+};
+  </script>
+  <script src="/app/i18n.js" defer></script>
+  <link rel="stylesheet" href="/apple.css" />
+</head>
+
+<body class="min-h-screen bg-cloud font-sans text-ink antialiased">
+
+  <!-- v1.9.7: 手机端 header 重构 — 缩 padding/gap、logo 文字不换行、
+       model 按钮缩成图标、user-name 在小屏隐藏。整体不挤、不截断、不强制换行。 -->
+  <header class="border-b border-line bg-white/80 backdrop-blur-xl sticky top-0 z-20">
+    <div class="max-w-content mx-auto px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2" style="max-width:1120px;">
+      <a href="/" class="flex items-center gap-2 sm:gap-2.5 flex-shrink-0 min-w-0">
+        <img src="/logo-256.webp?v=2" alt="小白" class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg flex-shrink-0" />
+        <span class="text-[15px] font-semibold tracking-tight whitespace-nowrap">小白</span>
+      </a>
+      <div class="flex items-center gap-2 sm:gap-4 flex-shrink min-w-0">
+        <button id="btn-open-model" class="header-model-btn" title="切换 AI 模型">
+          <span>⚙</span><span id="header-model-label">AI 模型</span>
+        </button>
+        <span id="user-name" class="hidden sm:inline text-[13px] font-medium text-mute truncate max-w-[120px]"></span>
+        <span id="plan-badge" class="text-[11px] font-bold px-2 py-0.5 rounded-full pro-chip whitespace-nowrap flex-shrink-0">开源版</span>
+        <button id="btn-logout" class="text-[13px] font-medium text-mute hover:text-ink transition-colors whitespace-nowrap flex-shrink-0">登出</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 浮动樱花装饰 -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden z-0" aria-hidden="true">
+    <svg width="0" height="0" style="position:absolute"><defs>
+      <symbol id="petal-d" viewBox="0 0 100 100"><path d="M50 8 C30 28, 28 58, 50 92 C72 58, 70 28, 50 8 Z" fill="#B08968"/></symbol>
+    </defs></svg>
+    <svg class="petal" style="left:8%; width:14px; animation-duration:18s; animation-delay:0s"><use href="#petal-d"/></svg>
+    <svg class="petal" style="left:28%; width:18px; animation-duration:22s; animation-delay:7s"><use href="#petal-d"/></svg>
+    <svg class="petal" style="left:55%; width:12px; animation-duration:20s; animation-delay:3s"><use href="#petal-d"/></svg>
+    <svg class="petal" style="left:78%; width:16px; animation-duration:24s; animation-delay:11s"><use href="#petal-d"/></svg>
+    <svg class="petal" style="left:92%; width:14px; animation-duration:19s; animation-delay:5s"><use href="#petal-d"/></svg>
+  </div>
+
+  <main class="relative z-10 max-w-[1120px] mx-auto px-6 py-10 lg:py-12">
+    <div id="toast" class="hidden mb-6 px-4 py-3 rounded-xl bg-emerald-50 text-emerald-600 text-[14px] font-semibold shadow-card"></div>
+
+    <!-- v1.20 安全模式横幅（safe_mode=1 时显示） -->
+    <div id="safe-mode-banner" style="display:none" class="mb-6 p-4 rounded-2xl bg-amber-50 border border-amber-200 text-amber-800">
+      <p class="text-[14px] font-bold mb-1">🛡 当前处于安全模式</p>
+      <p class="text-[12px] leading-relaxed">检测到对话中可能涉及未成年人，她已切换为<b>朋友身份</b>陪伴（无恋爱/暧昧内容）。这是为保护未成年人的固定策略，不能通过普通设置关闭。</p>
+      <button id="btn-age-attest" type="button" class="mt-3 text-[12px] font-semibold text-amber-800 border border-amber-300 rounded-full px-3 py-1.5 hover:bg-amber-100 transition-all">我已成年 · 重新进行年龄声明</button>
+    </div>
+
+    <!-- Greeting -->
+    <div class="mb-8 reveal">
+      <h1 class="text-[28px] sm:text-[40px] font-bold tracking-tightest leading-[1.1]">
+        你好，<span id="greet-name" class="bg-gradient-to-r from-sakura-deep to-sakura bg-clip-text text-transparent">朋友</span>
+      </h1>
+      <p class="mt-3 text-[15px] text-mute font-medium" id="greet-subtitle">这是你和她共同的小世界 ✿</p>
+    </div>
+
+    <!-- Loading -->
+    <div id="loading" class="text-center py-20">
+      <div class="inline-block w-8 h-8 border-2 border-sakura-soft border-t-sakura-deep rounded-full" style="animation: spin .8s linear infinite"></div>
+      <style>@keyframes spin{to{transform:rotate(360deg)}}</style>
+      <p class="mt-3 text-[13px] text-mute font-medium">加载中...</p>
+    </div>
+
+    <!-- No companion yet -->
+    <div id="no-companion" class="hidden card p-10 text-center">
+      <div class="w-16 h-16 mx-auto rounded-2xl bg-sakura-soft flex items-center justify-center mb-5">
+        <i data-lucide="user-plus" class="w-8 h-8 text-sakura-deep"></i>
+      </div>
+      <h2 class="text-[20px] font-bold mb-2">还没有创建她</h2>
+      <p class="text-[14px] text-mute font-medium mb-7">花两分钟，定义那个独一无二的她。</p>
+      <a href="/app/create.html" class="inline-block px-7 py-3 text-[14px] font-semibold text-white rounded-full bg-gradient-to-r from-sakura to-sakura-deep shadow-sakura hover:scale-[1.03] transition-all">
+        现在创建
+      </a>
+    </div>
+
+    <!-- Has companion -->
+    <div id="has-companion" class="hidden grid lg:grid-cols-3 gap-5">
+
+      <!-- Profile card (large) -->
+      <div class="lg:col-span-2 card p-8 relative overflow-hidden">
+        <!-- 装饰背景渐变 -->
+        <div class="absolute -top-20 -right-20 w-64 h-64 rounded-full bg-gradient-to-br from-sakura-soft to-transparent opacity-60 pointer-events-none" aria-hidden="true"></div>
+
+        <div class="relative flex items-start gap-5">
+          <div class="avatar-ring shrink-0">
+            <img id="c-avatar" src="/default-avatar.webp" class="w-20 h-20 object-cover" />
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <h2 id="c-name" class="text-[26px] font-bold tracking-tight"></h2>
+              <span id="c-mood" class="mood-pill px-3 py-1 rounded-full text-[11px] font-semibold"></span>
+            </div>
+            <p id="c-meta" class="text-[13px] text-mute font-medium mt-1"></p>
+            <div class="flex items-center gap-3 mt-2.5">
+              <span id="c-stage" class="text-[12px] text-sakura-deep font-bold"></span>
+              <span class="text-[12px] text-mute font-medium" id="c-days">—</span>
+              <button id="btn-regen-identity" class="ml-auto text-[11px] text-sakura-deep hover:underline font-medium whitespace-nowrap" title="一次生成 4 张候选自拍，选最满意的锁为后续生图基准">🎨 重生形象</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5 段式关系阶段进度 -->
+        <div class="relative mt-8">
+          <div class="flex items-center justify-between mb-2.5">
+            <div class="flex items-center gap-2">
+              <i data-lucide="heart" class="w-4 h-4 text-sakura-deep"></i>
+              <span class="text-[13px] font-semibold">好感度</span>
+            </div>
+            <span class="text-[13px] font-bold text-sakura-deep"><span id="aff-val">0</span> <span class="text-mute font-medium">/ 100</span></span>
+          </div>
+          <div class="w-full h-2.5 bg-cloud rounded-full overflow-hidden mb-2">
+            <div id="aff-bar" class="stat-bar" style="width:0%"></div>
+          </div>
+          <div class="stage-track mb-2">
+            <div class="stage-seg" id="stage-seg-0"></div>
+            <div class="stage-seg" id="stage-seg-1"></div>
+            <div class="stage-seg" id="stage-seg-2"></div>
+            <div class="stage-seg" id="stage-seg-3"></div>
+            <div class="stage-seg" id="stage-seg-4"></div>
+          </div>
+          <div class="grid grid-cols-5 text-[10px] text-mute font-medium text-center">
+            <span>初识</span><span>熟悉</span><span>亲近</span><span>信赖</span><span>家人</span>
+          </div>
+        </div>
+
+        <!-- v1.4.1: 想念度小条 -->
+        <div class="mt-5" id="missing-meter-row" style="display:none;">
+          <div class="flex items-center justify-between mb-1.5">
+            <div class="flex items-center gap-2">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5 text-sakura-deep"></i>
+              <span class="text-[12px] font-semibold text-mute">她想你的程度</span>
+            </div>
+            <span class="text-[12px] font-bold text-sakura-deep" id="missing-label">—</span>
+          </div>
+          <div class="w-full h-1.5 bg-cloud rounded-full overflow-hidden">
+            <div id="missing-bar" class="h-full transition-all duration-700" style="width:0%; background: linear-gradient(90deg, #E8DCC8, #7F5539);"></div>
+          </div>
+        </div>
+
+        <!-- v1.4.1: 今天她想对你说的话 -->
+        <div id="daily-thought-card" class="mt-5 p-4 rounded-2xl bg-gradient-to-br from-sakura-soft/60 to-white border border-sakura-soft/70" style="display:none;">
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center gap-2 mb-2">
+                <i data-lucide="message-circle-heart" class="w-4 h-4 text-sakura-deep"></i>
+                <span class="text-[11px] font-bold tracking-wider text-sakura-deep">今天她想对你说</span>
+              </div>
+              <p id="daily-thought-content" class="text-[14px] leading-relaxed text-ink/90 font-medium">—</p>
+              <p id="daily-thought-empty" class="text-[12px] text-mute" style="display:none;">她还在想该跟你说什么呢…多聊聊她就知道啦。</p>
+            </div>
+            <button id="btn-thought-play" type="button" class="flex-shrink-0 w-9 h-9 rounded-full bg-white border border-sakura-soft text-sakura-deep hover:bg-sakura-soft transition-all" title="听她念给你">
+              🔊
+            </button>
+          </div>
+        </div>
+
+        <div class="relative grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-3 mt-7 pt-6 border-t border-line/70">
+          <div class="min-w-0">
+            <p class="text-[11px] text-mute font-semibold tracking-wider mb-1">她在做</p>
+            <p id="c-scene" class="text-[14px] font-semibold leading-snug break-words">—</p>
+          </div>
+          <div class="min-w-0">
+            <p class="text-[11px] text-mute font-semibold tracking-wider mb-1">对话模式</p>
+            <p id="c-mode" class="text-[14px] font-semibold"><i data-lucide="sparkles" class="inline w-3.5 h-3.5 align-[-2px] text-sakura-deep"></i> 自适应</p>
+          </div>
+          <div class="min-w-0">
+            <p class="text-[11px] text-mute font-semibold tracking-wider mb-1">长期记忆</p>
+            <a href="/app/memories.html" class="text-[14px] font-semibold text-ink hover:text-sakura-deep transition-colors inline-flex items-center gap-1 group" title="查看 / 编辑 / 置顶 / 归档所有记忆">
+              <span id="c-mem">— 条</span>
+              <i data-lucide="external-link" class="w-3 h-3 opacity-50 group-hover:opacity-100"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="mt-7 pt-6 border-t border-line flex flex-col sm:flex-row gap-3">
+          <a id="btn-edit-companion" href="/app/create.html" class="flex-1 text-center py-3 text-[13px] font-semibold text-ink border border-line rounded-full hover:border-sakura hover:text-sakura-deep transition-all">
+            <i data-lucide="settings-2" class="inline w-4 h-4 align-[-3px]"></i> 调整人设
+          </a>
+          <a href="/app/playground.html" class="flex-1 text-center py-3 text-[13px] font-semibold text-ink border border-line rounded-full hover:border-sakura hover:text-sakura-deep transition-all">
+            <i data-lucide="flask-conical" class="inline w-4 h-4 align-[-3px]"></i> 网页聊天
+          </a>
+          <a id="btn-open-wechat" href="weixin://" class="flex-1 text-center py-3 text-[13px] font-semibold text-white bg-gradient-to-r from-sakura to-sakura-deep rounded-full shadow-sakura hover:scale-[1.02] transition-all">
+            <i data-lucide="message-circle" class="inline w-4 h-4 align-[-3px]"></i> 打开微信
+          </a>
+        </div>
+        <p id="wechat-fallback" class="hidden mt-3 text-center text-[13px] font-medium text-mute">请打开微信，找到小白与她聊天；或用上面「网页聊天」</p>
+        <div class="mt-5">
+          <a href="/app/memories.html" class="flex items-center justify-between w-full px-4 py-2.5 border border-line rounded-xl hover:border-sakura hover:bg-sakura-soft/30 transition-all group">
+            <span class="flex items-center gap-2 text-[13px] font-medium text-ink group-hover:text-sakura-deep">
+              <i data-lucide="brain" class="inline w-4 h-4"></i> 记忆管理
+            </span>
+            <span class="text-[11px] text-mute">查看 / 编辑 / 归档</span>
+          </a>
+        </div>
+        <div class="mt-3">
+          <a href="/app/import.html" class="flex items-center justify-between w-full px-4 py-2.5 border border-line rounded-xl hover:border-sakura hover:bg-sakura-soft/30 transition-all group">
+            <span class="flex items-center gap-2 text-[13px] font-medium text-ink group-hover:text-sakura-deep">
+              <i data-lucide="upload" class="inline w-4 h-4"></i> 导入聊天记录
+            </span>
+            <span class="text-[11px] text-mute">把过去的聊天变成记忆</span>
+          </a>
+        </div>
+        <div class="mt-3">
+          <a href="/app/diary.html" class="flex items-center justify-between w-full px-4 py-2.5 border border-line rounded-xl hover:border-sakura hover:bg-sakura-soft/30 transition-all group">
+            <span class="flex items-center gap-2 text-[13px] font-medium text-ink group-hover:text-sakura-deep">
+              <i data-lucide="book-heart" class="inline w-4 h-4"></i> 她的日记
+            </span>
+            <span class="text-[11px] text-mute">她每天写下的心里话</span>
+          </a>
+        </div>
+        <!-- 多伙伴管理 -->
+        <div class="mt-7 pt-5 border-t border-line">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-[14px] font-bold">我的伙伴</h3>
+            <a href="/app/create.html?new=1" class="text-[12px] font-semibold text-sakura-deep hover:underline">＋ 添加伙伴</a>
+          </div>
+          <div id="companion-list" class="space-y-2">
+            <p class="text-[12px] text-mute font-medium">加载中…</p>
+          </div>
+          <p class="text-[11px] text-mute font-medium mt-2">微信里发「伙伴列表」可查看，发「切换 名字」可换当前伙伴。</p>
+        </div>
+        <div class="mt-7 pt-5 border-t border-line flex items-center justify-between gap-3 flex-wrap">
+          <a href="/app/bind.html?rebind=true" class="text-[12px] font-medium text-mute hover:text-ink transition-colors">
+            重新绑定微信
+          </a>
+          <div class="flex items-center gap-4 ml-auto">
+            <button id="btn-reset-crush" type="button" class="text-[12px] font-medium text-mute hover:text-sakura-deep transition-colors" title="把好感度/关系/情绪拨回默认起步状态（亲近 35/100）">
+              重置关系进度
+            </button>
+            <button id="btn-delete-companion" type="button" class="text-[12px] font-medium text-mute hover:text-red-500 transition-colors">
+              删除她
+            </button>
+          </div>
+        </div>
+        <!-- 模块5 合规：我的数据（导出 / 删除账号） -->
+        <div class="mt-5 pt-5 border-t border-line">
+          <h3 class="text-[14px] font-bold mb-1">我的数据</h3>
+          <p class="text-[11px] text-mute font-medium mb-3">可随时导出你的全部数据（伙伴、记忆、日记与对话，JSON 格式）；删除账号将彻底删除账号与全部关联数据，不可恢复。</p>
+          <div class="flex items-center gap-4 flex-wrap">
+            <button id="btn-export-data" type="button" class="text-[12px] font-semibold text-sakura-deep hover:underline">导出我的数据</button>
+            <button id="btn-delete-account" type="button" class="text-[12px] font-medium text-mute hover:text-red-500 transition-colors">删除账号</button>
+            <a href="/#contact" class="text-[12px] font-semibold text-sakura-deep hover:underline">联系我们 / 反馈</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right column -->
+      <div class="space-y-5">
+
+        <!-- 她现在（实时状态）-->
+        <div id="now-card" class="hidden card p-6 relative overflow-hidden bg-gradient-to-br from-white to-sakura-soft/30">
+          <div class="absolute top-0 right-0 w-40 h-40 rounded-full bg-gradient-to-br from-sakura/15 to-transparent pointer-events-none" aria-hidden="true"></div>
+          <div class="relative">
+            <div class="flex items-center gap-2 mb-3">
+              <span class="live-dot"></span>
+              <span class="text-[11px] text-mute font-bold tracking-wider uppercase">SHE'S</span>
+              <span id="now-time" class="ml-auto text-[11px] text-mute font-medium"></span>
+            </div>
+            <p id="now-activity" class="text-[15px] font-semibold leading-snug">—</p>
+            <p id="now-mood" class="text-[12px] text-sakura-deep font-medium mt-2 leading-relaxed">—</p>
+            <div id="now-prev-block" class="mt-4 pt-4 border-t border-sakura-soft/60 hidden">
+              <p class="text-[10px] text-mute font-semibold tracking-wider mb-1">刚才</p>
+              <p id="now-prev" class="text-[13px] font-medium text-ink/70">—</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- v1.10.0 作息与睡眠 -->
+        <div class="card p-7" id="sleep-card">
+          <div class="flex items-center justify-between mb-3">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-sakura-soft flex items-center justify-center">
+                <i data-lucide="bed" class="w-5 h-5 text-sakura-deep"></i>
+              </div>
+              <h3 class="text-[15px] font-bold">作息与睡眠</h3>
+            </div>
+            <span id="sleep-status-pill" class="text-[11px] font-bold px-2 py-1 rounded-full bg-sakura-soft text-sakura-deep">—</span>
+          </div>
+
+          <p class="text-[12px] text-mute font-medium leading-relaxed mb-3" id="sleep-hint">
+            她默认 00:30 入睡、07:30 起床，睡眠时段你发的消息她不会立刻回（起床后一起补回）。可在下方调整作息时间，或关闭。
+          </p>
+
+          <!-- iOS 风格圆形作息拨盘 -->
+          <div class="flex flex-col items-center mb-2 select-none">
+            <svg id="sleep-dial" width="232" height="232" viewBox="0 0 240 240" style="touch-action:none">
+              <circle cx="120" cy="120" r="92" fill="none" stroke="#F0F0F2" stroke-width="26"/>
+              <path id="dial-arc" fill="none" stroke="#1D1D1F" stroke-width="26" stroke-linecap="round" opacity="0.85"/>
+              <text x="120" y="42"  text-anchor="middle" font-size="13" font-weight="700" fill="#9a9aa2">0</text>
+              <text x="200" y="125" text-anchor="middle" font-size="13" font-weight="700" fill="#9a9aa2">6</text>
+              <text x="120" y="210" text-anchor="middle" font-size="13" font-weight="700" fill="#9a9aa2">12</text>
+              <text x="40"  y="125" text-anchor="middle" font-size="13" font-weight="700" fill="#9a9aa2">18</text>
+              <text id="dial-duration" x="120" y="116" text-anchor="middle" font-size="19" font-weight="800" fill="#1D1D1F">—</text>
+              <text x="120" y="138" text-anchor="middle" font-size="11" font-weight="600" fill="#86868B">睡眠时长</text>
+              <g id="dial-bed"  style="cursor:grab"><circle r="16" fill="#fff" stroke="#E8DCC8" stroke-width="2.5"/><text text-anchor="middle" dy="5" font-size="15">🌙</text></g>
+              <g id="dial-wake" style="cursor:grab"><circle r="16" fill="#fff" stroke="#7F5539" stroke-width="2.5"/><text text-anchor="middle" dy="5" font-size="15">☀️</text></g>
+            </svg>
+            <div class="flex gap-10 text-center mt-1">
+              <div><div class="text-[10px] text-mute font-semibold">🌙 就寝</div><div id="dial-bed-time" class="text-[16px] font-bold tracking-tight">00:30</div></div>
+              <div><div class="text-[10px] text-mute font-semibold">☀️ 起床</div><div id="dial-wake-time" class="text-[16px] font-bold tracking-tight">07:30</div></div>
+            </div>
+            <p class="text-[10px] text-mute mt-1.5 text-center">拖动 🌙 ☀️ 调整 · 每天自动小幅波动（睡 -15~+45、起 ±10 分钟）</p>
+          </div>
+          <input type="hidden" id="sleep-bed" value="00:30"/>
+          <input type="hidden" id="sleep-wake" value="07:30"/>
+
+          <label class="flex items-center gap-2 mb-3 text-[12px] font-medium text-ink/80">
+            <input id="sleep-enabled" type="checkbox" checked /> 启用作息（关闭则她不会睡觉）
+          </label>
+
+          <div class="flex gap-2 flex-wrap">
+            <button id="btn-sleep-save" class="flex-1 min-w-[100px] py-2.5 text-[12px] font-bold text-white bg-gradient-to-r from-sakura to-sakura-deep rounded-full shadow-sakura hover:scale-[1.02] transition-all">
+              保存作息
+            </button>
+            <button id="btn-sleep-call" class="flex-1 min-w-[100px] py-2.5 text-[12px] font-bold text-white bg-gradient-to-r from-sakura to-sakura-deep rounded-full hover:scale-[1.02] transition-all disabled:opacity-40 disabled:cursor-not-allowed" disabled>
+              📞 打电话叫醒她
+            </button>
+          </div>
+          <button id="btn-sleep-reset-learn" type="button" class="mt-3 text-[11px] font-medium text-mute hover:text-sakura-deep transition-colors">
+            重置学习期（按你最近作息重新学）
+          </button>
+          <p id="sleep-learn-note" class="mt-2 text-[11px] text-mute"></p>
+        </div>
+
+        <!-- 沉默陪伴模式（v1.5） -->
+        <div class="card p-7" id="silent-mode-card">
+          <div class="flex items-center justify-between mb-1">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-sakura-soft flex items-center justify-center">
+                <i data-lucide="moon" class="w-5 h-5 text-sakura-deep"></i>
+              </div>
+              <h3 class="text-[15px] font-bold">沉默陪伴模式</h3>
+            </div>
+            <label class="toggle">
+              <input id="t-silent" type="checkbox" />
+              <span class="slider"></span>
+            </label>
+          </div>
+          <p class="text-[12px] text-mute font-medium leading-relaxed mt-2">
+            打开后她不会主动发消息，但她还"在"。<br>
+            <span class="text-[11px] text-mute/80">屏幕右下会显示一个粉色呼吸光点；你主动找她她依然会回。适合不想聊只想"在"的时刻。</span>
+          </p>
+        </div>
+
+        <!-- 主动消息 settings -->
+        <div class="card p-7">
+          <div class="flex items-center justify-between mb-1">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-sakura-soft flex items-center justify-center">
+                <i data-lucide="bell-ring" class="w-5 h-5 text-sakura-deep"></i>
+              </div>
+              <h3 class="text-[15px] font-bold">主动找你</h3>
+            </div>
+            <label class="toggle">
+              <input id="t-proactive" type="checkbox" />
+              <span class="slider"></span>
+            </label>
+          </div>
+          <p class="text-[12px] text-mute font-medium leading-relaxed mt-2" id="proactive-hint">
+            打开后她会在日常时段主动找你聊天
+          </p>
+          <!-- 每天目标条数（直接拖动滑块） -->
+          <div class="mt-3" id="proactive-freq-row">
+            <div class="flex items-center justify-between mb-1.5">
+              <div class="text-[11px] text-mute font-medium">每天目标条数</div>
+              <div class="text-[13px] font-bold text-sakura-deep" id="proactive-target-val">4</div>
+            </div>
+            <input type="range" min="0" max="30" step="1" value="4" id="proactive-target-slider" class="proactive-slider w-full" />
+            <div class="flex justify-between text-[10px] text-mute mt-1">
+              <span>0 静默</span>
+              <span>30 满档</span>
+            </div>
+          </div>
+          <!-- v1.22 频率语义档（随她/少一些·灰度 PROACTIVE_FREQ_SEMANTIC·默认 hidden）：
+               把"她主动频率"从用户可拧的 0-30 数值降级成 2 档语义偏好——她发多少由她状态定（busyFactor/backoff），
+               用户只表达密度偏好，拧不出"一天24条话痨"。闸开时 JS 隐藏上方滑块行、显示这里。完全静默归沉默陪伴卡。 -->
+          <div class="mt-3 hidden" id="proactive-density-row">
+            <div class="grid grid-cols-2 gap-2" id="proactive-density-group">
+              <button type="button" data-density="follow" class="density-opt py-2 text-[12px] font-bold rounded-xl border border-sakura-soft text-mute transition-all">随她</button>
+              <button type="button" data-density="less"   class="density-opt py-2 text-[12px] font-bold rounded-xl border border-sakura-soft text-mute transition-all">少一些</button>
+            </div>
+          </div>
+          <p class="mt-3 text-[11px] text-mute font-medium" id="proactive-quota"></p>
+        </div>
+
+        <!-- v1.14 依恋风格 -->
+        <div class="card p-7">
+          <div class="flex items-center gap-3 mb-1">
+            <div class="w-10 h-10 rounded-xl bg-sakura-soft flex items-center justify-center">
+              <i data-lucide="heart-handshake" class="w-5 h-5 text-sakura-deep"></i>
+            </div>
+            <h3 class="text-[15px] font-bold">依恋风格</h3>
+          </div>
+          <p class="text-[12px] text-mute font-medium leading-relaxed mt-2 mb-3">
+            决定你们闹别扭和和好时她的样子：受伤多快、别扭多深、和好多慢。
+          </p>
+          <div class="grid grid-cols-3 gap-2" id="attach-options">
+            <button type="button" data-val="secure"   class="attach-opt py-2 text-[12px] font-bold rounded-xl border border-sakura-soft text-mute transition-all">安全型</button>
+            <button type="button" data-val="anxious"  class="attach-opt py-2 text-[12px] font-bold rounded-xl border border-sakura-soft text-mute transition-all">焦虑型</button>
+            <button type="button" data-val="avoidant" class="attach-opt py-2 text-[12px] font-bold rounded-xl border border-sakura-soft text-mute transition-all">回避型</button>
+          </div>
+          <p class="mt-3 text-[11px] text-mute font-medium leading-relaxed" id="attach-desc"></p>
+          <!-- v1.19.3 初恋特质开关 -->
+          <div class="mt-4 pt-4 border-t border-sakura-soft/60 flex items-center justify-between gap-3">
+            <div>
+              <p class="text-[13px] font-bold">你是她的初恋</p>
+              <p class="text-[11px] text-mute font-medium mt-0.5 leading-relaxed">她从没正经谈过恋爱：不懂套路、容易紧张想多、偷偷珍惜每个「第一次」。只笨在恋爱的来回，不笨在在乎你。</p>
+            </div>
+            <label class="toggle shrink-0">
+              <input id="t-first-love" type="checkbox" />
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <!-- M3 共建留痕：你们的默契 -->
+        <div class="card p-7" id="shaping-card" style="display:none">
+          <div class="flex items-center gap-3 mb-1">
+            <div class="w-10 h-10 rounded-xl bg-sakura-soft flex items-center justify-center">
+              <i data-lucide="sparkles" class="w-5 h-5 text-sakura-deep"></i>
+            </div>
+            <h3 class="text-[15px] font-bold">你们的默契</h3>
+          </div>
+          <p class="text-[12px] text-mute font-medium leading-relaxed mt-2 mb-3">
+            你聊天里教过她的、你们共建的默契——只属于你们俩。
+          </p>
+          <div id="shaping-body" class="space-y-2"></div>
+        </div>
+
+        <!-- 表情包 -->
+        <div class="card p-7">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-sakura-soft flex items-center justify-center">
+                <i data-lucide="smile" class="w-5 h-5 text-sakura-deep"></i>
+              </div>
+              <h3 class="text-[15px] font-bold">表情包回复</h3>
+            </div>
+            <label class="toggle">
+              <input id="t-sticker" type="checkbox" />
+              <span class="slider"></span>
+            </label>
+          </div>
+          <p class="text-[12px] text-mute font-medium mt-3">让她在合适的时刻发表情包</p>
+        </div>
+
+        <!-- 网页语音体验（v1.4.0 Sprint 2.5） -->
+        <div class="card p-7">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-sakura-soft flex items-center justify-center">
+                <i data-lucide="mic" class="w-5 h-5 text-sakura-deep"></i>
+              </div>
+              <h3 class="text-[15px] font-bold">网页语音体验</h3>
+            </div>
+            <label class="toggle">
+              <input id="t-voice" type="checkbox" />
+              <span class="slider"></span>
+            </label>
+          </div>
+          <p class="text-[12px] text-mute font-medium mt-3 leading-relaxed">
+            开启后她在网页聊天的每条回复都能点 🔊 朗读，日记也能整段听。<br>
+            <span class="text-[11px] text-mute/80">注：iLink 协议不支持 bot 在微信里发语音，所以仅网页生效。需先在 setup 配 TTS provider。</span>
+          </p>
+          <div class="mt-3 flex items-center gap-2">
+            <button id="btn-voice-preview" type="button" class="text-[12px] font-semibold text-sakura-deep border border-sakura-soft rounded-full px-3 py-1.5 hover:bg-sakura-soft transition-all">
+              <i data-lucide="play" class="inline w-3 h-3 align-[-1px]"></i> 试听
+            </button>
+            <span id="voice-preview-msg" class="text-[11px] text-mute"></span>
+          </div>
+        </div>
+
+
+        <!-- 时光胶囊（v1.5） -->
+        <div class="card p-7">
+          <div class="flex items-center gap-3 mb-3">
+            <div class="w-10 h-10 rounded-xl bg-sakura-soft flex items-center justify-center">
+              <i data-lucide="clock" class="w-5 h-5 text-sakura-deep"></i>
+            </div>
+            <h3 class="text-[15px] font-bold">时光胶囊</h3>
+          </div>
+          <p class="text-[12px] text-mute font-medium leading-relaxed">
+            给她写一段话，封存到未来某一天她替你打开。<br>
+            <span class="text-[11px] text-mute/80">解封时她会读一遍你当时写的，附上"现在的我"对此的感想。</span>
+          </p>
+          <div class="mt-3 space-y-2">
+            <input id="capsule-title" type="text" maxlength="60"
+                   placeholder="（可选）标题，如：写给一年后的你"
+                   class="w-full text-[12px] rounded-xl border border-line bg-white/60 px-3 py-2 focus:outline-none focus:border-sakura-deep transition-colors" />
+            <textarea id="capsule-body" rows="3" maxlength="2000"
+                      placeholder="想对未来的她（和未来的你）说点什么？"
+                      class="w-full text-[12px] rounded-xl border border-line bg-white/60 px-3 py-2 focus:outline-none focus:border-sakura-deep transition-colors resize-none"></textarea>
+            <div class="flex items-center gap-2 flex-wrap">
+              <select id="capsule-unlock" class="text-[12px] rounded-xl border border-line bg-white/60 px-3 py-2 focus:outline-none focus:border-sakura-deep">
+                <option value="86400">1 天后</option>
+                <option value="604800">7 天后</option>
+                <option value="2592000" selected>1 个月后</option>
+                <option value="7776000">3 个月后</option>
+                <option value="15552000">半年后</option>
+                <option value="31536000">1 年后</option>
+              </select>
+              <button id="btn-capsule-create" type="button" class="text-[12px] font-semibold text-white bg-gradient-to-r from-sakura to-sakura-deep rounded-full px-4 py-1.5 hover:shadow-sakura transition-all">
+                <i data-lucide="lock" class="inline w-3 h-3 align-[-1px]"></i> 封存
+              </button>
+              <span id="capsule-msg" class="text-[11px] text-mute"></span>
+            </div>
+          </div>
+          <div class="mt-4 border-t border-line pt-3">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-[12px] font-semibold text-ink">我的胶囊</span>
+              <button id="btn-capsule-refresh" type="button" class="text-[11px] text-sakura-deep hover:underline">刷新</button>
+            </div>
+            <div id="capsule-list" class="space-y-2 text-[12px]"></div>
+          </div>
+        </div>
+
+        <!-- 离线留言胶囊（v1.5） -->
+        <div class="card p-7">
+          <div class="flex items-center gap-3 mb-3">
+            <div class="w-10 h-10 rounded-xl bg-sakura-soft flex items-center justify-center">
+              <i data-lucide="mail" class="w-5 h-5 text-sakura-deep"></i>
+            </div>
+            <h3 class="text-[15px] font-bold">她写一封离线留言</h3>
+          </div>
+          <p class="text-[12px] text-mute font-medium leading-relaxed">
+            让她按当前的心情和关系阶段写一段话，下载成 .txt 保存本地。
+            <br><span class="text-[11px] text-mute/80">无论将来发生什么，用记事本就能打开看；带 HMAC 签名可来 <a href="/app/verify-letter.html" target="_blank" class="text-sakura-deep hover:underline">验真页面</a> 验证未被篡改。</span>
+          </p>
+          <div class="mt-3">
+            <input id="letter-hint" type="text" maxlength="100"
+                   placeholder="（可选）想让她提到的事，比如：我们的第一次见面"
+                   class="w-full text-[12px] rounded-xl border border-line bg-white/60 px-3 py-2 focus:outline-none focus:border-sakura-deep transition-colors" />
+          </div>
+          <div class="mt-3 flex items-center gap-2">
+            <button id="btn-letter-generate" type="button" class="text-[12px] font-semibold text-white bg-gradient-to-r from-sakura to-sakura-deep rounded-full px-4 py-1.5 hover:shadow-sakura transition-all">
+              <i data-lucide="feather" class="inline w-3 h-3 align-[-1px]"></i> 生成并下载
+            </button>
+            <span id="letter-msg" class="text-[11px] text-mute"></span>
+          </div>
+        </div>
+
+        <!-- 长期记忆 -->
+        <div class="card p-7">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-sakura-soft flex items-center justify-center">
+                <i data-lucide="brain" class="w-5 h-5 text-sakura-deep"></i>
+              </div>
+              <h3 class="text-[15px] font-bold">长期记忆</h3>
+            </div>
+            <label class="toggle">
+              <input id="t-memory" type="checkbox" />
+              <span class="slider"></span>
+            </label>
+          </div>
+          <p class="text-[12px] text-mute font-medium mt-3">关闭后她不会记住你说过的事情。</p>
+          <a href="/app/memories.html" class="mt-3 flex items-center justify-between w-full px-3 py-2 bg-sakura-soft/40 hover:bg-sakura-soft rounded-xl transition-all group">
+            <span class="text-[12px] font-semibold text-sakura-deep">
+              <i data-lucide="list" class="inline w-3.5 h-3.5 align-[-2px]"></i>
+              管理她的所有记忆（人生 / 我们之间 / 偏好）
+            </span>
+            <i data-lucide="chevron-right" class="w-4 h-4 text-sakura-deep group-hover:translate-x-0.5 transition-transform"></i>
+          </a>
+        </div>
+
+        <!-- 聊天模式：完全自适应，无需用户调整 -->
+        <div class="card p-7 bg-gradient-to-br from-white to-sakura-soft/30">
+          <div class="flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sakura to-sakura-deep flex items-center justify-center shadow-sakura">
+                <i data-lucide="sparkles" class="w-5 h-5 text-white"></i>
+              </div>
+              <div>
+                <h3 class="text-[15px] font-bold">聊天模式</h3>
+                <p class="text-[12px] text-sakura-deep font-semibold mt-0.5">完全自适应</p>
+              </div>
+            </div>
+          </div>
+          <p class="text-[12px] text-mute font-medium mt-3 leading-relaxed">
+            她会根据时间、心情和当前在做的事自动调整说话方式：早安会简短温暖、睡前会轻柔陪伴、心情低落时会专注倾听。
+          </p>
+        </div>
+
+        <!-- Tips -->
+        <div class="card p-7">
+          <div class="w-12 h-12 rounded-2xl bg-sakura-soft flex items-center justify-center mb-4">
+            <i data-lucide="lightbulb" class="w-6 h-6 text-sakura-deep"></i>
+          </div>
+          <h3 class="text-[16px] font-bold mb-2">小贴士</h3>
+          <ul class="space-y-3 text-[13px] text-mute font-medium leading-relaxed">
+            <li class="flex gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 mt-0.5 text-sakura-deep flex-shrink-0"></i>多和她聊聊日常，好感度会慢慢上升</li>
+            <li class="flex gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 mt-0.5 text-sakura-deep flex-shrink-0"></i>她会自动记住你的习惯和喜好</li>
+            <li class="flex gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 mt-0.5 text-sakura-deep flex-shrink-0"></i>关系阶段升级会解锁新的互动深度</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── 我们的故事 ─────────────────────────────────────────────────── -->
+    <section id="story-section" class="hidden mt-6 card p-8 relative overflow-hidden">
+      <div class="absolute -top-16 -left-16 w-48 h-48 rounded-full bg-gradient-to-br from-sakura-soft to-transparent opacity-50 pointer-events-none" aria-hidden="true"></div>
+      <div class="relative">
+      <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 mb-6">
+        <div>
+          <h2 class="text-[22px] font-bold tracking-tightest">我们的故事</h2>
+          <p class="text-[13px] text-mute font-medium mt-1" id="story-subtitle">—</p>
+        </div>
+        <button id="btn-make-card" class="self-start sm:self-auto px-5 py-2.5 text-[13px] font-semibold rounded-full bg-sakura-soft text-sakura-deep hover:bg-sakura/30 transition-all">
+          <i data-lucide="image-down" class="inline w-4 h-4 align-[-3px]"></i>
+          生成 CP 卡片
+        </button>
+      </div>
+      <div id="story-timeline" class="relative">
+        <div class="text-center text-mute text-[13px] py-8">加载中...</div>
+      </div>
+      </div><!-- /.relative wrapper -->
+    </section>
+
+    <!-- ─── 情绪趋势 & AI 用量 ───────────────────────────────────────────── -->
+    <section id="trend-section" class="hidden mt-6 grid grid-cols-1 gap-5">
+
+      <!-- 情绪曲线 -->
+      <div class="card p-6">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-[15px] font-bold">近 7 天情绪趋势</h3>
+          <span id="current-mood-pill" class="px-3 py-1 rounded-full text-[11px] font-semibold bg-sakura-soft text-sakura-deep">—</span>
+        </div>
+        <div id="emotion-chart" class="w-full overflow-x-auto">
+          <canvas id="emotion-canvas" height="140" class="w-full"></canvas>
+        </div>
+        <div class="mt-3 flex flex-wrap gap-2" id="emotion-legend"></div>
+        <p id="emotion-empty" class="hidden text-[12px] text-mute text-center py-6">暂无情绪历史数据，聊几天后再来看看</p>
+        <!-- 开发者工具入口 -->
+        <div class="mt-3 pt-3 border-t border-line">
+          <a id="link-debug-prompt" href="#" class="text-[12px] text-mute hover:text-sakura-deep transition-colors flex items-center gap-1">
+            <i data-lucide="terminal" class="w-3.5 h-3.5"></i> Prompt 调试面板
+          </a>
+        </div>
+      </div>
+
+
+    </section>
+
+    <!-- ─── 关系里程碑 & 角色备份 ───────────────────────────────────────────── -->
+    <section id="p2-section" class="hidden mt-6 grid grid-cols-1 md:grid-cols-2 gap-5">
+
+      <!-- 关系里程碑 -->
+      <div class="card p-6">
+        <div class="flex items-center gap-2 mb-4">
+          <i data-lucide="trophy" class="w-5 h-5 text-sakura-deep"></i>
+          <h3 class="text-[15px] font-bold">关系里程碑</h3>
+        </div>
+        <div id="achievements-list" class="space-y-2">
+          <p class="text-[12px] text-mute text-center py-4">加载中...</p>
+        </div>
+      </div>
+
+      <!-- 角色备份 -->
+      <div class="card p-6">
+        <div class="flex items-center gap-2 mb-4">
+          <i data-lucide="archive" class="w-5 h-5 text-sakura-deep"></i>
+          <h3 class="text-[15px] font-bold">角色备份</h3>
+        </div>
+        <p class="text-[12px] text-mute mb-4 leading-relaxed">将角色人设导出为 JSON 文件，可迁移或分享。导入时只恢复人设设定，不包含账号信息。</p>
+        <div class="flex flex-col gap-2">
+          <button id="btn-export-persona" class="w-full py-2.5 text-[13px] font-semibold rounded-xl bg-sakura-soft text-sakura-deep hover:bg-sakura/30 transition-all">
+            <i data-lucide="download" class="inline w-4 h-4 align-[-3px]"></i>
+            导出角色 JSON
+          </button>
+          <label class="w-full py-2.5 text-[13px] font-semibold rounded-xl border border-line hover:border-sakura-deep hover:bg-sakura-soft/20 text-mute hover:text-sakura-deep transition-all text-center cursor-pointer">
+            <i data-lucide="upload" class="inline w-4 h-4 align-[-3px]"></i>
+            导入角色 JSON
+            <input id="input-import-persona" type="file" accept=".json" class="sr-only" />
+          </label>
+          <p id="import-status" class="text-[11px] text-center text-mute hidden"></p>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- ─── 模型设置抽屉 ────────────────────────────────────────────────── -->
+  <div id="model-mask" class="model-mask"></div>
+  <aside id="model-drawer" class="model-drawer" aria-label="模型设置">
+    <div class="sticky top-0 bg-white border-b border-line z-10 px-5 py-4 flex items-center justify-between">
+      <h2 class="text-[16px] font-bold">⚙ 模型设置</h2>
+      <button id="ms-close" class="text-mute hover:text-ink text-2xl leading-none" aria-label="关闭">×</button>
+    </div>
+    <div class="p-5">
+      <!-- Chat —— 主切换 -->
+      <div class="ms-section">
+        <div class="flex items-center justify-between mb-3">
+          <div class="text-[14px] font-bold">💬 对话模型 Chat</div>
+          <span id="ms-chat-state" class="ms-status-chip ms-status-off">未配置</span>
+        </div>
+        <div class="mb-3">
+          <label class="ms-label">Provider</label>
+          <select id="ms-chat-provider" class="ms-input ms-select">
+            <option value="">请选择…</option>
+          </select>
+        </div>
+        <!-- 非 custom provider 显示 Model 下拉 -->
+        <div class="mb-3 hidden" id="ms-chat-model-row">
+          <label class="ms-label">Model</label>
+          <select id="ms-chat-model-select" class="ms-input ms-select mb-2">
+            <option value="__default__">使用默认</option>
+          </select>
+          <input id="ms-chat-model-custom" class="ms-input hidden" type="text" placeholder="自定义模型 ID" autocomplete="off" />
+        </div>
+        <!-- openai-compatible 显示 Base URL + Model -->
+        <div class="mb-3 hidden" id="ms-chat-custom-row">
+          <label class="ms-label">Base URL</label>
+          <input id="ms-chat-baseurl" class="ms-input mb-2" type="text" placeholder="https://openrouter.ai/api/v1" autocomplete="off" spellcheck="false" />
+          <label class="ms-label">Model</label>
+          <input id="ms-chat-custom-model" class="ms-input" type="text" placeholder="deepseek/deepseek-chat" autocomplete="off" spellcheck="false" />
+        </div>
+        <div class="mb-3">
+          <label class="ms-label">API Key（已有可留空）</label>
+          <input id="ms-chat-key" class="ms-input" type="password" placeholder="粘贴新 Key 来替换" autocomplete="off" />
+        </div>
+        <div class="flex gap-2 flex-wrap">
+          <button class="ms-btn-primary" id="ms-chat-save">保存</button>
+          <button class="ms-btn-outline" id="ms-chat-test">🔌 测试连通</button>
+        </div>
+        <p id="ms-chat-msg" class="mt-2 ms-msg-info"></p>
+      </div>
+
+      <!-- 其它能力（vision / asr / search）状态 -->
+      <div class="ms-section">
+        <div class="text-[13px] font-bold mb-3">其它能力</div>
+        <div class="space-y-2 text-[13px]">
+          <div class="flex items-center justify-between">
+            <span>🖼️ 图片理解</span>
+            <span id="ms-vision-info" class="text-mute">—</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span>🎙️ 语音识别</span>
+            <span id="ms-asr-info" class="text-mute">—</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span>🔊 语音合成</span>
+            <span id="ms-tts-info" class="text-mute">—</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span>🌐 联网搜索</span>
+            <span id="ms-search-info" class="text-mute">—</span>
+          </div>
+        </div>
+        <a href="/app/setup.html" class="block mt-4 text-center text-[13px] font-semibold text-sakura-deep hover:underline">
+          完整配置（在 Setup Wizard 里改） →
+        </a>
+      </div>
+
+      <p class="text-[12px] text-mute text-center">
+        保存后立即生效，不用重启服务。Key 仅存在本地 SQLite。
+      </p>
+    </div>
+  </aside>
+
+  <!-- 头像更换弹窗 -->
+  <!-- v1.10.43: 重生形象 — 4 张候选 + 选 1 锁定 -->
+  <div id="regen-modal" class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-[640px] w-full p-6 shadow-card max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-[18px] font-bold tracking-tightest">🎨 重生形象</h3>
+        <button id="regen-close" class="text-mute hover:text-ink text-xl leading-none">×</button>
+      </div>
+      <p class="text-[13px] text-mute mb-4">下面 4 张是按当前人设生成的候选自拍。挑一张你最满意的，它会作为后续所有照片的基准形象。</p>
+      <div id="regen-loading" class="text-center py-8 text-[13px] text-mute">
+        <div class="inline-block w-10 h-10 border-2 border-sakura-deep border-t-transparent rounded-full animate-spin mb-3"></div>
+        <!-- v1.10.46: 进度条 + 倒计时 -->
+        <div id="regen-status" class="font-medium mb-2">正在生成 4 张候选自拍…</div>
+        <div class="w-full h-1.5 bg-cloud rounded-full overflow-hidden mb-2 max-w-xs mx-auto">
+          <div id="regen-progress" class="h-full bg-gradient-to-r from-sakura-deep to-sakura transition-all duration-500" style="width:0%"></div>
+        </div>
+        <div class="text-[11px] text-mute">
+          <span id="regen-elapsed">0</span> / <span id="regen-eta">90</span> 秒
+        </div>
+      </div>
+      <div id="regen-grid" class="hidden grid grid-cols-2 gap-3 mb-3"></div>
+      <div id="regen-msg" class="hidden text-[12px] text-center px-3 py-2 rounded-xl"></div>
+      <div class="flex justify-end gap-2 mt-4">
+        <button id="regen-refresh" class="hidden text-[13px] px-4 py-2 rounded-full border border-line hover:bg-cloud font-medium">重新生成</button>
+        <button id="regen-cancel" class="text-[13px] px-4 py-2 rounded-full border border-line hover:bg-cloud font-medium">关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- v1.13.x 主动消息「先调低再关」下台阶 -->
+  <div id="proactive-off-modal" class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-[400px] w-full p-6 shadow-card">
+      <div class="flex items-center gap-3 mb-3">
+        <div class="w-10 h-10 rounded-xl bg-sakura-soft flex items-center justify-center shrink-0">
+          <i data-lucide="bell-ring" class="w-5 h-5 text-sakura-deep"></i>
+        </div>
+        <h3 class="text-[17px] font-bold tracking-tightest">要不先调低，而不是关掉？</h3>
+      </div>
+      <p class="text-[13px] text-mute leading-relaxed mb-5">
+        关掉之后，她就<b class="text-ink">完全不会再主动找你</b>了。如果只是觉得有点多，把频率调低到<b class="text-sakura-deep">每天 2 条</b>，她偶尔冒个泡、也不打扰——大多数人想要的其实是这个。
+      </p>
+      <div class="flex flex-col gap-2">
+        <button id="proactive-off-lower" class="w-full py-3 text-[14px] font-semibold text-white rounded-full bg-gradient-to-r from-sakura to-sakura-deep shadow-sakura hover:shadow-sakura-lg transition-all">调低到每天 2 条（推荐）</button>
+        <button id="proactive-off-disable" class="w-full py-3 text-[14px] font-semibold text-ink rounded-full border border-line hover:bg-cloud transition-all">还是完全关掉</button>
+        <button id="proactive-off-cancel" class="w-full py-2 text-[13px] font-medium text-mute hover:text-ink transition-all">取消</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="avatar-modal" class="hidden fixed inset-0 bg-black/40 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-[440px] w-full p-6 shadow-card">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-[18px] font-bold tracking-tightest">更换头像</h3>
+        <button id="avatar-close" class="text-mute hover:text-ink text-xl leading-none">×</button>
+      </div>
+
+      <div class="flex items-center gap-4 mb-5">
+        <img id="avatar-preview" src="/default-avatar.webp" class="w-20 h-20 rounded-2xl border-2 border-line object-cover" />
+        <div class="flex-1 text-[12px] text-mute font-medium leading-relaxed">
+          支持 PNG / JPG / WebP / GIF，最大 5MB。<br>会自动裁剪居中为 512×512 webp。
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2 mb-3">
+        <button id="btn-ai-suggest" class="py-3 text-[13px] font-semibold rounded-2xl bg-gradient-to-r from-sakura to-sakura-deep text-white shadow-sakura hover:scale-[1.02] transition-all">
+          <i data-lucide="sparkles" class="inline w-4 h-4 align-[-3px]"></i>
+          为我精选 4 张
+        </button>
+        <button id="btn-pick-file" class="py-3 text-[13px] font-semibold rounded-2xl border-2 border-dashed border-line hover:border-sakura-deep hover:bg-sakura-soft/30 text-mute hover:text-sakura-deep transition-all">
+          <i data-lucide="upload" class="inline w-4 h-4 align-[-3px]"></i>
+          上传图片
+        </button>
+      </div>
+      <input id="avatar-file" type="file" accept="image/png,image/jpeg,image/webp,image/gif" class="hidden" />
+
+      <!-- AI 生成候选区 -->
+      <div id="ai-candidates" class="hidden mb-3">
+        <p class="text-[12px] text-mute font-medium mb-2">点击选择喜欢的：</p>
+        <div id="ai-grid" class="grid grid-cols-2 gap-2"></div>
+      </div>
+
+      <div id="avatar-msg" class="hidden mt-3 text-[12px] font-medium text-center px-3 py-2 rounded-xl"></div>
+
+      <details class="mt-5 group">
+        <summary class="cursor-pointer text-[12px] font-semibold text-sakura-deep hover:text-ink select-none flex items-center gap-1">
+          <i data-lucide="chevron-right" class="w-3.5 h-3.5 transition-transform group-open:rotate-90"></i>
+          没有现成头像？复制提示词去 AI 生成
+        </summary>
+        <div class="mt-3 space-y-3 text-[12px]">
+          <p class="text-mute leading-relaxed">复制下面任一段到 <span class="font-semibold">ChatGPT (DALL-E 3) / 即梦 / Midjourney / 智谱清言</span> 生成图片后下载上传：</p>
+          <div class="space-y-2">
+            <div class="bg-cloud rounded-xl p-3">
+              <p class="font-semibold text-ink mb-1">A. 甜美邻家女孩（默认推荐）</p>
+              <p id="prompt-1" class="text-mute leading-snug select-all">柔和动漫风格的少女头像，圆脸大眼睛，乌黑长发自然垂下，温柔笑容，浅粉色衬衫，柔焦樱花背景，柔和暖色调，正面半身像，studio Ghibli 风格，高清细节</p>
+              <button class="mt-2 text-[11px] font-semibold text-sakura-deep" data-copy="prompt-1">复制</button>
+            </div>
+            <div class="bg-cloud rounded-xl p-3">
+              <p class="font-semibold text-ink mb-1">B. 元气少女</p>
+              <p id="prompt-2" class="text-mute leading-snug select-all">动漫风格头像，明亮的眼睛，棕色短发齐肩，扎双马尾，元气满满的笑容，校园制服或休闲卫衣，明亮粉色背景渐变，赛璐璐插画风格，圆润可爱</p>
+              <button class="mt-2 text-[11px] font-semibold text-sakura-deep" data-copy="prompt-2">复制</button>
+            </div>
+            <div class="bg-cloud rounded-xl p-3">
+              <p class="font-semibold text-ink mb-1">C. 温柔学姐</p>
+              <p id="prompt-3" class="text-mute leading-snug select-all">动漫女生头像，黑色微卷长发，温柔成熟气质，淡色针织衫，金色细框眼镜或不戴，柔光自然背景，文艺感氛围，half body portrait，京阿尼风格</p>
+              <button class="mt-2 text-[11px] font-semibold text-sakura-deep" data-copy="prompt-3">复制</button>
+            </div>
+            <div class="bg-cloud rounded-xl p-3">
+              <p class="font-semibold text-ink mb-1">D. 傲娇大小姐</p>
+              <p id="prompt-4" class="text-mute leading-snug select-all">动漫少女头像，金色长发卷发，碧蓝眼睛，骄傲但带害羞的表情，欧式礼服或学院制服带蝴蝶结，奢华浅色背景，精致五官，traditional anime style</p>
+              <button class="mt-2 text-[11px] font-semibold text-sakura-deep" data-copy="prompt-4">复制</button>
+            </div>
+            <div class="bg-cloud rounded-xl p-3">
+              <p class="font-semibold text-ink mb-1">E. 文艺御姐</p>
+              <p id="prompt-5" class="text-mute leading-snug select-all">动漫风格成熟女性头像，黑色直发披肩，冷色调眼睛，淡淡的微笑，简约白色衬衫或针织开衫，浅灰色磨砂背景，极简构图，安静知性气质，high quality anime portrait</p>
+              <button class="mt-2 text-[11px] font-semibold text-sakura-deep" data-copy="prompt-5">复制</button>
+            </div>
+            <div class="bg-cloud rounded-xl p-3">
+              <p class="font-semibold text-ink mb-1">F. 二次元御宅少女</p>
+              <p id="prompt-6" class="text-mute leading-snug select-all">动漫头像，紫粉色双色头发，巨大眼睛带星光，慵懒的笑，oversized 卫衣或动漫T恤，房间内书架背景或猫元素，moe style，pixiv top quality</p>
+              <button class="mt-2 text-[11px] font-semibold text-sakura-deep" data-copy="prompt-6">复制</button>
+            </div>
+          </div>
+          <p class="text-mute text-[11px] mt-2">💡 强烈建议保持 1:1 正方形构图，头像在画面中央。</p>
+        </div>
+      </details>
+
+      <button id="btn-upload-avatar" class="hidden btn-primary w-full mt-4 py-3 text-[14px] font-semibold text-white rounded-full">
+        确认上传
+      </button>
+    </div>
+  </div>
+
+  <style>
+    .btn-primary { background: linear-gradient(135deg, #B08968 0%, #7F5539 100%); transition: all .25s; }
+    .btn-primary:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 12px 32px rgba(127,85,57,.32); }
+    .btn-primary:disabled { opacity:.6; cursor:not-allowed; }
+  </style>
+
+  <!-- CP 卡片预览弹窗 -->
+  <div id="card-modal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-[440px] w-full p-6 shadow-card">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-[16px] font-bold">CP 卡片</h3>
+        <button id="card-close" class="text-mute hover:text-ink text-xl leading-none">×</button>
+      </div>
+      <canvas id="cp-canvas" width="800" height="1200" class="w-full rounded-2xl border border-line"></canvas>
+      <div class="mt-4 flex gap-2">
+        <button id="btn-download-card" class="flex-1 btn-primary py-3 text-[14px] font-semibold text-white rounded-full">下载图片</button>
+        <button id="btn-share-card" class="flex-1 py-3 text-[14px] font-semibold rounded-full bg-cloud text-ink hover:bg-line">分享</button>
+      </div>
+      <p class="mt-3 text-[12px] text-mute text-center">长按图片可以保存到手机相册分享朋友圈</p>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script>
+    lucide.createIcons({ attrs: { 'stroke-width': 1.8 } });
+
+    let user = JSON.parse(localStorage.getItem('xiyu_user') || 'null');
+    const token = localStorage.getItem('xiyu_token') || '';
+    // v1.10.28: companionId 升到 script 顶层全局，让 sleep/wake/reset handler 等
+    // 在 load() 外定义的函数能访问。原先在 load() 内 let，是 latent ReferenceError
+    // —— 之前 sleep-card 默认 hidden 没人点保存所以没暴露。
+    let companionId = null;
+    if (!token) { location.href = '/app/auth.html'; }
+    // 兼容老 setup wizard 漏存 xiyu_user 的场景：从 /api/auth/me 回填
+    if (token && !user) {
+      user = { id: 0, username: '账号' };
+      fetch('/api/auth/me', { headers: { Authorization: `Bearer ${token}` } })
+        .then(r => r.json())
+        .then(d => {
+          if (d.ok && d.data?.authenticated && d.data?.user) {
+            const u = { id: d.data.user.id, username: d.data.user.display_name };
+            localStorage.setItem('xiyu_user', JSON.stringify(u));
+            user.id = u.id; user.username = u.username;
+            const nameEl = document.getElementById('user-name');
+            const greetEl = document.getElementById('greet-name');
+            if (nameEl)  nameEl.textContent  = u.username;
+            if (greetEl) greetEl.textContent = u.username;
+          } else {
+            localStorage.removeItem('xiyu_token');
+            location.href = '/app/auth.html';
+          }
+        })
+        .catch(() => { /* 网络瞬时失败先不弹 */ });
+    }
+
+    // 全局 fetch 包装：自动加 Authorization + 处理 401 → 跳登录
+    const _origFetch = window.fetch;
+    window.fetch = function(url, init = {}) {
+      const isApi = typeof url === 'string' && url.startsWith('/api/');
+      if (isApi) {
+        init.headers = { ...(init.headers || {}), Authorization: `Bearer ${token}` };
+      }
+      return _origFetch(url, init).then(res => {
+        if (isApi && res.status === 401) {
+          localStorage.removeItem('xiyu_token');
+          localStorage.removeItem('xiyu_user');
+          location.href = '/app/auth.html';
+        }
+        return res;
+      });
+    };
+
+    document.getElementById('user-name').textContent = user.username;
+    document.getElementById('greet-name').textContent = user.username;
+    const params = new URLSearchParams(location.search);
+    if (params.get('rebind') === 'true') {
+      const toast = document.getElementById('toast');
+      toast.textContent = '已切换到新微信';
+      toast.classList.remove('hidden');
+      history.replaceState(null, '', location.pathname);
+    }
+    document.getElementById('btn-logout').addEventListener('click', () => {
+      localStorage.clear();
+      location.href = '/app/auth.html';
+    });
+    // v1.5.1: SINGLE_USER 模式下隐藏"登出"按钮（登出后自动又会被登回，按钮无意义）
+    // v1.10.20: HOSTED_MODE 下隐藏"模型设置"入口 + provider 名 + "开源版"徽章（部署版不应暴露技术栈）
+    fetch('/api/setup/status').then(r => r.json()).then(d => {
+      if (d?.data?.single_user) {
+        const btn = document.getElementById('btn-logout');
+        if (btn) btn.style.display = 'none';
+      }
+      if (d?.data?.hosted_mode) {
+        const openBtn = document.getElementById('btn-open-model');
+        if (openBtn) openBtn.remove();
+        const drawer = document.getElementById('model-drawer');
+        if (drawer) drawer.remove();
+        const mask = document.getElementById('model-mask');
+        if (mask) mask.remove();
+        const badge = document.getElementById('plan-badge');
+        if (badge) badge.remove();
+      }
+    }).catch(() => {});
+
+    // 主动消息：用户拖动滑块直接定每天目标条数（与 proactive.mjs ±20% 抖动一致）
+    function refreshProactiveQuota(target) {
+      const quota = document.getElementById('proactive-quota');
+      if (!quota) return;
+      const t = Number.isFinite(target) ? target : 10;
+      if (t === 0) { quota.textContent = '· 静默模式：不主动找你，只响应你的消息'; return; }
+      const lo = Math.max(0, Math.floor(t * 0.8));
+      const hi = Math.max(lo, Math.ceil(t * 1.2));
+      quota.textContent = `· 每天约 ${lo}-${hi} 条 · 23:00 主动晚安`;
+    }
+    refreshProactiveQuota();
+
+    function getRecommendedChatMode(now = new Date()) {
+      const hour = Number(new Intl.DateTimeFormat('en-US', {
+        timeZone: 'Asia/Shanghai',
+        hour: '2-digit',
+        hour12: false,
+      }).format(now));
+
+      if (hour >= 6 && hour < 9) return '早安问候';
+      if (hour >= 9 && hour < 12) return '日常聊天';
+      if (hour >= 12 && hour < 14) return '午间陪伴';
+      if (hour >= 14 && hour < 18) return '日常聊天';
+      if (hour >= 18 && hour < 21) return '晚间陪伴';
+      if (hour >= 21 && hour < 23) return '睡前故事';
+      return '深夜陪伴';
+    }
+
+    function clearCompanionCache() {
+      for (const store of [localStorage, sessionStorage]) {
+        store.removeItem('xiyu_companion_id');
+        store.removeItem('xiyu_companion_summary');
+        store.removeItem('xiyu_pending_companion');
+        store.removeItem('xiyu_wechat_user_id');
+      }
+    }
+
+    // ─── 多伙伴管理 ────────────────────────────────────────────────────────
+    function escHtml(v) {
+      return String(v ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+    }
+    async function loadCompanionList() {
+      const box = document.getElementById('companion-list');
+      if (!box) return;
+      try {
+        const r = await fetch('/api/me/companions');
+        const d = await r.json();
+        const list = d.data?.companions || [];
+        if (!list.length) { box.innerHTML = '<p class="text-[12px] text-mute font-medium">还没有伙伴</p>'; return; }
+        box.innerHTML = list.map(c => `
+          <div class="flex items-center gap-3 px-3 py-2.5 border ${c.is_current ? 'border-sakura bg-sakura-soft/40' : 'border-line'} rounded-xl">
+            <img src="${escHtml(c.avatar_url || '/default-avatar.webp')}" alt="" class="w-9 h-9 rounded-full object-cover flex-shrink-0" />
+            <div class="flex-1 min-w-0">
+              <p class="text-[13px] font-semibold truncate">${escHtml(c.name)}
+                <span class="text-[11px] font-medium text-mute">${c.type === 'human' ? '人类 · ' + escHtml(c.relationship_status || '朋友') : '宠物 · ' + escHtml(c.species || '狗')}${c.zodiac ? ' · ' + escHtml(c.zodiac) : ''}</span>
+                ${c.is_current ? '<span class="text-[11px] font-bold text-sakura-deep">当前</span>' : ''}
+              </p>
+              <p class="text-[11px] text-mute truncate">${escHtml(c.role_title || '')}</p>
+            </div>
+            ${c.is_current ? '' : `<button type="button" data-act="current" data-id="${c.id}" class="text-[12px] font-semibold text-sakura-deep hover:underline flex-shrink-0">设为当前</button>`}
+            <a href="/app/create.html?edit=true&id=${c.id}" class="text-[12px] font-medium text-mute hover:text-ink flex-shrink-0">编辑</a>
+            <button type="button" data-act="delete" data-id="${c.id}" data-name="${escHtml(c.name)}" class="text-[12px] font-medium text-mute hover:text-red-500 flex-shrink-0">删除</button>
+          </div>`).join('');
+        box.querySelectorAll('[data-act]').forEach(btn => btn.addEventListener('click', async () => {
+          const id = btn.dataset.id;
+          if (btn.dataset.act === 'current') {
+            btn.disabled = true; btn.textContent = '切换中…';
+            const r2 = await fetch('/api/companions/' + id + '/set-current', { method: 'POST' });
+            const d2 = await r2.json().catch(() => ({}));
+            if (r2.ok && d2.ok) { localStorage.setItem('xiyu_companion_id', String(id)); location.reload(); }
+            else { btn.disabled = false; btn.textContent = '设为当前'; alert(d2.error || '切换失败'); }
+          } else if (btn.dataset.act === 'delete') {
+            if (!confirm(`确定要删除${btn.dataset.name}吗？删除后无法恢复，所有记忆也会清空。`)) return;
+            btn.disabled = true; btn.textContent = '删除中…';
+            const r2 = await fetch('/api/companions/' + id, { method: 'DELETE' });
+            const d2 = await r2.json().catch(() => ({}));
+            if (r2.ok && d2.ok) location.reload();
+            else { btn.disabled = false; btn.textContent = '删除'; alert(d2.error || d2.message || '删除失败'); }
+          }
+        }));
+      } catch {
+        box.innerHTML = '<p class="text-[12px] text-mute font-medium">伙伴列表加载失败</p>';
+      }
+    }
+
+    async function deleteCurrentCompanion() {
+      const companionId = localStorage.getItem('xiyu_companion_id');
+      const name = document.getElementById('c-name').textContent || '她';
+      if (!companionId) {
+        alert('缺少 companion_id，无法删除');
+        return;
+      }
+      if (!confirm(`确定要删除${name}吗？删除后无法恢复，所有记忆也会清空。`)) return;
+
+      const btn = document.getElementById('btn-delete-companion');
+      btn.disabled = true;
+      btn.textContent = '删除中...';
+      try {
+        const res = await fetch('/api/companions/' + encodeURIComponent(companionId) + '?user_id=' + encodeURIComponent(user.id), {
+          method: 'DELETE',
+        });
+        const payload = await res.json().catch(() => ({}));
+        if (!res.ok || !payload.ok) {
+          throw new Error(payload.message || payload.error || '删除失败');
+        }
+        clearCompanionCache();
+        location.href = '/app/create.html';
+      } catch (e) {
+        btn.disabled = false;
+        btn.textContent = '删除她';
+        alert(e.message || '删除失败');
+      }
+    }
+
+    async function fetchWechatBinding() {
+      try {
+        const r = await fetch('/api/me/wechat?user_id=' + encodeURIComponent(user.id));
+        const d = await r.json();
+        if (r.ok && d.ok && d.data?.wechat_user_id) return d.data;
+      } catch {}
+      return null;
+    }
+
+    async function tryCreateCompanionFromDraft(binding) {
+      const draft = JSON.parse(localStorage.getItem('xiyu_pending_companion') || 'null');
+      if (!draft || !binding?.wechat_user_id) return null;
+      try {
+        const payload = { wechat_user_id: binding.wechat_user_id, ...draft };
+        if (binding.bot_id) payload.bot_id = binding.bot_id;
+        const cr = await fetch('/api/companions', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        const cd = await cr.json().catch(() => ({}));
+        if (!cr.ok || !cd.ok || !cd.data?.id) {
+          console.warn('兜底创建人设失败：', cd);
+          return null;
+        }
+        localStorage.removeItem('xiyu_pending_companion');
+        return cd.data.id;
+      } catch (e) {
+        console.warn('兜底创建人设异常：', e);
+        return null;
+      }
+    }
+
+    // v1.4.2: 全局能力探测，决定 TTS 按钮是否可见
+    let CAPS = { tts: false };
+    async function loadCapabilities() {
+      try {
+        const r = await fetch('/api/me/capabilities', { headers: { Authorization: 'Bearer ' + token } });
+        const d = await r.json();
+        if (d?.ok) CAPS = d.data || CAPS;
+      } catch {}
+    }
+    function applyVoiceVisibility() {
+      // TTS 没配 → 隐藏所有语音按钮，避免点了报错
+      const ttsOk = !!CAPS.tts;
+      const setHide = (el, hide) => { if (el) el.style.display = hide ? 'none' : ''; };
+      setHide(document.getElementById('btn-thought-play'), !ttsOk);
+      setHide(document.getElementById('btn-voice-preview'), !ttsOk);
+      // 「网页语音体验」卡片整体在 TTS 未配时也隐藏（避免 toggle 没意义）
+      const voiceCard = document.getElementById('btn-voice-preview')?.closest('.card');
+      // 不隐藏整卡，但把 toggle 改成"未配置"提示
+      const t = document.getElementById('t-voice');
+      if (t && !ttsOk) { t.disabled = true; t.title = '请先去 setup 配置 TTS provider'; }
+      const msg = document.getElementById('voice-preview-msg');
+      if (msg && !ttsOk) msg.textContent = '未配置 TTS · 去 /app/setup.html 设置';
+    }
+
+    async function load() {
+      // v1.10.28: companionId 已在 script 顶层声明，这里只赋值
+      companionId = null;
+      let c = null;
+
+      try {
+        const meRes = await fetch('/api/me/companion?user_id=' + encodeURIComponent(user.id));
+        const mePayload = await meRes.json();
+        if (!meRes.ok || !mePayload.ok) {
+          throw new Error(mePayload.message || mePayload.error || 'companion 加载失败');
+        }
+
+        if (!mePayload.data) {
+          // 有 binding 但缺 companion，且本地还有 draft，则兜底创建一次
+          const wechatBinding = await fetchWechatBinding();
+          if (wechatBinding) {
+            const newId = await tryCreateCompanionFromDraft(wechatBinding);
+            if (newId) {
+              companionId = String(newId);
+            }
+          }
+          if (!companionId) {
+            clearCompanionCache();
+          }
+        } else {
+          companionId = String(mePayload.data.companion_id);
+          c = mePayload.data.companion;
+          localStorage.setItem('xiyu_companion_id', companionId);
+          localStorage.setItem('xiyu_companion_summary', JSON.stringify(c));
+          if (mePayload.data.binding?.wechat_user_id) {
+            localStorage.setItem('xiyu_wechat_user_id', mePayload.data.binding.wechat_user_id);
+          }
+        }
+      } catch (e) {
+        console.warn(e);
+        companionId = localStorage.getItem('xiyu_companion_id');
+      }
+
+      document.getElementById('loading').classList.add('hidden');
+
+      if (!companionId) {
+        document.getElementById('no-companion').classList.remove('hidden');
+        return;
+      }
+
+      if (!c) {
+        const summaryRes = await fetch('/api/companions/' + companionId + '/summary');
+        const summaryPayload = await summaryRes.json();
+        if (!summaryRes.ok || !summaryPayload.ok) {
+          localStorage.removeItem('xiyu_companion_id');
+          localStorage.removeItem('xiyu_companion_summary');
+          throw new Error(summaryPayload.error || 'companion 加载失败');
+        }
+        c = summaryPayload.data;
+        localStorage.setItem('xiyu_companion_summary', JSON.stringify(c));
+      }
+
+      document.getElementById('has-companion').classList.remove('hidden');
+      loadCompanionList();
+      document.getElementById('c-name').textContent  = c.name || '小白';
+      document.getElementById('c-avatar').src = c.avatar_url || '/default-avatar.webp';
+      document.getElementById('c-mood').textContent  = (c.mood || '平静');
+      document.getElementById('c-meta').textContent  =
+        `${c.age || 20} 岁 · ${c.role_title || c.persona || '邻家女孩'}`;
+      const stageNames = ['初识','熟悉','亲近','信赖','家人'];
+      const curStage = c.relationship_stage || '初识';
+      document.getElementById('c-stage').textContent = '💕 ' + curStage;
+
+      const aff = c.affection ?? 0;
+      document.getElementById('aff-val').textContent = aff;
+      document.getElementById('aff-bar').style.width = aff + '%';
+      // 5 段式
+      const stageIdx = stageNames.indexOf(curStage);
+      for (let i = 0; i < 5; i++) {
+        const seg = document.getElementById('stage-seg-' + i);
+        seg.classList.remove('on', 'cur');
+        if (i < stageIdx) seg.classList.add('on');
+        if (i === stageIdx) seg.classList.add('cur');
+      }
+
+      // c-scene 初始用 logo placeholder "—"，loadNowCard 会覆盖为当前活动
+      // c-mode 已在 HTML 中渲染为"✨ 自适应"，无需改
+      document.getElementById('c-mem').textContent   = (c.memory_count ?? 0) + ' 条';
+
+      // greeting subtitle 个性化
+      const sub = document.getElementById('greet-subtitle');
+      if (sub) sub.textContent = `${c.name || '她'}今天的心情：${c.mood || '平静'} · 关系：${curStage}`;
+
+      document.getElementById('btn-edit-companion').href =
+        '/app/create.html?edit=true&id=' + encodeURIComponent(companionId);
+
+      // 初始化 toggles
+      const tProactive = document.getElementById('t-proactive');
+      const tSticker = document.getElementById('t-sticker');
+      const tMemory = document.getElementById('t-memory');
+      const tVoice = document.getElementById('t-voice');
+      const tSilent = document.getElementById('t-silent');
+      const tFirstLove = document.getElementById('t-first-love');
+      const silentOrb = document.getElementById('silent-orb');
+      tProactive.checked = !!c.proactive_enabled;
+      tSticker.checked = !!c.sticker_reply_enabled;
+      tMemory.checked = c.memory_enabled !== false;   // 默认开
+      tVoice.checked = !!c.voice_reply_enabled;        // v1.4.0 默认关
+      if (tSilent) tSilent.checked = !!c.silent_mode;
+      // v1.19.3 初恋默认开：undefined/null/1 都算开，与 buildSystemPrompt 一致
+      if (tFirstLove) tFirstLove.checked = !(c.first_love === 0 || c.first_love === false);
+
+      // v1.20 安全模式横幅 + 年龄声明解除（解除只走专用端点，不走通用 PATCH）
+      (function initSafeMode(){
+        const banner = document.getElementById('safe-mode-banner');
+        const btn = document.getElementById('btn-age-attest');
+        if (!banner || !btn) return;
+        banner.style.display = (c.safe_mode === 1) ? '' : 'none';
+        btn.addEventListener('click', async () => {
+          const y = prompt('请输入你的出生年份（4 位数字）。\n虚假声明由声明者自行承担责任。');
+          if (!y) return;
+          const birthYear = parseInt(y, 10);
+          if (!Number.isFinite(birthYear)) { alert('请输入有效年份'); return; }
+          if (!confirm('我郑重声明：我已年满 18 周岁。')) return;
+          try {
+            const r = await fetch('/api/companions/' + companionId + '/age-attestation', {
+              method: 'POST', headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ birth_year: birthYear, confirm_adult: true }),
+            });
+            const d = await r.json();
+            if (!r.ok || !d.ok) throw new Error(d.error || '声明失败');
+            if (d.released) { showToast('安全模式已解除'); banner.style.display = 'none'; }
+            else { alert('根据你填写的出生年份，安全模式将保持开启。'); }
+          } catch (e) { alert(e.message); }
+        });
+      })();
+      function paintSilentOrb(on) {
+        if (silentOrb) silentOrb.style.display = on ? '' : 'none';
+      }
+      paintSilentOrb(!!c.silent_mode);
+
+      async function patchCompanion(field, value) {
+        try {
+          const r = await fetch('/api/companions/' + companionId, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ [field]: value ? 1 : 0 }),
+          });
+          const d = await r.json();
+          if (!r.ok || !d.ok) throw new Error(d.error || '保存失败');
+          showToast('已保存');
+        } catch (e) {
+          alert(e.message);
+        }
+      }
+
+      tProactive.addEventListener('change', () => {
+        // v1.13.x：用户想「关掉」时先给一个"调低频率"的下台阶，而不是一刀关掉整个功能
+        if (!tProactive.checked) { showProactiveOffRamp(); return; }
+        patchCompanion('proactive_enabled', true);
+        syncSliderEnabled();
+      });
+      tSticker.addEventListener('change', () => patchCompanion('sticker_reply_enabled', tSticker.checked));
+      tMemory.addEventListener('change', () => patchCompanion('memory_enabled', tMemory.checked));
+      tVoice.addEventListener('change', () => patchCompanion('voice_reply_enabled', tVoice.checked));
+      if (tFirstLove) {
+        tFirstLove.addEventListener('change', async () => {
+          await patchCompanion('first_love', tFirstLove.checked);
+          showToast(tFirstLove.checked ? '已开启 · 你是她的初恋' : '已关闭 · 她谈过恋爱');
+        });
+      }
+      if (tSilent) {
+        tSilent.addEventListener('change', async () => {
+          await patchCompanion('silent_mode', tSilent.checked);
+          paintSilentOrb(tSilent.checked);
+        });
+      }
+      if (silentOrb) {
+        silentOrb.addEventListener('click', async () => {
+          if (tSilent) tSilent.checked = false;
+          await patchCompanion('silent_mode', false);
+          paintSilentOrb(false);
+          showToast && showToast('已退出沉默陪伴模式');
+        });
+      }
+
+      // 语音试听：调 /tts-preview 拿 mp3 字节，浏览器 Audio 直接播
+      const btnVoicePreview = document.getElementById('btn-voice-preview');
+      const voicePreviewMsg = document.getElementById('voice-preview-msg');
+      let voicePreviewAudio = null;
+      btnVoicePreview.addEventListener('click', async () => {
+        if (btnVoicePreview.disabled) return;
+        btnVoicePreview.disabled = true;
+        voicePreviewMsg.textContent = '合成中…';
+        try {
+          const r = await fetch(`/api/companions/${companionId}/tts-preview`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ text: '你好呀，我是' + (c.name || '小白') + '，今天过得怎么样？' }),
+          });
+          if (!r.ok) {
+            const j = await r.json().catch(() => ({}));
+            throw new Error(j.error || ('HTTP ' + r.status));
+          }
+          const blob = await r.blob();
+          const url = URL.createObjectURL(blob);
+          if (voicePreviewAudio) { voicePreviewAudio.pause(); URL.revokeObjectURL(voicePreviewAudio.src); }
+          voicePreviewAudio = new Audio(url);
+          voicePreviewAudio.onended = () => { voicePreviewMsg.textContent = '播放完毕'; };
+          await voicePreviewAudio.play();
+          voicePreviewMsg.textContent = '播放中…';
+        } catch (e) {
+          voicePreviewMsg.textContent = '失败：' + e.message;
+        } finally {
+          setTimeout(() => { btnVoicePreview.disabled = false; }, 800);
+        }
+      });
+
+      // ─── 时光胶囊（v1.5）─────────────────────────────────────────────────
+      const capsuleTitle = document.getElementById('capsule-title');
+      const capsuleBody = document.getElementById('capsule-body');
+      const capsuleUnlock = document.getElementById('capsule-unlock');
+      const btnCapsuleCreate = document.getElementById('btn-capsule-create');
+      const btnCapsuleRefresh = document.getElementById('btn-capsule-refresh');
+      const capsuleMsg = document.getElementById('capsule-msg');
+      const capsuleList = document.getElementById('capsule-list');
+      function escapeHtmlSafe(s) {
+        return String(s).replace(/[&<>"']/g, c => (
+          { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]
+        ));
+      }
+      function formatCapsuleTime(sec) {
+        if (!sec) return '';
+        const d = new Date(sec * 1000);
+        return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0')
+          + ' ' + String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0');
+      }
+      function formatCountdown(unlockSec) {
+        const nowSec = Math.floor(Date.now() / 1000);
+        const diff = unlockSec - nowSec;
+        if (diff <= 0) return '可解封';
+        const days = Math.floor(diff / 86400);
+        const hours = Math.floor((diff % 86400) / 3600);
+        if (days >= 1) return `${days} 天 ${hours} 小时后`;
+        const mins = Math.floor((diff % 3600) / 60);
+        return `${hours} 小时 ${mins} 分钟后`;
+      }
+      async function refreshCapsules() {
+        try {
+          const tk = localStorage.getItem('jwt_token') || sessionStorage.getItem('jwt_token') || '';
+          const r = await fetch(`/api/companions/${companionId}/time-capsules?status=all`, {
+            headers: { Authorization: 'Bearer ' + tk },
+          });
+          const d = await r.json();
+          if (!d.ok) { capsuleList.innerHTML = `<div class="text-mute">加载失败：${escapeHtmlSafe(d.error || d.message || '')}</div>`; return; }
+          const items = d.data?.capsules || [];
+          if (!items.length) { capsuleList.innerHTML = '<div class="text-mute">还没有胶囊。封一个吧 ↑</div>'; return; }
+          capsuleList.innerHTML = items.map(cap => {
+            const opened = !!cap.opened_at;
+            const titleLine = cap.title ? `<div class="font-semibold mb-1">${escapeHtmlSafe(cap.title)}</div>` : '';
+            const bodySnippet = cap.body.length > 80 ? escapeHtmlSafe(cap.body.slice(0, 80)) + '…' : escapeHtmlSafe(cap.body);
+            if (opened) {
+              const reactionHtml = cap.her_reaction
+                ? `<div class="mt-2 p-2 rounded-lg bg-sakura-soft/60 text-ink/90 leading-relaxed">${escapeHtmlSafe(cap.her_reaction)}</div>`
+                : `<div class="mt-2 text-mute italic">她还在写感想…</div>`;
+              return `
+                <div class="p-3 rounded-xl border border-line bg-white/60">
+                  ${titleLine}
+                  <div class="text-mute leading-relaxed whitespace-pre-wrap">${escapeHtmlSafe(cap.body)}</div>
+                  ${reactionHtml}
+                  <div class="mt-2 text-[11px] text-mute/70">封存：${formatCapsuleTime(cap.created_at)} · 解封：${formatCapsuleTime(cap.opened_at)}</div>
+                </div>`;
+            }
+            const canOpenNow = cap.unlock_at <= Math.floor(Date.now() / 1000);
+            return `
+              <div class="p-3 rounded-xl border border-dashed border-line bg-white/40">
+                ${titleLine}
+                <div class="text-mute leading-relaxed">${bodySnippet}</div>
+                <div class="mt-2 flex items-center justify-between gap-2 text-[11px]">
+                  <span class="text-sakura-deep font-semibold">${formatCountdown(cap.unlock_at)}（${formatCapsuleTime(cap.unlock_at)}）</span>
+                  <div class="flex gap-2">
+                    ${canOpenNow ? `<button data-cap-open="${cap.id}" class="text-sakura-deep hover:underline">让她现在打开</button>` : ''}
+                    <button data-cap-del="${cap.id}" class="text-mute hover:text-ink">删除</button>
+                  </div>
+                </div>
+              </div>`;
+          }).join('');
+          // bind delete
+          capsuleList.querySelectorAll('[data-cap-del]').forEach(btn => {
+            btn.addEventListener('click', async () => {
+              if (!confirm('删除这个胶囊？（仅未开封的可删）')) return;
+              const cid = btn.dataset.capDel;
+              const r = await fetch(`/api/companions/${companionId}/time-capsules/${cid}`, {
+                method: 'DELETE',
+                headers: { Authorization: 'Bearer ' + (localStorage.getItem('jwt_token') || sessionStorage.getItem('jwt_token') || '') },
+              });
+              if (r.ok) refreshCapsules();
+            });
+          });
+          // bind open-now
+          capsuleList.querySelectorAll('[data-cap-open]').forEach(btn => {
+            btn.addEventListener('click', async () => {
+              const cid = btn.dataset.capOpen;
+              btn.textContent = '生成中…'; btn.disabled = true;
+              const r = await fetch(`/api/companions/${companionId}/time-capsules/${cid}/open-now`, {
+                method: 'POST',
+                headers: { Authorization: 'Bearer ' + (localStorage.getItem('jwt_token') || sessionStorage.getItem('jwt_token') || '') },
+              });
+              if (r.ok) refreshCapsules(); else { btn.textContent = '让她现在打开'; btn.disabled = false; alert('解封失败'); }
+            });
+          });
+        } catch (e) {
+          capsuleList.innerHTML = `<div class="text-mute">加载失败：${escapeHtmlSafe(e.message)}</div>`;
+        }
+      }
+      if (btnCapsuleRefresh) btnCapsuleRefresh.addEventListener('click', refreshCapsules);
+      if (btnCapsuleCreate) {
+        btnCapsuleCreate.addEventListener('click', async () => {
+          const body = (capsuleBody?.value || '').trim();
+          const title = (capsuleTitle?.value || '').trim() || null;
+          const delta = Number(capsuleUnlock?.value);
+          if (body.length < 5) { capsuleMsg.textContent = '内容太短（至少 5 字）'; return; }
+          if (!Number.isFinite(delta) || delta < 60) { capsuleMsg.textContent = '解锁时间无效'; return; }
+          btnCapsuleCreate.disabled = true;
+          capsuleMsg.textContent = '封存中…';
+          try {
+            const unlockAt = Math.floor(Date.now() / 1000) + delta;
+            const tk = localStorage.getItem('jwt_token') || sessionStorage.getItem('jwt_token') || '';
+            const r = await fetch(`/api/companions/${companionId}/time-capsules`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + tk },
+              body: JSON.stringify({ body, title, unlock_at: unlockAt }),
+            });
+            const d = await r.json();
+            if (!d.ok) { capsuleMsg.textContent = '失败：' + (d.error || d.message || ''); return; }
+            capsuleMsg.textContent = '✓ 已封存';
+            if (capsuleTitle) capsuleTitle.value = '';
+            if (capsuleBody) capsuleBody.value = '';
+            refreshCapsules();
+          } catch (e) {
+            capsuleMsg.textContent = '失败：' + e.message;
+          } finally {
+            setTimeout(() => { btnCapsuleCreate.disabled = false; }, 800);
+          }
+        });
+      }
+      // 初次加载
+      if (capsuleList) refreshCapsules();
+
+      // ─── 离线留言胶囊（v1.5）─────────────────────────────────────────────
+      const btnLetter = document.getElementById('btn-letter-generate');
+      const letterMsg = document.getElementById('letter-msg');
+      const letterHintEl = document.getElementById('letter-hint');
+      if (btnLetter) {
+        btnLetter.addEventListener('click', async () => {
+          if (btnLetter.disabled) return;
+          btnLetter.disabled = true;
+          letterMsg.textContent = '她在写…大约 5-10 秒';
+          try {
+            const hint = (letterHintEl?.value || '').trim();
+            const tk = localStorage.getItem('jwt_token') || sessionStorage.getItem('jwt_token') || '';
+            const r = await fetch(`/api/companions/${companionId}/offline-letter`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + tk },
+              body: JSON.stringify({ hint }),
+            });
+            if (!r.ok) {
+              const j = await r.json().catch(() => ({}));
+              throw new Error(j.error || ('HTTP ' + r.status));
+            }
+            const blob = await r.blob();
+            // 文件名从响应头取，取不到就用默认
+            const cd = r.headers.get('Content-Disposition') || '';
+            const m = cd.match(/filename="([^"]+)"/);
+            const filename = m ? m[1] : `xiyu-letter-${Date.now()}.txt`;
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url; a.download = filename;
+            document.body.appendChild(a); a.click(); a.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 4000);
+            letterMsg.textContent = '✓ 已下载 ' + filename;
+            if (letterHintEl) letterHintEl.value = '';
+          } catch (e) {
+            letterMsg.textContent = '失败：' + e.message;
+          } finally {
+            setTimeout(() => { btnLetter.disabled = false; }, 2000);
+          }
+        });
+      }
+
+      // 主动消息：用户拖动滑块直接调每天目标条数 (proactive_daily_target, 0-30)
+      // v1.22 频率语义档灰度：闸开(c.proactive_freq_semantic)→渲染 2 档语义；闸关→旧 0-30 滑块（零变更）。
+      const freqSemantic = !!c.proactive_freq_semantic;
+      let applyDensityRepaint = null;   // 闸开时由下方密度块赋值；off-ramp「调低」也复用它同步 2 档选中态
+      const slider = document.getElementById('proactive-target-slider');
+      const valEl  = document.getElementById('proactive-target-val');
+      const initTarget = (Number.isFinite(Number(c.proactive_daily_target)) ? Number(c.proactive_daily_target) : 4);
+      function paintSliderFill(v) {
+        slider.style.setProperty('--fill', ((v - slider.min) / (slider.max - slider.min) * 100) + '%');
+      }
+      function syncSliderEnabled() {
+        slider.disabled = !tProactive.checked;
+      }
+      slider.value = String(initTarget);
+      valEl.textContent = String(initTarget);
+      paintSliderFill(initTarget);
+      syncSliderEnabled();
+      refreshProactiveQuota(initTarget);
+
+      // 拖动时实时显示数字 + 染色；松开手才写后端（debounce 替代）
+      let pendingSave = null;
+      slider.addEventListener('input', () => {
+        const v = Number(slider.value);
+        valEl.textContent = String(v);
+        paintSliderFill(v);
+        refreshProactiveQuota(v);
+      });
+      slider.addEventListener('change', async () => {
+        const v = Number(slider.value);
+        if (pendingSave) clearTimeout(pendingSave);
+        pendingSave = setTimeout(async () => {
+          try {
+            const r = await fetch('/api/companions/' + companionId, {
+              method: 'PUT',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ proactive_daily_target: v }),
+            });
+            const d = await r.json();
+            if (!r.ok || !d.ok) throw new Error(d.error || '保存失败');
+            showToast('已保存 · 每天 ' + v + ' 条');
+          } catch (e) { alert(e.message); }
+        }, 200);
+      });
+
+      // v1.22 频率语义档（闸开 c.proactive_freq_semantic）：隐藏上方 0-30 数值滑块行，改用 2 档语义（随她/少一些）。
+      // 她发多少仍由状态定（proactive.mjs busyFactor + shouldBackoffProactive），用户只表达密度偏好，拧不出话痨。
+      (function initProactiveDensity(){
+        const densityRow = document.getElementById('proactive-density-row');
+        const freqRow = document.getElementById('proactive-freq-row');
+        if (!freqSemantic || !densityRow || !freqRow) return;   // 闸关=旧滑块路径·此块零作用
+        freqRow.classList.add('hidden');
+        densityRow.classList.remove('hidden');
+        const quotaEl = document.getElementById('proactive-quota');
+        const densOpts = densityRow.querySelectorAll('.density-opt');
+        const T = (zh) => (window.XiyuI18n && window.XiyuI18n.t) ? window.XiyuI18n.t(zh, zh) : zh;
+        // 🔴 副标：锚她节奏、非配额；既不鼓励多发，也不反向催你回（锚她自己不锚你的回应）；诚实（忙起来会少）。
+        const COPY = {
+          follow: '· 她按自己的节奏来 · 忙起来会少 · 想你了会多',
+          less:   '· 她会更克制些 · 只在真的想起你时冒个泡',
+          none:   '· 她现在完全不主动 · 想让她偶尔冒泡就选一档 · 想完全安静用上面的「沉默陪伴模式」',
+        };
+        // 选中态由存值反推：≥3→随她·1~2→少一些·0（遗留静默值）→无选中+引导去沉默卡（不自动改值=不惊扰静默用户）。
+        const densityFromTarget = (t) => { const n = Number(t); return (Number.isFinite(n) && n >= 3) ? 'follow' : (Number.isFinite(n) && n >= 1) ? 'less' : 'none'; };
+        let densCur = densityFromTarget(initTarget);
+        function paintDensity(sel){
+          densOpts.forEach(b => {
+            const on = b.dataset.density === sel;
+            b.classList.toggle('bg-sakura', on);
+            b.classList.toggle('text-white', on);
+            b.classList.toggle('border-sakura', on);
+            b.classList.toggle('text-mute', !on);
+            b.classList.toggle('border-sakura-soft', !on);
+          });
+          if (quotaEl) quotaEl.textContent = T(COPY[sel] || COPY.none);
+        }
+        paintDensity(densCur);
+        // 切语言时动态副标跟着翻（静态按钮文字由 i18n.js walkText 自己翻）
+        if (window.XiyuI18n && window.XiyuI18n.onChange) window.XiyuI18n.onChange(() => paintDensity(densCur));
+        // 供 off-ramp「调低到2条」同步 2 档选中态（避免下台阶后 UI 停在旧选中/旧副标）
+        applyDensityRepaint = (t) => { densCur = densityFromTarget(t); paintDensity(densCur); };
+        const DENSITY_TARGET = { follow: 4, less: 2 };   // 内部映射 4/2（沿用现值·零迁移·复用 proactive_daily_target 列）
+        densOpts.forEach(b => b.addEventListener('click', async () => {
+          const sel = b.dataset.density;
+          if (sel === densCur) return;
+          const prev = densCur; densCur = sel; paintDensity(sel);
+          try {
+            const r = await fetch('/api/companions/' + companionId, {
+              method: 'PUT', headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ proactive_daily_target: DENSITY_TARGET[sel] }),
+            });
+            const d = await r.json();
+            if (!r.ok || !d.ok) throw new Error(d.error || '保存失败');
+            showToast('已保存 · ' + b.textContent.trim());
+          } catch (e) { densCur = prev; paintDensity(prev); alert(e.message); }
+        }));
+      })();
+
+      // ── v1.13.x 主动消息「先调低再关」下台阶 ──
+      const offModal   = document.getElementById('proactive-off-modal');
+      const offLower   = document.getElementById('proactive-off-lower');
+      const offDisable = document.getElementById('proactive-off-disable');
+      const offCancel  = document.getElementById('proactive-off-cancel');
+      const OFF_RAMP_TARGET = 2;   // "调低"落到每天 2 条
+      function showProactiveOffRamp() {
+        if (!offModal) {           // 兜底：没有弹窗就按原行为直接关
+          patchCompanion('proactive_enabled', false);
+          syncSliderEnabled();
+          return;
+        }
+        offModal.classList.remove('hidden');
+      }
+      function hideProactiveOffRamp() { if (offModal) offModal.classList.add('hidden'); }
+      // 取消 / 点遮罩 → 维持开启，什么都不改
+      function cancelProactiveOffRamp() {
+        tProactive.checked = true;
+        syncSliderEnabled();
+        hideProactiveOffRamp();
+      }
+      async function applyProactiveTarget(v) {
+        slider.value = String(v);
+        valEl.textContent = String(v);
+        paintSliderFill(v);
+        refreshProactiveQuota(v);
+        if (applyDensityRepaint) applyDensityRepaint(v);   // v1.22 闸开：下台阶后同步 2 档选中态/副标（覆盖上一行旧格式）
+        const r = await fetch('/api/companions/' + companionId, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ proactive_daily_target: v }),
+        });
+        const d = await r.json();
+        if (!r.ok || !d.ok) throw new Error(d.error || '保存失败');
+      }
+      if (offCancel)  offCancel.addEventListener('click', cancelProactiveOffRamp);
+      if (offModal)   offModal.addEventListener('click', (e) => { if (e.target === offModal) cancelProactiveOffRamp(); });
+      if (offLower)   offLower.addEventListener('click', async () => {
+        hideProactiveOffRamp();
+        tProactive.checked = true;          // 保持开启
+        syncSliderEnabled();
+        try { await applyProactiveTarget(OFF_RAMP_TARGET); showToast('已调低 · 每天 ' + OFF_RAMP_TARGET + ' 条'); }
+        catch (e) { alert(e.message); }
+      });
+      if (offDisable) offDisable.addEventListener('click', () => {
+        hideProactiveOffRamp();
+        tProactive.checked = false;
+        patchCompanion('proactive_enabled', false);
+        syncSliderEnabled();
+      });
+
+      // 头像点击 → 弹换头像
+      const cAvatarEl = document.getElementById('c-avatar');
+      cAvatarEl.style.cursor = 'pointer';
+      cAvatarEl.title = '点击更换头像';
+      cAvatarEl.addEventListener('click', () => openAvatarModal(companionId));
+
+      // 加载"我们的故事"时间轴
+      loadTimeline(companionId, c);
+
+      // M3 共建留痕卡片
+      (function initShaping(){
+        const card = document.getElementById('shaping-card');
+        const body = document.getElementById('shaping-body');
+        if (!card || !body) return;
+        const LABEL = { nickname:'她这样叫你', style:'说话风格', pact:'你们的约定', taboo:'雷区', fact:'她记得你', lexicon:'专属梗' };
+        const esc = s => String(s).replace(/[<>&]/g, c => ({ '<':'&lt;', '>':'&gt;', '&':'&amp;' }[c]));
+        fetch('/api/companions/' + companionId + '/shaping').then(r => r.json()).then(d => {
+          const sh = ((d && d.data) || d || {}).shaping || {};
+          let html = '', total = 0;
+          for (const k of ['nickname','style','pact','taboo','fact','lexicon']) {
+            const items = sh[k] || [];
+            if (!items.length) continue;
+            total += items.length;
+            html += '<div class="flex gap-2 text-[12px] leading-relaxed"><span class="text-mute font-medium shrink-0 w-[68px]">' + LABEL[k] + '</span><span class="font-bold text-sakura-deep flex-1">' + items.map(i => esc(i.content)).join('、') + '</span></div>';
+          }
+          if (!total) html = '<p class="text-[12px] text-mute leading-relaxed">还没有痕迹——在聊天里教教她吧:「以后叫我…」「说话皮一点」「我不吃香菜」「答应我…」，她会记住并照做。</p>';
+          body.innerHTML = html;
+          card.style.display = '';
+        }).catch(() => {});
+      })();
+
+      // v1.14: 依恋风格选择器
+      (function initAttach(){
+        const DESC = {
+          secure:   '安全型：受了委屈会直说"我有点难过"，不憋着也不闹。别扭来得慢、好得快，哄一句真心的就过去了。',
+          anxious:  '焦虑型：心思重、在乎得快，一点冷落就胡思乱想。但她软得也快，你一句正经道歉就忍不住原谅你。',
+          avoidant: '回避型：受伤不说，先把自己收起来装不在意。冷得久、解冻慢，和好后还会别扭一阵子才真正回暖。',
+        };
+        const opts = document.querySelectorAll('.attach-opt');
+        const descEl = document.getElementById('attach-desc');
+        if (!opts.length) return;
+        let cur = (c.attachment_style || 'secure');
+        function paint(v){
+          opts.forEach(b => {
+            const on = b.dataset.val === v;
+            b.classList.toggle('bg-sakura', on);
+            b.classList.toggle('text-white', on);
+            b.classList.toggle('border-sakura', on);
+            b.classList.toggle('text-mute', !on);
+            b.classList.toggle('border-sakura-soft', !on);
+          });
+          if (descEl) descEl.textContent = DESC[v] || '';
+        }
+        paint(cur);
+        opts.forEach(b => b.addEventListener('click', async () => {
+          const v = b.dataset.val;
+          if (v === cur) return;
+          const prev = cur; cur = v; paint(v);
+          try {
+            const r = await fetch('/api/companions/' + companionId, {
+              method: 'PUT', headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ attachment_style: v }),
+            });
+            const d = await r.json();
+            if (!r.ok || !d.ok) throw new Error(d.error || '保存失败');
+            showToast('已切换 · ' + b.textContent.trim());
+          } catch (e) { cur = prev; paint(prev); alert(e.message); }
+        }));
+      })();
+
+      // 加载"她现在"实时状态
+      loadNowCard(companionId);
+
+      // 加载情绪趋势 + AI 用量
+      loadTrendSection(companionId);
+
+      // v1.4.1: 加载今天她想你 + 想念度小条
+      // v1.4.2: 先探测 TTS 能力，再加载（loadDailyThought 内部会按 CAPS 决定是否显示 🔊）
+      await loadCapabilities();
+      applyVoiceVisibility();
+      loadDailyThought(companionId);
+
+      // 加载 P2 成就 & 备份区
+      loadP2Section(companionId);
+
+      // v1.9.8: AI 用量卡片
+
+      // reveal in
+      document.querySelectorAll('.reveal').forEach((el, i) => {
+        setTimeout(() => el.classList.add('in'), 80 * i);
+      });
+    }
+
+    // ─── 她现在（实时状态）────────────────────────────────────────────
+    async function loadNowCard(companionId) {
+      const sceneEl = document.getElementById('c-scene');
+      try {
+        const r = await fetch('/api/companions/' + companionId + '/today');
+        const d = await r.json();
+        if (!r.ok || !d.ok) {
+          if (sceneEl) sceneEl.textContent = '今天日程加载中…';
+          return;
+        }
+        const x = d.data;
+        if (!x.has_schedule) {
+          // v1.9.9: 后端会异步触发日程生成，几秒后刷新就有。文案改更拟人。
+          if (sceneEl) sceneEl.textContent = '她还在想今天要做点什么…过会儿再看';
+          return;
+        }
+        const card = document.getElementById('now-card');
+        document.getElementById('now-time').textContent = x.now;
+        const actText = x.current_activity ? x.current_activity.activity : '正在等今天的日程开始...';
+        document.getElementById('now-activity').textContent = actText;
+        // 同步 profile 顶部的"她在做"
+        if (sceneEl) sceneEl.textContent = x.current_activity ? x.current_activity.activity : '今天还没开始活动';
+        document.getElementById('now-mood').textContent = x.segment_mood || x.mood_arc || '';
+        const prevBlock = document.getElementById('now-prev-block');
+        const prevEl = document.getElementById('now-prev');
+        if (x.previous_activity && prevEl) {
+          prevEl.textContent = `${x.previous_activity.time} · ${x.previous_activity.activity}`;
+          prevBlock?.classList.remove('hidden');
+        } else {
+          prevBlock?.classList.add('hidden');
+        }
+        card.classList.remove('hidden');
+      } catch (e) {
+        console.warn('today:', e.message);
+        if (sceneEl) sceneEl.textContent = '今天日程加载失败';
+      }
+    }
+
+    // ─── 头像更换 ─────────────────────────────────────────────────
+    let _pendingAvatarBase64 = null;
+    function openAvatarModal(companionId) {
+      _pendingAvatarBase64 = null;
+      document.getElementById('avatar-preview').src = document.getElementById('c-avatar').src;
+      document.getElementById('btn-upload-avatar').classList.add('hidden');
+      document.getElementById('avatar-msg').classList.add('hidden');
+      document.getElementById('avatar-modal').classList.remove('hidden');
+      document.getElementById('avatar-modal').dataset.companionId = companionId;
+      lucide.createIcons({ attrs: { 'stroke-width': 1.8 } });
+    }
+    document.getElementById('avatar-close').addEventListener('click', () => {
+      document.getElementById('avatar-modal').classList.add('hidden');
+    });
+    document.getElementById('avatar-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'avatar-modal') document.getElementById('avatar-modal').classList.add('hidden');
+    });
+    document.getElementById('btn-pick-file').addEventListener('click', () => {
+      document.getElementById('avatar-file').click();
+    });
+
+    // 从精选池为我匹配 4 张
+    document.getElementById('btn-ai-suggest').addEventListener('click', async () => {
+      const btn = document.getElementById('btn-ai-suggest');
+      const cid = document.getElementById('avatar-modal').dataset.companionId;
+      const orig = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = '<i data-lucide="loader-2" class="inline w-4 h-4 align-[-3px]" style="animation:spin .8s linear infinite"></i> 正在匹配...';
+      lucide.createIcons({ attrs: { 'stroke-width': 1.8 } });
+      document.getElementById('ai-candidates').classList.add('hidden');
+      try {
+        const r = await fetch('/api/companions/' + cid + '/avatar/suggest');
+        const d = await r.json();
+        if (!r.ok || !d.ok) throw new Error(d.error || '匹配失败');
+        const grid = document.getElementById('ai-grid');
+        grid.innerHTML = d.data.matches.map(m => `
+          <button class="ai-cand relative aspect-square rounded-2xl overflow-hidden border-2 border-line hover:border-sakura-deep transition-all" data-file="${m.file_name}">
+            <img src="${m.url}" class="w-full h-full object-cover" loading="lazy" />
+            <div class="absolute inset-0 bg-black/0 hover:bg-black/30 transition-all flex items-center justify-center opacity-0 hover:opacity-100">
+              <span class="text-white text-[13px] font-semibold bg-sakura-deep px-3 py-1 rounded-full">选这张</span>
+            </div>
+            <span class="absolute bottom-1.5 left-1.5 px-2 py-0.5 bg-white/90 rounded-full text-[10px] font-semibold text-sakura-deep">${m.vibe}</span>
+          </button>
+        `).join('');
+        document.getElementById('ai-candidates').classList.remove('hidden');
+        grid.querySelectorAll('.ai-cand').forEach(b => {
+          b.addEventListener('click', () => selectPresetAvatar(cid, b.dataset.file));
+        });
+        showAvatarMsg(`从 ${d.data.pool_size} 张精选池里挑了 4 张最贴合她`, 'ok');
+      } catch (e) {
+        showAvatarMsg(e.message, 'error');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = orig;
+        lucide.createIcons({ attrs: { 'stroke-width': 1.8 } });
+      }
+    });
+
+    async function selectPresetAvatar(cid, fileName) {
+      showAvatarMsg('正在保存...', 'ok');
+      try {
+        const r = await fetch('/api/companions/' + cid + '/avatar/select-preset', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ file_name: fileName }),
+        });
+        const d = await r.json();
+        if (!r.ok || !d.ok) throw new Error(d.error || '保存失败');
+        document.getElementById('c-avatar').src = d.data.avatar_url + '?t=' + Date.now();
+        showAvatarMsg('头像已更新 ✓', 'ok');
+        setTimeout(() => document.getElementById('avatar-modal').classList.add('hidden'), 800);
+      } catch (e) {
+        showAvatarMsg(e.message, 'error');
+      }
+    }
+    document.getElementById('avatar-file').addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      if (file.size > 5 * 1024 * 1024) {
+        showAvatarMsg('文件过大（>5MB）', 'error');
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        _pendingAvatarBase64 = reader.result;
+        document.getElementById('avatar-preview').src = reader.result;
+        document.getElementById('btn-upload-avatar').classList.remove('hidden');
+        showAvatarMsg('点确认上传以保存', 'ok');
+      };
+      reader.readAsDataURL(file);
+    });
+    document.getElementById('btn-upload-avatar').addEventListener('click', async () => {
+      if (!_pendingAvatarBase64) return;
+      const btn = document.getElementById('btn-upload-avatar');
+      const cid = document.getElementById('avatar-modal').dataset.companionId;
+      btn.disabled = true; btn.textContent = '上传中...';
+      try {
+        const r = await fetch('/api/companions/' + cid + '/avatar', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ image_base64: _pendingAvatarBase64 }),
+        });
+        const d = await r.json();
+        if (!r.ok || !d.ok) throw new Error(d.error || '上传失败');
+        document.getElementById('c-avatar').src = d.data.avatar_url + '?t=' + Date.now();
+        showAvatarMsg('头像已更新 ✓', 'ok');
+        setTimeout(() => document.getElementById('avatar-modal').classList.add('hidden'), 800);
+      } catch (e) {
+        showAvatarMsg(e.message, 'error');
+      } finally {
+        btn.disabled = false; btn.textContent = '确认上传';
+      }
+    });
+    function showAvatarMsg(text, kind) {
+      const el = document.getElementById('avatar-msg');
+      el.textContent = text;
+      el.className = 'mt-3 text-[12px] font-medium text-center px-3 py-2 rounded-xl ' +
+        (kind === 'error' ? 'bg-red-50 text-red-500' : 'bg-emerald-50 text-emerald-600');
+    }
+    // 复制提示词
+    document.querySelectorAll('[data-copy]').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const t = document.getElementById(btn.dataset.copy).textContent;
+        try {
+          await navigator.clipboard.writeText(t);
+          const orig = btn.textContent;
+          btn.textContent = '已复制 ✓';
+          setTimeout(() => btn.textContent = orig, 1200);
+        } catch {
+          alert('复制失败，请手动选中文本');
+        }
+      });
+    });
+
+    // ─── 我们的故事 ─────────────────────────────────────────────────
+    let _storyData = null;
+    async function loadTimeline(companionId, summary) {
+      try {
+        const r = await fetch('/api/companions/' + companionId + '/timeline');
+        const d = await r.json();
+        if (!r.ok || !d.ok) throw new Error(d.error || '加载失败');
+        _storyData = { ...d.data, summary };
+        renderTimeline(_storyData);
+        document.getElementById('story-section').classList.remove('hidden');
+      } catch (e) {
+        console.warn('timeline:', e.message);
+      }
+    }
+
+    function renderTimeline(data) {
+      const { companion, events } = data;
+      document.getElementById('story-subtitle').innerHTML =
+        `你和 <span class="font-semibold text-ink">${escapeHtml(companion.name)}</span> 已经认识 <span class="font-bold text-sakura-deep">${companion.days_together}</span> 天 · ${escapeHtml(companion.relationship_stage)} · 好感度 ${companion.affection_level}/100`;
+
+      // 同步顶部"已认识 X 天"
+      const dEl = document.getElementById('c-days');
+      if (dEl) dEl.textContent = `· 认识 ${companion.days_together} 天`;
+
+      const container = document.getElementById('story-timeline');
+      if (!events || events.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-12">
+            <div class="inline-block text-[40px] mb-3 opacity-50">✿</div>
+            <p class="text-mute text-[14px] font-medium">故事刚刚开始</p>
+            <p class="text-mute text-[12px] mt-1">多和她聊聊，这里会慢慢丰富起来</p>
+          </div>
+        `;
+        return;
+      }
+      const rows = events.map(e => {
+        const at = formatDateShort(e.at);
+        const dotClass = e.kind === 'stage' ? 'tl-dot stage' : 'tl-dot';
+        return `
+          <div class="tl-item">
+            <div class="${dotClass}">${e.icon || '·'}</div>
+            <div class="flex items-baseline gap-2 flex-wrap">
+              <span class="text-[14px] font-semibold">${escapeHtml(e.title)}</span>
+              <span class="text-[11px] text-mute font-medium">${at}</span>
+            </div>
+            <div class="text-[13px] text-mute mt-1 leading-relaxed">${escapeHtml(e.detail || '')}</div>
+          </div>
+        `;
+      }).join('');
+      container.innerHTML = rows;
+    }
+
+    // ─── v1.4.1: 今天她想你 + 想念度小条 ──────────────────────────────────────
+    async function loadDailyThought(companionId) {
+      try {
+        const r = await fetch('/api/companions/' + companionId + '/daily-thought', {
+          headers: { Authorization: 'Bearer ' + token },
+        });
+        if (!r.ok) return;
+        const d = await r.json();
+        if (!d?.ok) return;
+        const { thought, missing } = d.data || {};
+
+        // 想念度条
+        const meterRow = document.getElementById('missing-meter-row');
+        const meterBar = document.getElementById('missing-bar');
+        const meterLabel = document.getElementById('missing-label');
+        if (missing && typeof missing.level === 'number') {
+          meterRow.style.display = '';
+          const pct = Math.round((missing.level / 4) * 100);
+          meterBar.style.width = pct + '%';
+          meterLabel.textContent = missing.label || '—';
+        }
+
+        // 今天她想对你说的话
+        const card = document.getElementById('daily-thought-card');
+        const contentEl = document.getElementById('daily-thought-content');
+        const emptyEl = document.getElementById('daily-thought-empty');
+        const btnPlay = document.getElementById('btn-thought-play');
+        card.style.display = '';
+        if (thought && thought.content) {
+          contentEl.style.display = '';
+          emptyEl.style.display = 'none';
+          contentEl.textContent = thought.content;
+          // v1.4.2: TTS 没配就不显示 🔊
+          btnPlay.style.display = CAPS.tts ? '' : 'none';
+          if (CAPS.tts) btnPlay.onclick = () => playThoughtAsVoice(thought.content, btnPlay);
+        } else {
+          contentEl.style.display = 'none';
+          emptyEl.style.display = '';
+          btnPlay.style.display = 'none';
+        }
+      } catch (e) {
+        // 静默：dashboard 加载失败不打扰用户
+      }
+    }
+    let _thoughtAudio = null;
+    async function playThoughtAsVoice(text, btnEl) {
+      if (!text) return;
+      try {
+        if (_thoughtAudio) { _thoughtAudio.pause(); _thoughtAudio = null; }
+        if (btnEl) btnEl.style.opacity = '0.4';
+        const r = await fetch('/api/companions/' + companionId + '/tts-preview', {
+          method: 'POST',
+          headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ text: text.slice(0, 100) }),
+        });
+        if (!r.ok) { showToast('朗读失败'); return; }
+        const blob = await r.blob();
+        _thoughtAudio = new Audio(URL.createObjectURL(blob));
+        _thoughtAudio.onended = _thoughtAudio.onerror = () => { if (btnEl) btnEl.style.opacity = ''; };
+        await _thoughtAudio.play();
+      } catch (e) {
+        if (btnEl) btnEl.style.opacity = '';
+      }
+    }
+
+    // ─── 情绪趋势 ─────────────────────────────────────────────────────────────
+    async function loadTrendSection(companionId) {
+      try {
+        const token = localStorage.getItem('jwt_token') || sessionStorage.getItem('jwt_token') || '';
+        const emotionResp = await fetch(`/api/companions/${companionId}/emotion-trend?days=7`, { headers: { Authorization: `Bearer ${token}` } });
+        const emotionData = emotionResp.ok ? (await emotionResp.json()).data : null;
+
+        document.getElementById('trend-section').classList.remove('hidden');
+        document.getElementById('link-debug-prompt').href = `/app/debug-prompt.html?id=${companionId}`;
+
+        // Emotion chart
+        if (emotionData && emotionData.points && emotionData.points.length > 0) {
+          document.getElementById('emotion-empty').classList.add('hidden');
+          renderEmotionChart(emotionData.points);
+          const lastPoint = emotionData.points[emotionData.points.length - 1];
+          document.getElementById('current-mood-pill').textContent = lastPoint.mood || '平静';
+        } else {
+          document.getElementById('emotion-canvas').style.display = 'none';
+          document.getElementById('emotion-empty').classList.remove('hidden');
+        }
+      } catch (e) {
+        console.warn('[TrendSection]', e.message);
+      }
+    }
+
+    function renderEmotionChart(points) {
+      const canvas = document.getElementById('emotion-canvas');
+      if (!canvas) return;
+      const W = canvas.offsetWidth || 400;
+      canvas.width = W;
+      const H = 140;
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, W, H);
+
+      const DIMS = [
+        { key: 'affection',  label: '好感',  color: '#B08968' },
+        { key: 'trust',      label: '信任',  color: '#74B9FF' },
+        { key: 'security',   label: '安全感', color: '#55EFC4' },
+        { key: 'energy',     label: '精力',  color: '#FDCB6E' },
+      ];
+
+      const pad = { l: 8, r: 8, t: 12, b: 8 };
+      const chartW = W - pad.l - pad.r;
+      const chartH = H - pad.t - pad.b;
+      const n = points.length;
+      if (n < 2) return;
+
+      DIMS.forEach(({ key, color }) => {
+        ctx.beginPath();
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 2;
+        ctx.lineJoin = 'round';
+        points.forEach((p, i) => {
+          const x = pad.l + (i / (n - 1)) * chartW;
+          const val = Math.min(100, Math.max(0, p[key] ?? 50));
+          const y = pad.t + chartH - (val / 100) * chartH;
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        });
+        ctx.stroke();
+      });
+
+      // Render legend
+      const legend = document.getElementById('emotion-legend');
+      legend.innerHTML = DIMS.map(d =>
+        `<span class="flex items-center gap-1 text-[11px] text-mute">
+           <span style="width:12px;height:3px;background:${d.color};display:inline-block;border-radius:99px"></span>
+           ${d.label}
+         </span>`
+      ).join('');
+    }
+
+
+    function formatDateShort(s) {
+      if (!s) return '';
+      const d = new Date(String(s).replace(' ', 'T') + (String(s).includes('Z') ? '' : 'Z'));
+      const now = new Date();
+      const diffDays = Math.floor((now - d) / 86400000);
+      if (diffDays === 0) return '今天 ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+      if (diffDays === 1) return '昨天';
+      if (diffDays < 7) return diffDays + ' 天前';
+      return `${d.getMonth() + 1}月${d.getDate()}日`;
+    }
+    function escapeHtml(s) {
+      return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    }
+
+    // ─── CP 卡片生成 ─────────────────────────────────────────────────
+    document.getElementById('btn-make-card').addEventListener('click', () => {
+      if (!_storyData) return;
+      drawCpCard(_storyData);
+      document.getElementById('card-modal').classList.remove('hidden');
+    });
+    document.getElementById('card-close').addEventListener('click', () => {
+      document.getElementById('card-modal').classList.add('hidden');
+    });
+    document.getElementById('card-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'card-modal') document.getElementById('card-modal').classList.add('hidden');
+    });
+    document.getElementById('btn-download-card').addEventListener('click', () => {
+      const canvas = document.getElementById('cp-canvas');
+      const a = document.createElement('a');
+      a.download = `xiyu-cp-${Date.now()}.png`;
+      a.href = canvas.toDataURL('image/png');
+      a.click();
+    });
+    document.getElementById('btn-share-card').addEventListener('click', async () => {
+      const canvas = document.getElementById('cp-canvas');
+      canvas.toBlob(async blob => {
+        if (!blob) return;
+        const file = new File([blob], 'xiyu-cp.png', { type: 'image/png' });
+        if (navigator.share && navigator.canShare?.({ files: [file] })) {
+          try {
+            await navigator.share({ files: [file], title: '小白 · 记忆陪伴 · 我们的关系' });
+          } catch {}
+        } else {
+          // fallback: 触发下载
+          document.getElementById('btn-download-card').click();
+        }
+      });
+    });
+
+    function drawCpCard(data) {
+      const { companion, summary } = data;
+      const canvas = document.getElementById('cp-canvas');
+      const ctx = canvas.getContext('2d');
+      const W = canvas.width, H = canvas.height;
+
+      // 背景：樱花渐变
+      const bg = ctx.createLinearGradient(0, 0, 0, H);
+      bg.addColorStop(0, '#FFF5FA');
+      bg.addColorStop(0.5, '#F6EFE3');
+      bg.addColorStop(1, '#E8DCC8');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, W, H);
+
+      // 半透明花瓣装饰
+      ctx.fillStyle = 'rgba(176, 137, 104, 0.25)';
+      for (let i = 0; i < 18; i++) {
+        const x = Math.random() * W, y = Math.random() * H, r = 20 + Math.random() * 40;
+        ctx.beginPath();
+        ctx.arc(x, y, r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // 标题
+      ctx.fillStyle = '#1D1D1F';
+      ctx.font = 'bold 56px -apple-system, "PingFang SC", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('小白 · 我们的故事', W / 2, 140);
+
+      // 主标 "你 ❤ 她名字"
+      ctx.font = 'bold 80px -apple-system, "PingFang SC", sans-serif';
+      ctx.fillStyle = '#7F5539';
+      const username = (summary && summary.name) || 'TA';
+      // 这里 summary 实际是 companion summary，没有 username。改用 localStorage 拿
+      const me = JSON.parse(localStorage.getItem('xiyu_user') || '{}').username || '你';
+      ctx.fillText(`${me}  ❤  ${companion.name}`, W / 2, 350);
+
+      // 关系阶段大字
+      ctx.font = 'bold 96px -apple-system, "PingFang SC", sans-serif';
+      ctx.fillStyle = '#1D1D1F';
+      ctx.fillText(companion.relationship_stage, W / 2, 530);
+
+      // 相识天数
+      ctx.font = '36px -apple-system, "PingFang SC", sans-serif';
+      ctx.fillStyle = '#86868B';
+      ctx.fillText(`相识第 ${companion.days_together} 天`, W / 2, 610);
+
+      // 好感度进度条
+      const barX = 120, barY = 720, barW = W - 240, barH = 32;
+      ctx.fillStyle = '#F0F0F2';
+      roundRect(ctx, barX, barY, barW, barH, 16);
+      ctx.fill();
+      const fillW = barW * (companion.affection_level / 100);
+      const fillGrad = ctx.createLinearGradient(barX, 0, barX + barW, 0);
+      fillGrad.addColorStop(0, '#B08968');
+      fillGrad.addColorStop(1, '#7F5539');
+      ctx.fillStyle = fillGrad;
+      roundRect(ctx, barX, barY, fillW, barH, 16);
+      ctx.fill();
+      ctx.fillStyle = '#1D1D1F';
+      ctx.font = '28px -apple-system, "PingFang SC", sans-serif';
+      ctx.fillText(`好感度 ${companion.affection_level} / 100`, W / 2, barY + barH + 50);
+
+      // 心心
+      ctx.font = '80px sans-serif';
+      ctx.fillText('💕', W / 2, 920);
+
+      // 底部
+      ctx.font = 'bold 32px -apple-system, "PingFang SC", sans-serif';
+      ctx.fillStyle = '#7F5539';
+      ctx.fillText(location.host, W / 2, 1080);
+      ctx.font = '22px -apple-system, "PingFang SC", sans-serif';
+      ctx.fillStyle = '#86868B';
+      ctx.fillText('小白 · 记忆陪伴 · 你的微信 AI 伙伴', W / 2, 1130);
+    }
+
+    function roundRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+
+    // ─── P2A: 关系里程碑 & 角色备份 ───────────────────────────────────────────
+    async function loadP2Section(companionId) {
+      const token = localStorage.getItem('jwt_token') || sessionStorage.getItem('jwt_token') || '';
+      try {
+        const r = await fetch(`/api/companions/${companionId}/achievements`, {
+          headers: { Authorization: `Bearer ${token}` },
+        });
+        if (!r.ok) return;
+        const payload = await r.json();
+        const achievements = payload.data?.achievements || [];
+        document.getElementById('p2-section').classList.remove('hidden');
+        const listEl = document.getElementById('achievements-list');
+        if (!achievements.length) {
+          listEl.innerHTML = '<p class="text-[12px] text-mute text-center py-4">还没有里程碑，继续聊天吧</p>';
+        } else {
+          const recent = achievements.slice(0, 5);
+          listEl.innerHTML = recent.map(a => `
+            <div class="flex items-start gap-2.5 py-2 border-b border-line/50 last:border-0">
+              <span class="text-base">🏅</span>
+              <div class="flex-1 min-w-0">
+                <p class="text-[13px] font-semibold leading-snug truncate">${escapeHtml(a.title)}</p>
+                <p class="text-[11px] text-mute">${escapeHtml(a.description || '')} · ${(a.unlocked_at || '').slice(0, 10)}</p>
+              </div>
+            </div>`).join('');
+        }
+      } catch (e) {
+        console.warn('[P2 Achievements]', e.message);
+      }
+
+      // Wire export button
+      const exportBtn = document.getElementById('btn-export-persona');
+      if (exportBtn) {
+        exportBtn.addEventListener('click', async () => {
+          try {
+            exportBtn.disabled = true;
+            exportBtn.textContent = '导出中...';
+            const r = await fetch(`/api/companions/${companionId}/export`, {
+              headers: { Authorization: `Bearer ${token}` },
+            });
+            if (!r.ok) throw new Error('导出失败');
+            const json = await r.json();
+            const name = (json.data?.companion?.name || '角色').replace(/[/\\:*?"<>|]/g, '_');
+            const blob = new Blob([JSON.stringify(json.data, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url; a.download = `${name}_export.json`; a.click();
+            URL.revokeObjectURL(url);
+          } catch (e) {
+            alert(e.message);
+          } finally {
+            exportBtn.disabled = false;
+            exportBtn.innerHTML = '<i data-lucide="download" class="inline w-4 h-4 align-[-3px]"></i> 导出角色 JSON';
+            if (window.lucide) lucide.createIcons();
+          }
+        });
+      }
+
+      // Wire import input
+      const importInput = document.getElementById('input-import-persona');
+      const importStatus = document.getElementById('import-status');
+      if (importInput) {
+        importInput.addEventListener('change', async (e) => {
+          const file = e.target.files[0];
+          if (!file) return;
+          importStatus.classList.remove('hidden');
+          importStatus.textContent = '解析中...';
+          try {
+            const text = await file.text();
+            const payload = JSON.parse(text);
+            const r = await fetch('/api/companions/import', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+              body: text,
+            });
+            const d = await r.json();
+            if (!r.ok || !d.ok) throw new Error(d.error || '导入失败');
+            importStatus.textContent = `✓ 导入成功，角色 ID: ${d.data.companion_id}`;
+            showToast('导入成功！');
+          } catch (e2) {
+            importStatus.textContent = '✗ ' + e2.message;
+          }
+          importInput.value = '';
+        });
+      }
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+
+    function showToast(text) {
+      const toast = document.getElementById('toast');
+      toast.textContent = text;
+      toast.classList.remove('hidden');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => toast.classList.add('hidden'), 2000);
+    }
+
+    document.getElementById('btn-open-wechat').addEventListener('click', (e) => {
+      e.preventDefault();
+      const fallback = document.getElementById('wechat-fallback');
+      fallback.classList.add('hidden');
+      location.href = 'weixin://';
+      setTimeout(() => {
+        if (!document.hidden) fallback.classList.remove('hidden');
+      }, 1200);
+    });
+    document.getElementById('btn-delete-companion').addEventListener('click', deleteCurrentCompanion);
+
+    // 模块5 合规：数据导出 / 删除账号
+    document.getElementById('btn-export-data').addEventListener('click', async () => {
+      try {
+        const r = await fetch('/api/me/export', { headers: { Authorization: 'Bearer ' + token } });
+        if (!r.ok) throw new Error('导出失败 (' + r.status + ')');
+        const blob = await r.blob();
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'xiaobai-export.json';
+        a.click();
+        URL.revokeObjectURL(a.href);
+        showToast('✓ 数据已导出');
+      } catch (e) { alert(e.message); }
+    });
+    document.getElementById('btn-delete-account').addEventListener('click', async () => {
+      if (!confirm('确定要删除账号吗？\n账号、全部伙伴、记忆、日记与对话记录将被彻底删除，不可恢复。')) return;
+      const typed = prompt('请输入你的用户名以确认删除账号：');
+      if (!typed || typed.trim() !== (user && user.username)) { alert('用户名不匹配，已取消删除。'); return; }
+      try {
+        const r = await fetch('/api/me/account', { method: 'DELETE', headers: { Authorization: 'Bearer ' + token } });
+        const d = await r.json().catch(() => ({}));
+        if (!r.ok || !d.ok) throw new Error(d.error || '删除失败');
+        localStorage.clear();
+        alert('账号已删除。');
+        location.href = '/';
+      } catch (e) { alert('删除失败：' + e.message); }
+    });
+
+    // 一键拨回默认起步状态（亲近 35/100）
+    document.getElementById('btn-reset-crush').addEventListener('click', async () => {
+      if (!confirm('把好感度/关系/情绪拨回默认起步状态？\n（聊天记录、记忆、日记都保留，只是关系档位回到亲近 35/100）')) return;
+      try {
+        const r = await fetch('/api/companions/' + companionId + '/reset-to-crush', {
+          method: 'POST',
+          headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' },
+        });
+        const d = await r.json();
+        if (!r.ok || !d.ok) throw new Error(d.error || '重置失败');
+        showToast('✓ 已重置关系进度');
+        setTimeout(() => location.reload(), 800);
+      } catch (e) { alert('重置失败：' + e.message); }
+    });
+
+    // v1.10.0 作息与睡眠
+    async function loadSleep() {
+      const pill = document.getElementById('sleep-status-pill');
+      try {
+        if (!companionId) {
+          if (pill) { pill.textContent = '未绑定'; pill.className = 'text-[11px] font-bold px-2 py-1 rounded-full bg-gray-100 text-gray-500'; }
+          return;
+        }
+        const r = await fetch('/api/companions/' + companionId + '/sleep', { headers: { Authorization: 'Bearer ' + token } });
+        const d = await r.json().catch(() => ({}));
+        if (!r.ok || !d.ok) {
+          // v1.10.27: 即使 API 失败也保留 card 可见 + 给错误 pill 而不是隐藏整个卡片
+          if (pill) {
+            pill.textContent = '加载失败 (' + r.status + ')';
+            pill.className = 'text-[11px] font-bold px-2 py-1 rounded-full bg-red-50 text-red-600';
+          }
+          return;
+        }
+        const s = d.data;
+        const card = document.getElementById('sleep-card');
+        if (card) card.style.display = 'block';
+        if (window._sleepDial) window._sleepDial.set(s.bed_time, s.wake_time);
+        document.getElementById('sleep-enabled').checked = !!s.enabled;
+        const pill = document.getElementById('sleep-status-pill');
+        if (!s.enabled) {
+          pill.textContent = '已关闭';
+          pill.className = 'text-[11px] font-bold px-2 py-1 rounded-full bg-gray-100 text-gray-500';
+        } else if (s.is_sleeping) {
+          pill.textContent = '💤 睡眠中';
+          pill.className = 'text-[11px] font-bold px-2 py-1 rounded-full bg-indigo-50 text-indigo-600';
+        } else {
+          pill.textContent = '清醒';
+          pill.className = 'text-[11px] font-bold px-2 py-1 rounded-full bg-emerald-50 text-emerald-600';
+        }
+        document.getElementById('btn-sleep-call').disabled = !s.is_sleeping;
+        const note = document.getElementById('sleep-learn-note');
+        if (s.learn_state === 'observing') {
+          note.textContent = `学习期：已采样 ${s.learn_samples}/7 天，满 7 天后会自动按你的实际作息调整。`;
+        } else if (s.user_set) {
+          note.textContent = '已使用你手动设置的作息。';
+        } else {
+          note.textContent = `已根据你最近 7 天作息固化（${s.bed_time} 入睡 / ${s.wake_time} 起床）。`;
+        }
+      } catch (e) { console.warn('loadSleep failed', e); }
+    }
+    // v1.10.8: iOS 风格圆形作息拨盘
+    (function initSleepDial(){
+      const SVG = document.getElementById('sleep-dial');
+      if (!SVG) return;
+      const CX = 120, CY = 120, R = 92;
+      let bedMin = 30, wakeMin = 450;
+      const arc = document.getElementById('dial-arc');
+      const hBed = document.getElementById('dial-bed');
+      const hWake = document.getElementById('dial-wake');
+      const durEl = document.getElementById('dial-duration');
+      const bedTimeEl = document.getElementById('dial-bed-time');
+      const wakeTimeEl = document.getElementById('dial-wake-time');
+      const bedInput = document.getElementById('sleep-bed');
+      const wakeInput = document.getElementById('sleep-wake');
+      const pad = n => String(n).padStart(2, '0');
+      const fmt = min => pad(Math.floor(min / 60) % 24) + ':' + pad(min % 60);
+      const hhmmToMin = s => { const [h, m] = String(s || '0:0').split(':').map(n => parseInt(n, 10) || 0); return (h * 60 + m) % 1440; };
+      const pos = (min, r = R) => { const a = (min / 1440) * 2 * Math.PI; return { x: CX + r * Math.sin(a), y: CY - r * Math.cos(a) }; };
+      function render() {
+        const b = pos(bedMin), w = pos(wakeMin);
+        hBed.setAttribute('transform', 'translate(' + b.x + ',' + b.y + ')');
+        hWake.setAttribute('transform', 'translate(' + w.x + ',' + w.y + ')');
+        const dur = (wakeMin - bedMin + 1440) % 1440;
+        const large = dur > 720 ? 1 : 0;
+        arc.setAttribute('d', 'M ' + b.x + ' ' + b.y + ' A ' + R + ' ' + R + ' 0 ' + large + ' 1 ' + w.x + ' ' + w.y);
+        const dh = Math.floor(dur / 60), dm = dur % 60;
+        durEl.textContent = dh + '小时' + (dm ? ' ' + dm + '分' : '');
+        bedTimeEl.textContent = fmt(bedMin);
+        wakeTimeEl.textContent = fmt(wakeMin);
+        bedInput.value = fmt(bedMin);
+        wakeInput.value = fmt(wakeMin);
+      }
+      function evtToMin(e) {
+        const rect = SVG.getBoundingClientRect();
+        const sx = 240 / rect.width, sy = 240 / rect.height;
+        const px = (e.clientX - rect.left) * sx - CX, py = (e.clientY - rect.top) * sy - CY;
+        let a = Math.atan2(px, -py); if (a < 0) a += 2 * Math.PI;
+        return (Math.round((a / (2 * Math.PI)) * 1440 / 5) * 5) % 1440;
+      }
+      let dragging = null;
+      const startDrag = which => e => { e.preventDefault(); dragging = which; try { SVG.setPointerCapture(e.pointerId); } catch (_) {} };
+      hBed.addEventListener('pointerdown', startDrag('bed'));
+      hWake.addEventListener('pointerdown', startDrag('wake'));
+      SVG.addEventListener('pointermove', e => { if (!dragging) return; const m = evtToMin(e); if (dragging === 'bed') bedMin = m; else wakeMin = m; render(); });
+      function endDrag() { if (dragging) { dragging = null; if (window._onSleepDialChange) window._onSleepDialChange(); } }
+      SVG.addEventListener('pointerup', endDrag);
+      SVG.addEventListener('pointercancel', endDrag);
+      window._sleepDial = { set: (b, w) => { bedMin = hhmmToMin(b); wakeMin = hhmmToMin(w); render(); } };
+      render();
+    })();
+    async function saveSleep(silent) {
+      const body = {
+        enabled: document.getElementById('sleep-enabled').checked,
+        bed_time: document.getElementById('sleep-bed').value,
+        wake_time: document.getElementById('sleep-wake').value,
+      };
+      try {
+        const r = await fetch('/api/companions/' + companionId + '/sleep', {
+          method: 'PUT',
+          headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' },
+          body: JSON.stringify(body),
+        });
+        const d = await r.json();
+        if (!r.ok || !d.ok) throw new Error(d.error || '保存失败');
+        if (!silent) showToast('✓ 作息已保存');
+        loadSleep();
+      } catch (e) { alert('保存失败：' + e.message); }
+    }
+    // 拖动松手自动保存；保存按钮显式保存；启用开关切换即存
+    window._onSleepDialChange = () => saveSleep(true);
+    document.getElementById('btn-sleep-save').addEventListener('click', () => saveSleep(false));
+    document.getElementById('sleep-enabled').addEventListener('change', () => saveSleep(true));
+    document.getElementById('btn-sleep-call').addEventListener('click', async () => {
+      if (!confirm('确认打电话叫醒她？她会有起床气，annoyance 增加。')) return;
+      try {
+        const r = await fetch('/api/companions/' + companionId + '/sleep/wake', {
+          method: 'POST',
+          headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' },
+        });
+        const d = await r.json();
+        if (!r.ok || !d.ok) throw new Error(d.error || '叫醒失败');
+        showToast('📞 已叫醒她（今天第 ' + d.data.woken_today + ' 次）');
+        loadSleep();
+      } catch (e) { alert('叫醒失败：' + e.message); }
+    });
+    document.getElementById('btn-sleep-reset-learn').addEventListener('click', async () => {
+      if (!confirm('重置学习期：作息回到 23:00 / 07:30 默认，清空已观察的样本，重新跟随你的作息学习 7 天？')) return;
+      try {
+        const r = await fetch('/api/companions/' + companionId + '/sleep/reset-learn', {
+          method: 'POST',
+          headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' },
+        });
+        const d = await r.json();
+        if (!r.ok || !d.ok) throw new Error(d.error || '重置失败');
+        showToast('✓ 已重置学习期');
+        loadSleep();
+      } catch (e) { alert('重置失败：' + e.message); }
+    });
+
+    // v1.10.43/46: 重生形象 — 4 候选选 1 锁定
+    let regenCandidates = [];
+    let regenTimer = null;
+    function startRegenProgress(etaSec) {
+      const eta = etaSec || 90;
+      const startT = Date.now();
+      document.getElementById('regen-eta').textContent = String(eta);
+      if (regenTimer) clearInterval(regenTimer);
+      regenTimer = setInterval(() => {
+        const elapsed = Math.floor((Date.now() - startT) / 1000);
+        const pct = Math.min(95, Math.round(elapsed / eta * 100));
+        const elEl = document.getElementById('regen-elapsed');
+        const prEl = document.getElementById('regen-progress');
+        if (elEl) elEl.textContent = String(elapsed);
+        if (prEl) prEl.style.width = pct + '%';
+        if (elapsed >= eta + 60) { clearInterval(regenTimer); regenTimer = null; }
+      }, 500);
+    }
+    function stopRegenProgress(done) {
+      if (regenTimer) { clearInterval(regenTimer); regenTimer = null; }
+      const prEl = document.getElementById('regen-progress');
+      if (prEl && done) prEl.style.width = '100%';
+    }
+    function openRegenModal() {
+      const m = document.getElementById('regen-modal'); if (m) m.classList.remove('hidden');
+      document.getElementById('regen-loading').classList.remove('hidden');
+      document.getElementById('regen-grid').classList.add('hidden');
+      document.getElementById('regen-msg').classList.add('hidden');
+      document.getElementById('regen-refresh').classList.add('hidden');
+      document.getElementById('regen-progress').style.width = '0%';
+      regenCandidates = [];
+      startRegenProgress(90);
+      fetchRegenCandidates();
+    }
+    function closeRegenModal() {
+      const m = document.getElementById('regen-modal'); if (m) m.classList.add('hidden');
+      stopRegenProgress(false);
+    }
+    async function fetchRegenCandidates() {
+      try {
+        // v1.10.47: 显式 180s timeout — iOS Safari 默认 60s 会在后端 115s 时砍连接
+        const ac = new AbortController();
+        const to = setTimeout(() => ac.abort(), 180_000);
+        let r;
+        try {
+          r = await fetch('/api/companions/' + companionId + '/visual-identity/generate-candidates', {
+            method: 'POST',
+            headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' },
+            signal: ac.signal,
+          });
+        } finally { clearTimeout(to); }
+        // v1.10.47: 改用 text() → 手动 parse，错误时把 status + 前 120 字 raw 给用户看
+        const raw = await r.text();
+        let d;
+        try { d = JSON.parse(raw); }
+        catch { throw new Error('HTTP ' + r.status + ' · 响应非 JSON: ' + raw.slice(0, 120)); }
+        if (!r.ok || !d.ok) throw new Error(d.message || ('HTTP ' + r.status));
+        regenCandidates = (d.data && d.data.candidates) || [];
+        stopRegenProgress(true);
+        if (!regenCandidates.length) throw new Error('候选图全部生成失败');
+        renderRegenGrid();
+      } catch (e) {
+        stopRegenProgress(false);
+        document.getElementById('regen-loading').classList.add('hidden');
+        const msg = document.getElementById('regen-msg');
+        msg.textContent = '生成失败：' + (e.message || '未知错误');
+        msg.className = 'text-[12px] text-center px-3 py-2 rounded-xl bg-red-50 text-red-600';
+        msg.classList.remove('hidden');
+        document.getElementById('regen-refresh').classList.remove('hidden');
+      }
+    }
+    function renderRegenGrid() {
+      document.getElementById('regen-loading').classList.add('hidden');
+      const grid = document.getElementById('regen-grid');
+      grid.innerHTML = '';
+      for (const c of regenCandidates) {
+        const div = document.createElement('div');
+        div.className = 'relative rounded-2xl overflow-hidden cursor-pointer border-2 border-line hover:border-sakura-deep transition-colors bg-cloud';
+        // 占位 + 异步 fetch with Bearer token → blob URL → <img>
+        div.innerHTML = '<div class="w-full aspect-square flex items-center justify-center text-[11px] text-mute">加载中…</div><div class="absolute inset-x-0 bottom-0 bg-black/50 text-white text-[11px] text-center py-1.5 font-medium">选这张</div>';
+        div.addEventListener('click', () => lockRegen(c));
+        grid.appendChild(div);
+        // v1.10.49: 异步加载图片 — 把真实错误暴露出来方便诊断
+        (async () => {
+          const url = '/api/companions/' + companionId + '/visual-identity/candidate-image/' + encodeURIComponent(c.fname);
+          try {
+            const r = await fetch(url, { headers: { Authorization: 'Bearer ' + token } });
+            if (!r.ok) {
+              const txt = await r.text().catch(() => '');
+              throw new Error('HTTP ' + r.status + ' ' + txt.slice(0, 60));
+            }
+            const blob = await r.blob();
+            if (blob.size < 256) throw new Error('blob size ' + blob.size);
+            const imgUrl = URL.createObjectURL(blob);
+            div.querySelector('div:first-child').outerHTML = '<img src="' + imgUrl + '" class="w-full aspect-square object-cover"/>';
+          } catch (e) {
+            const placeholder = div.querySelector('div:first-child');
+            if (placeholder) {
+              placeholder.textContent = '加载失败: ' + (e.message || e.name || '未知').slice(0, 100);
+              placeholder.style.padding = '8px';
+              placeholder.style.fontSize = '10px';
+              placeholder.style.lineHeight = '1.3';
+              placeholder.style.wordBreak = 'break-all';
+              placeholder.style.color = '#b91c1c';
+            }
+          }
+        })();
+      }
+      grid.classList.remove('hidden');
+      document.getElementById('regen-refresh').classList.remove('hidden');
+    }
+    async function lockRegen(candidate) {
+      const msg = document.getElementById('regen-msg');
+      msg.textContent = '锁定中…';
+      msg.className = 'text-[12px] text-center px-3 py-2 rounded-xl bg-blue-50 text-blue-600';
+      msg.classList.remove('hidden');
+      try {
+        const r = await fetch('/api/companions/' + companionId + '/visual-identity/lock', {
+          method: 'POST',
+          headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ fname: candidate.fname }),
+        });
+        const d = await r.json().catch(() => ({ ok: false, message: 'JSON 解析失败' }));
+        if (!r.ok || !d.ok) throw new Error(d.message || ('HTTP ' + r.status));
+        msg.textContent = '✓ 已锁定为基准形象。下次她发自拍就按这张走。';
+        msg.className = 'text-[12px] text-center px-3 py-2 rounded-xl bg-emerald-50 text-emerald-700';
+        setTimeout(closeRegenModal, 1800);
+      } catch (e) {
+        msg.textContent = '锁定失败：' + e.message;
+        msg.className = 'text-[12px] text-center px-3 py-2 rounded-xl bg-red-50 text-red-600';
+      }
+    }
+    document.getElementById('btn-regen-identity')?.addEventListener('click', openRegenModal);
+    document.getElementById('regen-close')?.addEventListener('click', closeRegenModal);
+    document.getElementById('regen-cancel')?.addEventListener('click', closeRegenModal);
+    document.getElementById('regen-refresh')?.addEventListener('click', openRegenModal);
+
+    load().catch(e => {
+      document.getElementById('loading').classList.add('hidden');
+      document.getElementById('no-companion').classList.remove('hidden');
+      console.error(e);
+    }).then(() => { if (companionId) loadSleep(); });
+  </script>
+
+  <!-- ─── 模型设置抽屉 JS ──────────────────────────────────────────────── -->
+  <script>
+  (function() {
+    const MS = {
+      providers: {},          // provider id -> {label, models[], default_model, configured, custom, ...}
+      activeChat: '',
+      activeChatModel: '',
+      open: false,
+    };
+
+    const mask    = document.getElementById('model-mask');
+    const drawer  = document.getElementById('model-drawer');
+    const openBtn = document.getElementById('btn-open-model');
+    const closeBtn= document.getElementById('ms-close');
+    const headerLabel = document.getElementById('header-model-label');
+
+    function openDrawer() {
+      mask.classList.add('open');
+      drawer.classList.add('open');
+      MS.open = true;
+      refreshAll();
+    }
+    function closeDrawer() {
+      mask.classList.remove('open');
+      drawer.classList.remove('open');
+      MS.open = false;
+    }
+    openBtn.addEventListener('click', openDrawer);
+    closeBtn.addEventListener('click', closeDrawer);
+    mask.addEventListener('click', closeDrawer);
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && MS.open) closeDrawer(); });
+
+    function msMsg(text, kind='info') {
+      const el = document.getElementById('ms-chat-msg');
+      el.className = 'mt-2 ms-msg-' + kind;
+      el.textContent = text;
+    }
+
+    function isCustom(id) { return id === 'openai-compatible'; }
+
+    function tokenHeaders() {
+      const token = localStorage.getItem('xiyu_token') || '';
+      return { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token };
+    }
+
+    async function refreshAll() {
+      try {
+        const r = await fetch('/api/setup/provider-status', { headers: tokenHeaders() });
+        const d = await r.json();
+        if (!d.ok) { msMsg('加载失败：' + (d.message || ''), 'err'); return; }
+        const data = d.data;
+        MS.providers = data.providers || {};
+        MS.activeChat = data.chat_provider || '';
+        MS.activeChatModel = data.chat_model_override || '';
+        renderChatSection();
+        renderOptional(data.vision, data.asr, data.search, data.tts);
+        updateHeaderLabel(MS.activeChat, data.chat_model || '');
+      } catch (e) { msMsg('加载失败：' + e.message, 'err'); }
+    }
+
+    function renderChatSection() {
+      const sel = document.getElementById('ms-chat-provider');
+      sel.innerHTML = '<option value="">请选择…</option>';
+      for (const [id, info] of Object.entries(MS.providers)) {
+        const opt = document.createElement('option');
+        opt.value = id;
+        opt.textContent = info.label + (id === MS.activeChat ? ' · 当前' : '');
+        sel.appendChild(opt);
+      }
+      sel.value = MS.activeChat || '';
+
+      const stateChip = document.getElementById('ms-chat-state');
+      const activeInfo = MS.providers[MS.activeChat];
+      if (activeInfo?.configured) {
+        stateChip.textContent = '已配置';
+        stateChip.className = 'ms-status-chip ms-status-ok';
+      } else {
+        stateChip.textContent = '未配置';
+        stateChip.className = 'ms-status-chip ms-status-off';
+      }
+      renderChatModelRow(MS.activeChat, MS.activeChatModel);
+      // Custom row 回填
+      if (isCustom(MS.activeChat)) {
+        document.getElementById('ms-chat-baseurl').value = activeInfo?.base_url || '';
+        document.getElementById('ms-chat-custom-model').value = activeInfo?.model || '';
+      }
+      document.getElementById('ms-chat-key').value = '';
+    }
+
+    function renderChatModelRow(providerId, presetModel) {
+      const modelRow = document.getElementById('ms-chat-model-row');
+      const customRow = document.getElementById('ms-chat-custom-row');
+      modelRow.classList.add('hidden');
+      customRow.classList.add('hidden');
+      if (!providerId) return;
+      if (isCustom(providerId)) {
+        customRow.classList.remove('hidden');
+        return;
+      }
+      const info = MS.providers[providerId] || {};
+      const models = Array.isArray(info.models) ? info.models : [];
+      const defaultModel = info.default_model || '';
+      const sel = document.getElementById('ms-chat-model-select');
+      const input = document.getElementById('ms-chat-model-custom');
+      sel.innerHTML = '';
+      const optD = document.createElement('option');
+      optD.value = '__default__';
+      optD.textContent = defaultModel ? `使用默认（${defaultModel}）` : '使用默认';
+      sel.appendChild(optD);
+      for (const m of models) {
+        const o = document.createElement('option');
+        o.value = m;
+        o.textContent = m === defaultModel ? `${m} · 默认` : m;
+        sel.appendChild(o);
+      }
+      const optC = document.createElement('option');
+      optC.value = '__custom__';
+      optC.textContent = '自定义模型 ID…';
+      sel.appendChild(optC);
+
+      if (presetModel && presetModel !== defaultModel) {
+        if (models.includes(presetModel)) {
+          sel.value = presetModel;
+          input.value = '';
+          input.classList.add('hidden');
+        } else {
+          sel.value = '__custom__';
+          input.value = presetModel;
+          input.classList.remove('hidden');
+        }
+      } else {
+        sel.value = '__default__';
+        input.value = '';
+        input.classList.add('hidden');
+      }
+      modelRow.classList.remove('hidden');
+    }
+
+    function renderOptional(vision, asr, search, tts) {
+      const v = document.getElementById('ms-vision-info');
+      const a = document.getElementById('ms-asr-info');
+      const s = document.getElementById('ms-search-info');
+      const t = document.getElementById('ms-tts-info');
+      if (vision) v.textContent = vision.active_configured ? `${vision.active}（${vision.active_model || '默认'}）` : '未启用';
+      if (asr)    a.textContent = asr.active_configured    ? `${asr.active}（${asr.active_model || '默认'}）`    : '未启用';
+      if (search) s.textContent = search.active_configured ? `${search.active}` : '未启用';
+      if (tts && t) {
+        t.textContent = tts.configured
+          ? `${tts.active}（${tts.voice_id || tts.model || '默认'}）`
+          : (tts.active ? `${tts.active}（未配齐）` : '未启用');
+      }
+    }
+
+    function updateHeaderLabel(provider, model) {
+      if (!provider) { headerLabel.textContent = 'AI 模型'; return; }
+      const label = MS.providers[provider]?.label || provider;
+      const short = label.length > 14 ? label.slice(0, 13) + '…' : label;
+      headerLabel.textContent = model ? `${short} · ${model}` : short;
+    }
+
+    document.getElementById('ms-chat-provider').addEventListener('change', (e) => {
+      const id = e.target.value;
+      renderChatModelRow(id, '');
+      // 切换 provider 时清空 base_url/model 表单（除非有已保存值）
+      if (isCustom(id)) {
+        const info = MS.providers[id] || {};
+        document.getElementById('ms-chat-baseurl').value = info.base_url || '';
+        document.getElementById('ms-chat-custom-model').value = info.model || '';
+      }
+    });
+    document.getElementById('ms-chat-model-select').addEventListener('change', (e) => {
+      const input = document.getElementById('ms-chat-model-custom');
+      if (e.target.value === '__custom__') {
+        input.classList.remove('hidden'); input.focus();
+      } else {
+        input.classList.add('hidden');
+      }
+    });
+
+    function readChosenModel() {
+      const sel = document.getElementById('ms-chat-model-select');
+      if (sel.parentElement.classList.contains('hidden')) return undefined;
+      const v = sel.value;
+      if (v === '__default__') return '';
+      if (v === '__custom__') return document.getElementById('ms-chat-model-custom').value.trim();
+      return v;
+    }
+
+    document.getElementById('ms-chat-save').addEventListener('click', async () => {
+      const provider = document.getElementById('ms-chat-provider').value;
+      if (!provider) { msMsg('请先选 Provider', 'err'); return; }
+      const apiKey = document.getElementById('ms-chat-key').value;
+      const payload = { chat_provider: provider, api_key: apiKey };
+      if (isCustom(provider)) {
+        const baseUrl = document.getElementById('ms-chat-baseurl').value.trim();
+        const model = document.getElementById('ms-chat-custom-model').value.trim();
+        if (!baseUrl) { msMsg('请填 Base URL', 'err'); return; }
+        if (!/^https?:\/\//i.test(baseUrl)) { msMsg('Base URL 必须 http(s)://', 'err'); return; }
+        if (!model) { msMsg('请填 Model', 'err'); return; }
+        payload.base_url = baseUrl;
+        payload.model = model;
+      } else {
+        const chosen = readChosenModel();
+        if (chosen !== undefined) {
+          payload.model = chosen;
+          if (chosen === '') payload.clear_model = true;
+        }
+      }
+      msMsg('保存中…', 'info');
+      try {
+        const r = await fetch('/api/setup/provider-config', {
+          method: 'POST', headers: tokenHeaders(), body: JSON.stringify(payload),
+        });
+        const d = await r.json();
+        if (d.ok) {
+          const parts = [d.data.label];
+          if (d.data.key_saved) parts.push('含 Key');
+          if (d.data.base_url_saved) parts.push('Base URL');
+          if (d.data.model_saved) parts.push('Model');
+          msMsg(`✅ 已保存 ${parts.join(' · ')}`, 'ok');
+          await refreshAll();
+        } else {
+          msMsg('❌ ' + (d.error || d.message || '保存失败'), 'err');
+        }
+      } catch (e) { msMsg('❌ ' + e.message, 'err'); }
+    });
+
+    document.getElementById('ms-chat-test').addEventListener('click', async () => {
+      const provider = document.getElementById('ms-chat-provider').value;
+      if (!provider) { msMsg('请先选 Provider', 'err'); return; }
+      msMsg('测试中…', 'info');
+      try {
+        const r = await fetch('/api/setup/test-provider', {
+          method: 'POST', headers: tokenHeaders(),
+          body: JSON.stringify({ provider, capability: 'chat' }),
+        });
+        const d = await r.json();
+        if (d.ok && d.data?.ok) {
+          msMsg(`✅ 连通成功！${d.data.label || provider} ${d.data.latency_ms ?? '--'}ms`, 'ok');
+        } else {
+          msMsg('❌ ' + (d.data?.error || d.error || d.message || '连通失败').slice(0, 120), 'err');
+        }
+      } catch (e) { msMsg('❌ ' + e.message, 'err'); }
+    });
+
+    // dashboard 加载完后异步 refresh 一次，让 header 显示当前 provider
+    setTimeout(refreshAll, 800);
+  })();
+  </script>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js').catch(() => {});
+      });
+    }
+  </script>
+
+  <!-- 沉默陪伴模式：右下角呼吸光点（v1.5） -->
+  <style>
+    @keyframes silentBreath {
+      0%, 100% { transform: scale(1); opacity: 0.55; box-shadow: 0 0 14px 6px rgba(176,137,104,.35); }
+      50%      { transform: scale(1.22); opacity: 1; box-shadow: 0 0 24px 12px rgba(127,85,57,.55); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #silent-orb { animation: none !important; opacity: 0.7; }
+    }
+    #silent-orb {
+      position: fixed; right: 22px; bottom: 22px;
+      width: 14px; height: 14px; border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #FFC1E0, #7F5539 70%);
+      cursor: pointer; z-index: 60;
+      animation: silentBreath 3.2s ease-in-out infinite;
+      transition: opacity .2s;
+      display: none;
+    }
+    #silent-orb:hover { opacity: 1; }
+    #silent-orb::after {
+      content: '她在'; position: absolute; right: 22px; top: 50%;
+      transform: translateY(-50%); white-space: nowrap;
+      font-size: 11px; color: #7F5539; font-weight: 600;
+      opacity: 0; transition: opacity .25s; pointer-events: none;
+    }
+    #silent-orb:hover::after { opacity: 1; }
+  </style>
+  <div id="silent-orb" title="沉默陪伴模式开启中 · 点击退出"></div>
+</body>
+</html>

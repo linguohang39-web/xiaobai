@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
+  <meta name="color-scheme" content="light" />
+  <meta name="theme-color" content="#FFFBF3" />
+  <title>导入聊天记录 · 小白 · 记忆陪伴</title>
+  <link rel="icon" href="/assets/xiaobai-logo.png" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/app/glass.css" />
+  <script>
+    tailwind.config = { theme: { extend: {
+      colors: { sakura:'#B08968','sakura-soft':'#F6EFE3','sakura-deep':'#7F5539',
+        ink:'#1D1D1F', mute:'#86868B', line:'#F0F0F2', cloud:'#FFFBF3' },
+      fontFamily: { sans: ['-apple-system','BlinkMacSystemFont','"PingFang SC"','"Microsoft YaHei"','sans-serif'] },
+    } } };
+  </script>
+  <link rel="stylesheet" href="/apple.css" />
+</head>
+<body class="min-h-screen font-sans text-ink" style="background:#FFFBF3">
+<header class="sticky top-0 z-50 bg-white/80 backdrop-blur border-b border-line px-6 h-14 flex items-center gap-3">
+  <a href="/app/dashboard.html" class="text-mute hover:text-ink text-sm">← 控制台</a>
+  <span class="text-line">|</span>
+  <img src="/assets/xiaobai-logo.png" onerror="this.onerror=null;this.src='/logo-256.webp?v=2'" alt="小白" class="w-7 h-7 rounded-lg" />
+  <span class="font-semibold text-sakura-deep text-sm">导入聊天记录 · 生成记忆</span>
+</header>
+
+<main class="max-w-3xl mx-auto px-6 py-10 space-y-6">
+  <div>
+    <h1 class="text-[28px] font-bold">把过去的聊天，变成小白的记忆</h1>
+    <p class="mt-2 text-[14px] text-mute leading-relaxed">
+      支持 txt（微信/QQ 导出）、json、csv 格式。导入后小白会记住你们聊过的重要事情，以后自然地想起来。
+    </p>
+    <p class="mt-2 text-[13px] leading-relaxed bg-sakura-soft/60 rounded-2xl px-4 py-3">
+      <b>隐私说明：</b>聊天原文只用于本次提取，处理完不保存、不落库；只有你勾选确认的记忆条目会存入小白的记忆库（带「导入」来源标记，可在记忆管理里删除）。提取时会把记录发送给你配置的模型服务商。敏感信息（密码、证件、银行卡等）会被自动过滤。
+    </p>
+  </div>
+
+  <!-- 第一步：提供记录 -->
+  <section class="glass rounded-3xl p-6 space-y-4">
+    <h2 class="font-bold">1. 上传或粘贴聊天记录</h2>
+    <input id="file" type="file" accept=".txt,.json,.csv,text/plain,application/json,text/csv" class="text-sm" />
+    <textarea id="text" rows="8" placeholder="或把聊天记录直接粘贴到这里…&#10;例如：&#10;2026-01-01 20:00:00 小明&#10;我明天要去福州考试&#10;2026-01-01 20:01:00 小白&#10;加油，考完告诉我结果"
+      class="w-full px-4 py-3 text-[14px] bg-cloud border border-line rounded-2xl resize-y"></textarea>
+    <div class="flex items-center gap-3">
+      <select id="format" class="px-3 py-2 border border-line rounded-xl text-sm bg-white">
+        <option value="">自动识别格式</option><option value="txt">txt</option>
+        <option value="json">json</option><option value="csv">csv</option>
+      </select>
+      <button id="btn-parse" class="px-6 py-2.5 bg-sakura-deep text-white font-semibold rounded-full text-sm">解析记录</button>
+    </div>
+    <p id="parse-info" class="hidden text-[13px] text-mute"></p>
+  </section>
+
+  <!-- 第二步：确认双方 -->
+  <section id="step2" class="glass rounded-3xl p-6 space-y-4 hidden">
+    <h2 class="font-bold">2. 确认哪一方是你、哪一方是伴侣</h2>
+    <div class="grid grid-cols-2 gap-4">
+      <label class="text-[13px] font-semibold">我自己
+        <select id="self-name" class="mt-1 w-full px-3 py-2.5 border border-line rounded-xl bg-white"></select></label>
+      <label class="text-[13px] font-semibold">伴侣
+        <select id="companion-name" class="mt-1 w-full px-3 py-2.5 border border-line rounded-xl bg-white"></select></label>
+    </div>
+    <button id="btn-preview" class="px-6 py-2.5 bg-sakura-deep text-white font-semibold rounded-full text-sm">提取记忆预览</button>
+    <div id="progress-wrap" class="hidden">
+      <div class="h-2.5 bg-cream-soft rounded-full overflow-hidden" style="background:#F6EFE3">
+        <div id="progress-bar" class="h-full rounded-full transition-all" style="width:0%;background:#B08968"></div>
+      </div>
+      <p id="progress-text" class="mt-2 text-[12px] text-mute"></p>
+    </div>
+    <p class="text-[12px] text-mute">提取需要已配置模型 Key；长记录会自动分段提取（每段约 1200 条），可处理上万条，进度会实时显示。</p>
+  </section>
+
+  <!-- 第三步：预览确认 -->
+  <section id="step3" class="glass rounded-3xl p-6 space-y-4 hidden">
+    <h2 class="font-bold">3. 预览提取到的记忆（勾选要保留的）</h2>
+    <div id="memory-list" class="space-y-2"></div>
+    <button id="btn-commit" class="px-6 py-2.5 bg-sakura-deep text-white font-semibold rounded-full text-sm">确认导入所选记忆</button>
+  </section>
+
+  <p id="msg" class="hidden text-center text-[14px] font-medium px-4 py-3 rounded-xl"></p>
+</main>
+
+<script>
+  const token = localStorage.getItem('xiyu_token') || '';
+  const TYPE_LABEL = { fact:'事实', preference:'偏好', event:'事件', emotion:'情感' };
+  let companionId = new URLSearchParams(location.search).get('id') || localStorage.getItem('xiyu_companion_id');
+  let previewMemories = [];
+
+  function showMsg(text, kind='info') {
+    const el = document.getElementById('msg');
+    el.textContent = text;
+    el.className = 'text-center text-[14px] font-medium px-4 py-3 rounded-xl ' +
+      (kind==='error' ? 'bg-red-50 text-red-500' : kind==='success' ? 'bg-emerald-50 text-emerald-600' : 'bg-sakura-soft text-sakura-deep');
+  }
+  async function api(path, body) {
+    const res = await fetch(path, { method:'POST',
+      headers:{ 'Content-Type':'application/json', Authorization:`Bearer ${token}` },
+      body: JSON.stringify(body) });
+    const payload = await res.json().catch(() => ({}));
+    if (res.status === 401) { location.href = '/app/auth.html'; throw new Error('请先登录'); }
+    if (!res.ok || !payload.ok) throw new Error(payload.error || '请求失败');
+    return payload.data;
+  }
+  async function ensureCompanion() {
+    if (companionId) return companionId;
+    const res = await fetch('/api/me/companion', { headers:{ Authorization:`Bearer ${token}` } });
+    const payload = await res.json().catch(() => ({}));
+    companionId = payload.data?.companion?.id || payload.data?.id;
+    if (!companionId) throw new Error('还没有创建伴侣，请先到控制台创建人设');
+    return companionId;
+  }
+
+  document.getElementById('file').addEventListener('change', async (e) => {
+    const f = e.target.files[0]; if (!f) return;
+    if (f.size > 2_000_000) { showMsg('文件太大（上限约 2MB），请分段导入', 'error'); return; }
+    document.getElementById('text').value = await f.text();
+    const ext = f.name.split('.').pop().toLowerCase();
+    if (['txt','json','csv'].includes(ext)) document.getElementById('format').value = ext;
+    showMsg(`已读取文件 ${f.name}，点「解析记录」继续`);
+  });
+
+  document.getElementById('btn-parse').addEventListener('click', async () => {
+    try {
+      showMsg('解析中…');
+      const id = await ensureCompanion();
+      const data = await api(`/api/companions/${id}/import-chat/parse`, {
+        text: document.getElementById('text').value,
+        format: document.getElementById('format').value || undefined });
+      const info = document.getElementById('parse-info');
+      info.classList.remove('hidden');
+      info.textContent = `解析成功：${data.format} 格式，共 ${data.total} 条消息${data.truncated ? '（过多，已截取前 30000 条）' : ''}；说话人：` +
+        data.speakers.map(s => `${s.name}（${s.count} 条）`).join('、');
+      for (const selId of ['self-name','companion-name']) {
+        const sel = document.getElementById(selId);
+        sel.innerHTML = data.speakers.map(s => `<option value="${s.name.replace(/"/g,'&quot;')}">${s.name}（${s.count} 条）</option>`).join('');
+      }
+      if (data.speakers.length > 1) document.getElementById('companion-name').selectedIndex = 1;
+      document.getElementById('step2').classList.remove('hidden');
+      showMsg('解析完成，请确认双方身份');
+    } catch (e) { showMsg(e.message, 'error'); }
+  });
+
+  document.getElementById('btn-preview').addEventListener('click', async () => {
+    const btn = document.getElementById('btn-preview');
+    try {
+      btn.disabled = true;
+      const id = await ensureCompanion();
+      const baseBody = {
+        text: document.getElementById('text').value,
+        format: document.getElementById('format').value || undefined,
+        selfName: document.getElementById('self-name').value,
+        companionName: document.getElementById('companion-name').value };
+      // 长记录分段循环提取：每段约 1200 条，合并去重，实时进度
+      const wrap = document.getElementById('progress-wrap');
+      const bar = document.getElementById('progress-bar');
+      const ptext = document.getElementById('progress-text');
+      wrap.classList.remove('hidden');
+      const seen = new Set();
+      const merged = [];
+      let offset = 0, total = 0, failed = 0, guard = 0;
+      while (guard++ < 40) {
+        showMsg('正在提取记忆，可能需要一会儿…');
+        const data = await api(`/api/companions/${id}/import-chat/preview`, { ...baseBody, offset });
+        total = data.total || total;
+        failed += data.stats?.failedBatches || 0;
+        for (const m of data.memories || []) {
+          const key = m.content.replace(/[\s，。！？!?、,.~～…"'“”‘’：:；;（）()]/g, '');
+          if (seen.has(key)) continue;
+          seen.add(key); merged.push(m);
+        }
+        const processed = data.processed ?? total;
+        const pct = total ? Math.min(100, Math.round(processed / total * 100)) : 100;
+        bar.style.width = pct + '%';
+        ptext.textContent = `已处理 ${processed} / ${total} 条消息（${pct}%），已提取 ${merged.length} 条记忆${failed ? `，${failed} 批提取失败` : ''}`;
+        if (data.done || processed <= offset) break;
+        offset = processed;
+      }
+      previewMemories = merged.slice(0, 500);
+      const list = document.getElementById('memory-list');
+      if (!previewMemories.length) {
+        list.innerHTML = '<p class="text-sm text-mute">没有提取到值得长期记住的内容，换一段记录试试。</p>';
+      } else {
+        list.innerHTML = previewMemories.map((m, i) => `
+          <label class="flex items-start gap-3 p-3 bg-cloud border border-line rounded-2xl cursor-pointer">
+            <input type="checkbox" class="mt-1" data-idx="${i}" checked />
+            <span class="text-[13px] font-semibold text-sakura-deep whitespace-nowrap">${TYPE_LABEL[m.type] || m.type}</span>
+            <span class="text-[14px] flex-1">${m.content.replace(/</g,'&lt;')}</span>
+            <span class="text-[12px] text-mute">重要度 ${m.importance}</span>
+          </label>`).join('');
+      }
+      document.getElementById('step3').classList.remove('hidden');
+      showMsg(`提取到 ${previewMemories.length} 条记忆，确认后导入`);
+    } catch (e) { showMsg(e.message, 'error'); }
+    finally { btn.disabled = false; }
+  });
+
+  document.getElementById('btn-commit').addEventListener('click', async () => {
+    try {
+      const picked = [...document.querySelectorAll('#memory-list input[type=checkbox]:checked')]
+        .map(cb => previewMemories[Number(cb.dataset.idx)]);
+      if (!picked.length) { showMsg('请至少勾选一条记忆', 'error'); return; }
+      const id = await ensureCompanion();
+      const data = await api(`/api/companions/${id}/import-chat/commit`, { memories: picked });
+      showMsg(`导入完成：新增 ${data.inserted} 条记忆${data.skipped ? `，${data.skipped} 条因敏感内容被过滤` : ''}。去记忆管理里看看吧。`, 'success');
+    } catch (e) { showMsg(e.message, 'error'); }
+  });
+</script>
+</body>
+</html>

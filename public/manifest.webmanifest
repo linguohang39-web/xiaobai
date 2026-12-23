@@ -1,0 +1,33 @@
+{
+  "name": "Xiaobai",
+  "short_name": "小白",
+  "description": "小白 · 记忆陪伴 — 你的专属 AI 伙伴",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFFBF3",
+  "theme_color": "#B08968",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/logo-256.png",
+      "sizes": "256x256",
+      "type": "image/png"
+    },
+    {
+      "src": "/logo-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/logo-256.webp",
+      "sizes": "256x256",
+      "type": "image/webp"
+    },
+    {
+      "src": "/logo-512.webp",
+      "sizes": "512x512",
+      "type": "image/webp"
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "name": "xiaobai",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "小白 · 记忆陪伴 Xiaobai — AI 情感陪伴与数字记忆。微信 iLink + 网页双入口，多伙伴（宠物/人类）、长期记忆、导入聊天记录生成记忆。基于开源溪语 AI（MIT）改造。",
+  "license": "MIT",
+  "main": "index.mjs",
+  "scripts": {
+    "start": "node index.mjs",
+    "dev": "node --watch index.mjs",
+    "setup": "node scripts/setup-wizard.mjs",
+    "setup:full": "bash scripts/setup.sh",
+    "ilink:login": "node scripts/ilink_login.mjs",
+    "doctor": "node scripts/doctor.mjs",
+    "lint": "eslint src scripts index.mjs",
+    "check:p0": "node scripts/p0_regression_check.mjs",
+    "check:imports": "node scripts/import_smoke.mjs",
+    "scan:ai-taste": "node scripts/ai_taste_scan.mjs",
+    "check:field-drift": "node scripts/check_summary_field_drift.mjs",
+    "check:release": "node scripts/check-release-consistency.mjs",
+    "arc:digest": "node scripts/arc-digest.mjs",
+    "smoke": "bash scripts/release_smoke_test.sh",
+    "postinstall": "wx-voice compile || echo '[postinstall] wx-voice compile failed (语音功能将不可用，先忽略)'",
+    "retention:board": "node scripts/retention-board.mjs",
+    "timeline:realllm": "node scripts/proactive_timeline_smoke.mjs --real-llm",
+    "pr3:llm-redteam": "node scripts/pr3_llm_redteam.mjs"
+  },
+  "keywords": [
+    "ai-companion",
+    "wechat",
+    "chatbot",
+    "deepseek",
+    "openai",
+    "claude",
+    "zhipu",
+    "qwen",
+    "doubao",
+    "kimi",
+    "wenxin",
+    "xai"
+  ],
+  "dependencies": {
+    "@google/generative-ai": "^0.21.0",
+    "@tencent-weixin/openclaw-weixin-cli": "^2.1.4",
+    "better-sqlite3": "^11.0.0",
+    "dotenv": "^16.4.5",
+    "express": "^5.2.1",
+    "form-data": "^4.0.0",
+    "node-fetch": "^3.3.2",
+    "openai": "^4.67.0",
+    "qrcode": "^1.5.4",
+    "qrcode-terminal": "^0.12.0",
+    "sharp": "^0.34.5",
+    "wx-voice": "^0.2.1"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.4.1"
+  }
+}

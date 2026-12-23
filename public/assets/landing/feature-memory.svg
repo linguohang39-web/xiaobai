@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="小白插图">
+<rect width="800" height="600" fill="#FFFBF3"/>
+<circle cx="656.0" cy="96.0" r="168.00000000000003" fill="#F6EFE3"/>
+<circle cx="96.0" cy="528.0" r="144.0" fill="#F6EFE3"/>
+
+<rect x="255" y="120" width="290" height="380" rx="30" fill="#FFFFFF" stroke="#B08968" stroke-width="7"/>
+<path d="M255 205 H545" stroke="#F6EFE3" stroke-width="16"/>
+<rect x="300" y="245" width="200" height="17" rx="8.5" fill="#F6EFE3"/><rect x="300" y="297" width="145" height="17" rx="8.5" fill="#F6EFE3"/><rect x="300" y="349" width="200" height="17" rx="8.5" fill="#F6EFE3"/><rect x="300" y="401" width="145" height="17" rx="8.5" fill="#F6EFE3"/>
+<path d="M470 120 v95 l-32-26 l-32 26 v-95z" fill="#B08968"/>
+<g transform="translate(400,470) scale(0.4)">
+<ellipse cx="-95" cy="-40" rx="42" ry="78" fill="#F6EFE3" stroke="#7F5539" stroke-width="7" transform="rotate(18 -95 -40)"/>
+<ellipse cx="95" cy="-40" rx="42" ry="78" fill="#F6EFE3" stroke="#7F5539" stroke-width="7" transform="rotate(-18 95 -40)"/>
+<circle cx="0" cy="0" r="118" fill="#FFFFFF" stroke="#7F5539" stroke-width="7"/>
+<circle cx="-42" cy="-18" r="10" fill="#7F5539"/>
+<circle cx="42" cy="-18" r="10" fill="#7F5539"/>
+<ellipse cx="0" cy="26" rx="20" ry="14" fill="#7F5539"/>
+<path d="M0 40 q0 22 -26 24 M0 40 q0 22 26 24" fill="none" stroke="#7F5539" stroke-width="6" stroke-linecap="round"/>
+<circle cx="-72" cy="28" r="16" fill="#F6EFE3"/>
+<circle cx="72" cy="28" r="16" fill="#F6EFE3"/>
+</g><path d="M160 152 L165.04 164.96 L178 170 L165.04 175.04 L160 188 L154.96 175.04 L142 170 L154.96 164.96 Z" fill="#B08968"/><path d="M650 188 L656.16 203.84 L672 210 L656.16 216.16 L650 232 L643.84 216.16 L628 210 L643.84 203.84 Z" fill="#B08968"/><path d="M620 416 L623.92 426.08 L634 430 L623.92 433.92 L620 444 L616.08 433.92 L606 430 L616.08 426.08 Z" fill="#B08968"/>
+</svg>

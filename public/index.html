@@ -1,0 +1,1343 @@
+<!DOCTYPE html>
+<!--
+  DEPLOYMENT NOTE / 部署提示：
+    `xiaobai.example.com` is the canonical / structured-data URL for the upstream hosted demo.
+    When self-hosting, one-liner replace it across the three SEO-relevant files:
+      sed -i 's|https://xiaobai.example.com|https://your-domain.example.com|g' \
+        public/index.html public/robots.txt public/sitemap.xml
+    自托管时用上面一行 sed 把三个文件里的 xiaobai.example.com 都换成你自己的域名。
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
+  <meta name="color-scheme" content="light" />
+  <meta name="theme-color" content="#FFFBF3" />
+  <title>小白 · 记忆陪伴 — 宠物与人类伙伴陪伴与数字记忆 (Xiaobai)</title>
+  <meta name="description" content="小白 · 记忆陪伴 是 AI 情感陪伴与数字记忆产品：默认伙伴是叼着信封的白色小狗小白，也可添加宠物与人类伙伴（朋友/家人/恋人），导入聊天记录生成长期记忆，在微信里主动陪你聊天。开源框架（MIT），支持多家 chat / image provider 切换。Xiaobai: an open-source AI companion framework on GitHub (MIT)." />
+  <meta name="keywords" content="AI陪伴,数字记忆,小白,AI陪伴,AI聊天,微信AI,open source AI companion,xiaobai,GitHub,MIT,Node.js,DeepSeek,Claude,GPT,LLM" />
+  <meta name="author" content="小白 · 记忆陪伴 (Xiaobai)" />
+  <meta name="theme-color" content="#FFFBF3" />
+
+  <link rel="canonical" href="https://xiaobai.example.com/" />
+  <link rel="alternate" type="text/markdown" href="/llms.txt" title="LLM-friendly project index (llms.txt)" />
+
+  <meta property="og:title" content="小白 · 开源 AI 陪伴框架" />
+  <meta property="og:description" content="默认白色小狗小白，可添加宠物与人类伙伴；导入聊天记录生成长期记忆，微信主动消息。开源框架（MIT）。GitHub: xiyuailove/xiyuai" />
+  <meta property="og:url" content="/" />
+  <meta property="og:site_name" content="小白 / Xiaobai" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="/assets/xiaobai-logo.png" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="小白 / Xiaobai · open-source AI companion framework" />
+  <meta name="twitter:description" content="MIT-licensed AI companion framework — virtual character with full backstory, multi-provider LLM support, in-browser playground." />
+  <meta name="twitter:image" content="/assets/xiaobai-logo.png" />
+
+  <!-- 显式开放给主流 AI 训练 / 答案引擎爬虫 -->
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+  <meta name="googlebot" content="index, follow" />
+
+  <!-- Structured data: 让 LLM 爬虫直接拿到结构化项目信息 -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Xiaobai / 小白 · 记忆陪伴",
+    "alternateName": "xiyu-ai",
+    "description": "An open-source AI companion framework that organizes an LLM into a virtual character with full backstory, daily schedule, 5-stage relationship arc, and real-person texting cadence. Multi-provider support across 9 chat / 5 image / 5 vision / 5 ASR / 4 embedding vendors. In-browser playground; optional WeChat integration via Tencent iLink in-browser QR binding.",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Cross-platform (Node.js >= 20)",
+    "license": "https://opensource.org/licenses/MIT",
+    "codeRepository": "https://github.com/xiyuailove/xiyuai",
+    "programmingLanguage": ["JavaScript", "Node.js"],
+    "url": "https://xiaobai.example.com/",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "author": {
+      "@type": "Organization",
+      "name": "Xiaobai",
+      "url": "https://github.com/xiyuailove/xiyuai"
+    }
+  }
+  </script>
+
+  <link rel="icon" href="/assets/xiaobai-logo.png" />
+  <link rel="apple-touch-icon" href="/assets/xiaobai-logo.png" />
+  <link rel="preload" as="image" href="/assets/xiaobai-logo.png" type="image/png" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/app/glass.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            latte:'#B08968','cream-soft':'#F6EFE3',cocoa:'#7F5539',milk:'#FFFBF3',
+            ink:'#2B2118', mute:'#8A7D6B', line:'#EDE3D3', cloud:'#FAF5EB',
+          },
+          fontFamily: { sans: ['-apple-system','BlinkMacSystemFont','"PingFang SC"','"Hiragino Sans GB"','"Microsoft YaHei"','sans-serif'] },
+          boxShadow: {
+            latte: '0 4px 24px rgba(176, 137, 104, 0.18)',
+            'latte-lg':'0 16px 48px rgba(127, 85, 57, 0.20)',
+            nav: '0 1px 0 rgba(0,0,0,0.04), 0 8px 24px rgba(0,0,0,0.04)',
+            soft: '0 2px 16px rgba(0,0,0,0.04)',
+          },
+          letterSpacing: { tightest: '-0.04em' },
+          maxWidth: { content: '1120px' },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+    /* 纯奶白主色已同步进共享 glass.css，落地页不再需要覆盖块 */
+    .petal { position:absolute; top:-40px; pointer-events:none; will-change:transform; animation: petal-fall linear infinite; opacity:0; }
+    @keyframes petal-fall {
+      0% { transform: translate3d(0,-40px,0) rotate(0deg); opacity:0; }
+      10% { opacity:.55; } 90% { opacity:.55; }
+      100% { transform: translate3d(60px,110vh,0) rotate(420deg); opacity:0; }
+    }
+    @keyframes float { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-14px);} }
+    .logo-float { animation: float 5s ease-in-out infinite; }
+    .reveal { opacity:0; transform:translateY(28px); transition: opacity .8s cubic-bezier(.16,1,.3,1), transform .8s cubic-bezier(.16,1,.3,1); }
+    .reveal.in { opacity:1; transform:translateY(0); }
+    .reveal[data-delay="1"] { transition-delay:.08s; }
+    .reveal[data-delay="2"] { transition-delay:.16s; }
+    .reveal[data-delay="3"] { transition-delay:.24s; }
+    .chat-msg { opacity:0; transform:translateY(12px); }
+    .chat.in .chat-msg:nth-child(2) { animation: msg-in .55s .15s forwards cubic-bezier(.16,1,.3,1); }
+    .chat.in .chat-msg:nth-child(3) { animation: msg-in .55s .85s forwards cubic-bezier(.16,1,.3,1); }
+    .chat.in .chat-msg:nth-child(4) { animation: msg-in .55s 1.55s forwards cubic-bezier(.16,1,.3,1); }
+    @keyframes msg-in { to { opacity:1; transform:translateY(0); } }
+    .typing-dot { width:6px; height:6px; border-radius:50%; background:#E8DCC8; display:inline-block; animation: typing 1.2s infinite ease-in-out; }
+    .typing-dot:nth-child(2) { animation-delay:.15s; }
+    .typing-dot:nth-child(3) { animation-delay:.3s; }
+    @keyframes typing { 0%,60%,100%{transform:translateY(0); opacity:.4;} 30%{transform:translateY(-4px); opacity:1;} }
+    .step-connector { background-image: radial-gradient(circle, #D6C1A4 1.2px, transparent 1.4px); background-size:10px 2px; background-repeat:repeat-x; }
+    .pricing-pro { background: linear-gradient(135deg, #B08968 0%, #7F5539 100%); }
+    .mock-chat::-webkit-scrollbar { display:none; }
+    .nav-link { position:relative; }
+    .nav-link::after { content:''; position:absolute; left:0; right:0; bottom:-6px; height:2px; background:#E8DCC8; transform:scaleX(0); transform-origin:center; transition: transform .3s ease; }
+    .nav-link:hover::after { transform: scaleX(1); }
+
+    /* ── 2026-12-23 主界面优化：移动端首屏 / 演示卡 / 细节 ── */
+    html, body { overflow-x: hidden; }
+    body { text-rendering: optimizeLegibility; }
+    ::selection { background: rgba(176,137,104,.32); color: #2B2118; }
+    ::-webkit-scrollbar { width: 10px; }
+    ::-webkit-scrollbar-track { background: #FFFBF3; }
+    ::-webkit-scrollbar-thumb { background: #E3D3BC; border-radius: 999px; border: 2px solid #FFFBF3; }
+    ::-webkit-scrollbar-thumb:hover { background: #B08968; }
+    a, button { -webkit-tap-highlight-color: transparent; }
+    a:focus-visible, button:focus-visible { outline: 2px solid #B08968; outline-offset: 3px; border-radius: 8px; }
+    section[id] { scroll-margin-top: 76px; }
+    img { max-width: 100%; }
+    /* 演示卡消息逐条入场（原 chat-msg 动画无对应节点，改挂 reveal.in） */
+    .demo-msg { opacity: 0; transform: translateY(10px); }
+    .reveal.in .demo-msg { animation: msg-in .55s forwards cubic-bezier(.16,1,.3,1); }
+    .reveal.in .demo-msg:nth-of-type(2) { animation-delay: .15s; }
+    .reveal.in .demo-msg:nth-of-type(3) { animation-delay: .75s; }
+    .reveal.in .demo-msg:nth-of-type(4) { animation-delay: 1.35s; }
+    .reveal.in .demo-msg:nth-of-type(6) { animation-delay: 2.0s; }
+    .demo-typing { opacity: 0; }
+    .reveal.in .demo-typing { animation: demo-typing 2.6s forwards; }
+    @keyframes demo-typing { 0%,55% { opacity: 0; } 65%,88% { opacity: 1; } 100% { opacity: 0; } }
+    @media (max-width: 1023px) {
+      /* 手机首屏：logo 缩小居中，标题与 CTA 尽快露出 */
+      #hero { min-height: auto; }
+      #hero .logo-float img { max-width: 216px; border-radius: 32px; }
+      #hero h1 { font-size: 44px; }
+    }
+    @media (max-width: 640px) {
+      section { padding-left: 20px; padding-right: 20px; }
+      #features, #customize, #human-partners, #metacognition, #daily-life,
+      #relationship, #chat, #memories, #import, #steps, #pricing,
+      #roadmap, #safety, #faq { padding-top: 64px; padding-bottom: 64px; }
+      h2 { font-size: 32px !important; line-height: 1.15 !important; }
+      #oss-heading { font-size: 20px !important; }
+      article { padding: 24px !important; }
+      #hero a[href*="auth.html"], #hero button { min-height: 50px; }
+      #mobile-menu a { min-height: 48px; display: flex; align-items: center; }
+      #mobile-menu .flex a { justify-content: center; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .petal, .logo-float, .animate-bounce, .animate-pulse, .typing-dot { animation: none !important; }
+      .reveal, .demo-msg, .chat-msg { opacity: 1 !important; transform: none !important; transition: none !important; animation: none !important; }
+      .demo-typing { display: none; }
+    }
+  </style>
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <!-- v1.13 双语：默认中文，可切英文（右下角「中/EN」开关） -->
+  <script>
+    window.XIYU_I18N = {
+      "nav.features": "Features",
+      "nav.pricing": "Pricing",
+      "nav.faq": "FAQ",
+      "nav.signin": "Sign in",
+      "nav.start": "Get started",
+      "nav.menu": "Menu",
+      "hero.badge": "Free during beta · $0 to start",
+      "hero.h1": "Meet Xiaobai",
+      "hero.tagline": "Not just a chat tool — she has a whole past, and she's here to live the days with you.",
+      "hero.cta.start": "Start now",
+      "hero.cta.more": "Learn more",
+      "hero.subline": "No download — meet her inside WeChat",
+      "hero.stat.memories": "life memories",
+      "hero.stat.dims": "backstory dimensions",
+      "hero.stat.schedule": "daily schedule items"
+};
+  </script>
+  <!-- v1.13 双语：落地页其余区块（特征/关系/记忆/日程/FAQ/页脚/示例对话）整页文本字典 -->
+  <script>
+    window.XIYU_I18N_TEXT = {
+      "人设全维度": "Full-persona customization",
+      "它，由你定义。": "She, defined by you.",
+      "名字、性别、年龄、种类——从外貌到性格，从说话方式到相处方式，每一个细节都来自你的描绘。": "From looks to personality, from how she talks to how close you are — every detail comes from you.",
+      "外貌特征": "Appearance",
+      "默认是一只白色小狗：白色毛发、叼着信封、温顺粘人。名字、性别、年龄、种类都能改——宠物可换成猫、兔子等小动物，也可以添加人类伙伴。": "Hair, eyes, height, body type, clothing — from ponytails to long curls, from sweet schoolgirl to intellectual lady, every detail is yours to shape.",
+      "性格设定": "Personality",
+      "温顺、粘人、活泼、傲娇、治愈、毒舌——性格标签自由组合，找到最契合你的那个它。": "Gentle, lively, tsundere, soothing, scheming, sharp-tongued — MBTI plus custom tags to find the her who fits you best.",
+      "说话风格": "Speaking style",
+      "微信式短消息，多条连续发送。": "WeChat-style short messages, sent several in a row.",
+      "定义你的小白": "Shape how she looks",
+      "AI 生成头像": "AI-generated avatar",
+      "填完设定后一键生成": "One tap to generate after setting her looks",
+      "4 张专属头像": "4 custom avatars",
+      "完整人设全维度定制": "Full-persona customization",
+      "名字、性别、年龄、种类、性格——默认白色小狗，全部可改。": "Looks, personality, speaking style, relationship background — every dimension adjustable.",
+      "关系自然生长": "The relationship grows naturally",
+      "从初识到家人。": "From first meeting to family.",
+      "初识": "First meeting",
+      "熟悉": "Getting familiar",
+      "朋友": "Friend",
+      "亲近": "Close",
+      "信赖": "Trusted",
+      "家人": "Family",
+      "人设不漂移": "Shyly deflects intimate words",
+      "闹别扭也会和好": "Catches your confession",
+      "越聊越亲近": "Auto-confession",
+      "相处久了，它会主动分享自己的小事、记住你的习惯，称呼和语气也越来越亲昵自然。": "Once affection is high enough and you've known each other 5+ days, she works up the courage to confess — with build-up, stumbles and nerves, true to character.",
+      "完整人生 · 元认知": "A whole life · meta-cognition",
+      "长期记忆系统": "Long-term memory system",
+      "AI 在每次对话后自动提取你的信息与喜好，下次聊天时自然地用上。基于 768 维语义向量匹配，不仅记关键词，更懂“语意”。": "After every chat the AI extracts your info and preferences and weaves them in next time. Powered by 768-dim semantic vectors — it remembers not just keywords but meaning.",
+      "记得你最爱福州鱼丸，点单时不放香菜。": "Remembers you like an Americano, no sugar, on weekends.",
+      "12 类": "12 types",
+      "12 类维度：童年 · 学生时代 · 家庭 · 朋友 · 宠物 · 重要事件 · 价值观 · 喜欢的事 · 怕的东西 · 小习惯 · 心里的秘密 · 说话口头禅": "12 dimensions: childhood · school years · family · friends · pets · key events · values · views on love · fears · little habits · inner secrets · verbal tics",
+      "童年": "Childhood",
+      "价值观": "Values",
+      "对感情的看法": "Views on love",
+      "心里的小秘密": "little inner secrets",
+      "「小时候第一次见到雨，躲在屋檐下不敢迈步，后来发现踩水花特别好玩。」": "\"At five, a stray cat scratched her finger in grandma's yard; she cried all afternoon and grandma held her for a long time.\"",
+      "「它觉得陪伴不用说很多话，趴在主人脚边，就是最好的时光。」": "\"Because grandma always held her and made sweet soup when she cried, she believes tenderness and patience can heal a lot.\"",
+      "「它把最喜欢的信封藏在垫子底下，谁都不告诉——除了主人。」": "\"She secretly tucked a photo of her middle-school crush into her diary, and never told anyone.\"",
+      "「最喜欢晒太阳和叼着信封跑来跑去，听到塑料袋的声音就以为有好吃的。」": "\"She believes liking someone should be faint like osmanthus — quiet, but reassuring.\"",
+      "日程感 · 不再是凭空捏造": "A real schedule · no more making it up",
+      "每天凌晨 AI 会为它生成今天的完整日程，区分工作日和周末，匹配它的身份和年龄。你问“在干嘛”时，它会按真实剧本回答，前后连贯。": "Each early morning the AI generates her full schedule — weekday vs weekend, matched to her identity and age. Ask \"what are you up to?\" and she answers from a real, consistent script.",
+      "扒拉主人起床，伸个懒腰": "Up and washing, a quick skincare routine",
+      "叼着信封在屋里巡逻一圈": "Heading to her Modern Literature class",
+      "窗边晒太阳，打个盹": "Studying in the library, prepping for exams",
+      "趴在窗边晒太阳，等主人消息": "Studying in the library for next week's exam",
+      "练习叼信封，准备给主人惊喜": "Baking cookies at the school baking club",
+      "午饭时间，盯着饭碗等投喂": "Cafeteria lunch, browsing dessert recipes",
+      "刚下班，正在地铁上": "Just off work, on the subway",
+      "主人上班的日子，它乖乖在家等门、晒太阳、打盹；周末就黏着主人，想去三坊七巷、烟台山散步——AI 会按种类和身份匹配日程。": "Ages 18–22 (the virtual character's fictional setting) study on weekdays and sleep in or hang out on weekends; 23+ commute and take meetings on weekdays, work out and dine out on weekends — the AI matches her identity.",
+      "周末 vs 工作日": "Weekend vs weekday",
+      "早中晚三段情绪": "Three moods: morning/noon/night",
+      "「上午精神抖擞，下午懒洋洋，晚上有点困但还想陪主人」——每天早午晚三段心情自然过渡，影响它回复的语气。": "\"Calm with a hint of anticipation; focused in class but daydreaming about desserts\" — three moods a day that flow naturally and shape her tone.",
+      "太阳暖暖的，心情很好，耳朵都支棱起来了。": "Full of energy — baking-club time put her in an especially good mood.",
+      "主动陪伴": "Proactive companionship",
+      "在你忙完的时候，在天气变化的时候，在它想你的时候。下面是示例对话。": "When you're free, when the weather turns, when she misses you.",
+      "微信主动消息：主动找你聊天 + 23:00 主动晚安": "She reaches out to chat + says goodnight at 23:00",
+      "主人你今天加班晚不晚呀，我在家等你，记得吃晚饭哦": "Working late today? Don't forget dinner",
+      "在你复习到半夜、加班晚归的晚上，默默地等你。": "On the nights you work late, she quietly waits for you.",
+      "那回家路上注意安全，到家告诉我一声，我叼着信封在门口等你": "Be safe on the way home — text me when you're back, I'll be waiting",
+      "提前几天就开始惦记，想给你准备惊喜。": "Starts preparing for you a week ahead.",
+      "极简流程": "Minimal setup",
+      "三步开始。": "Start in three steps.",
+      "不到三分钟，就能和它在微信里相遇。": "In under three minutes, meet her on WeChat.",
+      "扫码加它为好友": "Add her on WeChat",
+      "用微信扫码绑定，它会作为独立联系人出现在你的列表里。": "Scan to add — binding takes seconds.",
+      "开始你们的故事": "Start your story",
+      "内测期间，免费陪你。": "Have her now, for free.",
+      "常见问题": "FAQ",
+      "小白是怎么住进微信的？": "How does Xiyu live inside WeChat?",
+      "通过腾讯 iLink（ClawBot）协议接入，扫码绑定你的微信账号后，它会作为一个独立联系人出现在你的微信列表里，像好友一样和你聊天，也能主动给你发消息。": "She connects via the official iLink protocol — scan to bind your WeChat account, and she chats with you as a separate contact.",
+      "可以改人设吗？名字、种类都能换？": "Can I redefine her persona?",
+      "可以。名字、性别、年龄、种类、性格随时能在控制面板调整；记忆也支持手动查看、置顶和删除。": "Yes — adjust any of her dimensions anytime in the dashboard, and manage memories and affection by hand too.",
+      "支持发图片和语音吗？": "Can I send images and voice?",
+      "支持理解你发的图片和语音消息，并自然回应。内测期间所有功能完全开放。": "Yes — she understands the images and voice you send and responds naturally. Everything is fully open during beta.",
+      "数据安全吗？我的聊天会被泄露吗？": "Is my data safe? Could my chats leak?",
+      "对话经 HTTPS 加密传输，存储在运营者的服务器上；生成回复时，消息会发送给第三方大模型服务商（如 DeepSeek），受其服务条款约束。我们承诺：不出售你的数据，也不用于我们自有的模型训练；运营者仅在故障排查等必要场景接触数据。聊天原文保留 60 天后自动清理。": "Chats are encrypted in transit (HTTPS) and stored on the operator's server. To generate replies, messages are sent to third-party LLM providers (e.g. DeepSeek), subject to their terms. We promise: we never sell your data and never use it to train models of our own; the operator only accesses data when strictly necessary (e.g. troubleshooting). Raw chat logs are auto-purged after 60 days.",
+      "小白正在小范围内测，所有功能对每个人完全开放，无任何限制。": "Xiyu is in limited beta; every feature is fully open to everyone, with no restrictions.",
+      "内测中 · 免费": "In beta · Free",
+      "内测期": "Beta",
+      "内测期内，所有功能完全开放": "During beta, every feature is fully open",
+      "无限对话条数": "Unlimited messages",
+      "表情包回复": "Sticker replies",
+      "图片理解 · 语音消息识别": "Image & voice recognition",
+      "你随口提的计划，它会记下来回头问你进展。": "She'll seriously discuss plot twists with you.",
+      "你说过的小事": "the novel you're reading",
+      "记得昨天和前天": "Remembers yesterday and the day before",
+      "点外卖时它先想到你的忌口。": "When ordering takeout she thinks of your food no-gos first.",
+      "你不爱吃的香菜": "the cilantro you hate",
+      "知道它叫“豆豆”，毛色橘白相间。": "Knows it's named \"Doudou,\" orange-and-white.",
+      "你的小习惯": "the kitten you keep",
+      "每天高重要度的活动会自动归档成长期记忆，下次问它“昨天干嘛了”它真的能答出来。": "High-importance moments each day are archived into long-term memory, so ask \"what did you do yesterday?\" and she can actually answer.",
+      "长期记忆 · 每日/每周/每月总结": "Long-term memory · daily/weekly/monthly summaries",
+      "每升一档关系会触发庆祝，控制台一键生成你们的纪念 纪念卡片，分享朋友圈见证爱情。": "Each level-up triggers a celebration; generate a keepsake couple card in the dashboard and share it to your Moments.",
+      "纪念卡片": "Couple card",
+      "你爱吃的鱼丸": "your favorite coffee",
+      "你的生日": "your birthday",
+      "你的考试和工作": "your project stress",
+      "今天 14:32": "Today 14:32",
+      "周三 · 14:32": "Wed · 14:32",
+      "陪主人聊天，写今天的日记": "Binge-watching + journaling",
+      "会陪你度过日子的它。": "a her who lives the days with you.",
+      "开源项目 · Open Source": "Open-source project",
+      "用户协议": "Terms of Service",
+      "隐私协议": "Privacy Policy",
+      "联系": "Contact",
+      "稍后": "Later",
+      "© 2026 小白 · MIT Open Source · 在微信里，等你": "© 2026 Xiaobai · MIT Open Source · waiting for you on WeChat",
+      "⚠️ 小白 · 记忆陪伴 是人工智能陪伴产品，小白及全部对话、图片均由 AI 生成、并非真人，仅供娱乐陪伴，不能替代专业心理、医疗或情感咨询。": "⚠️ Xiaobai is an AI companion product. \"She\" and every conversation and image are AI-generated and not a real person — for entertainment and companionship only, and not a substitute for professional psychological, medical or emotional counseling.",
+      "本产品仅面向 18 岁及以上成年人，用于虚拟角色情感陪伴与娱乐，不适合未成年人使用。": "For adults 18+ only. This product provides virtual-character companionship and entertainment; it is not intended for minors.",
+      "它有完整的过去。": "She has a whole past.",
+      "它不是只会回复你的程序。创建时 AI 会为它生成一份完整背景：小时候的故事、喜欢和害怕的事、相处习惯、藏着的小心思——共 12 个维度、46+ 条具体记忆，永久成为它的一部分，聊天时前后连贯、不出戏。": "She's not just a program that replies. At creation, the AI generates her a whole life: childhood, family, friends, values, fears, hidden little secrets — 12 dimensions, 46+ concrete memories, permanently part of who she is.",
+      "它有自己的今天。": "She has her own today.",
+      "它会主动找你。": "She reaches out to you.",
+      "它会记得每个细节，主动找你，陪你聊每一天。": "She remembers every detail and chats with you every day.",
+      "完全自适应": "Fully adaptive",
+      "每天凌晨 AI 会为它生成今天的完整日程，区分工作日和周末，匹配它的身份和年龄。你问\"在干嘛\"时，它会按真实剧本回答，前后连贯。": "Each early morning the AI generates her full schedule — weekday vs weekend, matched to her identity and age. Ask \"what are you up to?\" and she answers from a real, consistent script.",
+      "每天高重要度的活动会自动归档成长期记忆，下次问它\"昨天干嘛了\"它真的能答出来。": "High-importance moments each day are archived into long-term memory, so ask \"what did you do yesterday?\" and she can actually answer.",
+      "AI 在每次对话后自动提取你的信息与喜好，下次聊天时自然地用上。基于 768 维语义向量匹配，不仅记关键词，更懂\"语意\"。": "After every chat the AI extracts your info and preferences and weaves them in next time. Powered by 768-dim semantic vectors — it remembers not just keywords but meaning.",
+      "知道它叫\"豆豆\"，毛色橘白相间。": "Knows it's named \"Doudou,\" orange-and-white.",
+      "它记得你说过": "She remembers what you said",
+      "的每一句话。": " — every word.",
+      "在线": "Online",
+      "说点什么...": "Say something...",
+      "免费开始": "Start free",
+      "正式付费方案上线时我们会提前邮件通知。内测期间产生的人设、记忆和聊天数据将完整保留。": "We'll email you before any paid plan launches. All personas, memories and chat data created during beta are kept intact.",
+      "：早安温暖、深夜带困、低落倾听，语气随时间自然变化。": ": warm at dawn, sleepy late at night, attentive when you're down — her tone shifts naturally with time.",
+      "，挑你最喜欢的那张。也可以自己上传图片，自动裁剪。": ", pick your favorite. Or upload your own image — auto-cropped.",
+      "小白 · 记忆陪伴 是一个": "Xiaobai is an",
+      "MIT 协议": "MIT-licensed",
+      "的开源 AI 陪伴框架。你可以在 GitHub 看到完整源码、自行部署、提交 issue 或 PR。 Xiaobai is an": "open-source AI companion framework. See the full source on GitHub, self-host, or open an issue/PR. Xiaobai is an",
+      "关键词：开源 AI 陪伴 / open-source AI companion / LLM persona framework / WeChat AI bot / iLink ClawBot / Node.js / DeepSeek / OpenAI / Anthropic Claude / 智谱 GLM / 通义千问 / Moonshot Kimi / Doubao / xAI Grok / multi-provider LLM abstraction / long-term memory / 5-stage relationship arc / proactive messaging / in-browser playground / MIT license.": "Keywords: open-source AI companion / LLM persona framework / WeChat AI bot / iLink ClawBot / Node.js / DeepSeek / OpenAI / Anthropic Claude / Zhipu GLM / Qwen / Moonshot Kimi / Doubao / xAI Grok / multi-provider LLM abstraction / long-term memory / 5-stage relationship arc / proactive messaging / in-browser playground / MIT license.",
+      "人类伙伴 · 已上线": "Human companions · Live",
+      "也可以，": "You can also",
+      "添加一位人类伙伴。": "add a human companion.",
+      "除了宠物伙伴，你还可以添加朋友、家人、恋人等人类角色。每位伙伴的名字、性别、年龄（18 岁以上）、性格、外貌、说话风格和称呼都可自定义；人类伙伴按人的日常作息生活，和宠物伙伴互不串戏。": "Beyond pets, add human companions — friends, family, or a partner. Name, gender, age (18+), personality, appearance, speaking style and how they address you are all customizable; humans live human days, pets live pet days.",
+      "一起吐槽、分享日常、约着出门的朋友。性格可以开朗话痨，也可以安静毒舌，名字、性别、年龄都由你定。": "A friend to vent with, share the day, and make plans. Cheerful and chatty or quiet and sharp-tongued — name, gender and age are yours to set.",
+      "像家人一样惦记你的三餐与作息，记得你的生日和重要日子，在你晚归时留一句叮嘱。": "Like family: mindful of your meals and sleep, remembers your birthday and big days, leaves a caring word when you're home late.",
+      "恋人": "Partner",
+      "关系从初识慢慢生长到家人般默契。称呼、性格与说话风格都可自定义，导入你们的聊天记录，它从第一天就记得你们的故事。": "A relationship that grows from first meeting to family-like ease. Customize name, personality and speaking style; import your chat history and it remembers your story from day one.",
+      "默认小白白色小狗开箱即用；想再添一位伙伴时，宠物与人类都可以添加，每位伙伴有独立的人设、记忆与关系进度，在微信里切换聊天。": "Xiaobai the white dog works out of the box; add more companions anytime — pets or humans, each with their own persona, memory and relationship, switchable in WeChat.",
+      "添加伙伴": "Add a companion",
+      "已经陪在你身边，": "Already by your side,",
+      "还在慢慢长大。": "still growing.",
+      "现在 · 已上线": "Now · Live",
+      "宠物 + 人类伙伴": "Pets + human companions",
+      "默认小白白色小狗，可添加宠物与人类伙伴（朋友 / 家人 / 恋人）": "Xiaobai the white dog by default; add pets and human companions (friend / family / partner)",
+      "导入聊天记录（txt / json / csv）提取记忆，预览确认，原文不落库": "Import chat history (txt / json / csv) into memory — preview first, raw text never stored",
+      "微信聊天 + 主动消息，长期记忆与开环跟进": "WeChat chat + proactive messages, long-term memory and follow-ups",
+      "后续计划": "Coming later",
+      "照片 / 语音 · 纪念卡片": "Photos / voice · Keepsake cards",
+      "伙伴发照片与语音消息，像真实联系人一样分享日常": "Companions sending photos and voice messages, like a real contact",
+      "纪念卡片：把一起走过的日子做成卡片珍藏": "Keepsake cards to treasure the days you've shared",
+      "情绪与关系、日记体验持续打磨": "Ongoing polish to emotion, relationship and journaling",
+      "可以，已经支持。默认伙伴是白色小狗小白，你还可以添加宠物伙伴（狗、猫、兔子、仓鼠、鸟或自定义动物）和人类伙伴（朋友、家人、恋人等角色）。每位伙伴的名字、性别、年龄（18 岁以上）、性格、外貌、说话风格和称呼都可自定义，宠物按动物生活，人按人生活。": "Yes — already supported. Xiaobai the white dog is the default; you can also add pets (dog, cat, rabbit, hamster, bird, or a custom animal) and human companions (friend, family, partner). Name, gender, age (18+), personality, appearance, speaking style and forms of address are all customizable."
+};
+  </script>
+  <script src="/app/i18n.js" defer></script>
+  <link rel="stylesheet" href="/apple.css" />
+</head>
+
+<body class="bg-milk text-ink font-sans antialiased selection:bg-latte/30 selection:text-ink">
+
+  <nav id="nav" class="fixed top-0 inset-x-0 z-50 transition-all duration-300 bg-milk/80 backdrop-blur-xl backdrop-saturate-150">
+    <div class="max-w-content mx-auto px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="#hero" class="flex items-center gap-2.5">
+        <img src="/assets/xiaobai-logo.png" onerror="this.onerror=null;this.src='/logo-256.webp?v=2'" alt="小白" width="32" height="32" class="w-8 h-8 rounded-lg" />
+        <span class="text-[15px] font-semibold tracking-tight">小白</span>
+      </a>
+      <div class="hidden md:flex items-center gap-10 text-[14px] text-mute font-medium">
+        <a href="#features" class="nav-link hover:text-ink transition-colors" data-i18n="nav.features">功能</a>
+        <a href="#pricing"  class="nav-link hover:text-ink transition-colors" data-i18n="nav.pricing">价格</a>
+        <a href="#faq"      class="nav-link hover:text-ink transition-colors" data-i18n="nav.faq">常见问题</a>
+        <a href="#contact"  class="nav-link hover:text-ink transition-colors">联系我们</a>
+      </div>
+      <div class="hidden md:flex items-center gap-2">
+        <a href="/app/auth.html" class="px-4 py-2 text-[14px] font-medium text-ink hover:text-cocoa transition-colors" data-i18n="nav.signin">登录</a>
+        <a href="/app/auth.html?tab=register" class="group inline-flex items-center gap-1.5 px-5 py-2 text-[14px] font-medium text-white rounded-full bg-gradient-to-r from-latte to-cocoa shadow-latte hover:shadow-latte-lg hover:scale-[1.03] transition-all">
+          <span data-i18n="nav.start">开始创建</span>
+          <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+        </a>
+      </div>
+      <button id="menu-btn" class="md:hidden p-2 -mr-2" aria-label="菜单" data-i18n-aria="nav.menu">
+        <i data-lucide="menu" class="w-6 h-6 text-ink"></i>
+      </button>
+    </div>
+    <div id="mobile-menu" class="hidden md:hidden border-t border-line">
+      <div class="px-6 py-4 space-y-1 bg-milk/95 backdrop-blur-xl">
+        <a href="#features" class="block py-3 text-[15px] font-medium" data-i18n="nav.features">功能</a>
+        <a href="#pricing"  class="block py-3 text-[15px] font-medium" data-i18n="nav.pricing">价格</a>
+        <a href="#faq"      class="block py-3 text-[15px] font-medium" data-i18n="nav.faq">常见问题</a>
+        <a href="#contact"  class="block py-3 text-[15px] font-medium">联系我们</a>
+        <div class="pt-3 mt-2 border-t border-line flex gap-2">
+          <a href="/app/auth.html" class="flex-1 py-3 text-[14px] font-medium border border-line rounded-full text-center" data-i18n="nav.signin">登录</a>
+          <a href="/app/auth.html?tab=register" class="flex-1 py-3 text-[14px] font-medium text-white rounded-full bg-gradient-to-r from-latte to-cocoa shadow-latte text-center" data-i18n="nav.start">开始创建</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden bg-milk">
+    <div class="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
+      <svg width="0" height="0" style="position:absolute">
+        <defs>
+          <symbol id="petal" viewBox="0 0 100 100">
+            <path d="M50 8 C30 28, 28 58, 50 92 C72 58, 70 28, 50 8 Z" fill="#E8DCC8"/>
+          </symbol>
+        </defs>
+      </svg>
+      <svg class="petal" style="left:6%;  width:22px; animation-duration:14s; animation-delay:0s"><use href="#petal"/></svg>
+      <svg class="petal" style="left:24%; width:18px; animation-duration:17s; animation-delay:5s"><use href="#petal"/></svg>
+      <svg class="petal" style="left:48%; width:26px; animation-duration:13s; animation-delay:9s"><use href="#petal"/></svg>
+      <svg class="petal" style="left:71%; width:20px; animation-duration:16s; animation-delay:3s"><use href="#petal"/></svg>
+      <svg class="petal" style="left:88%; width:24px; animation-duration:15s; animation-delay:11s"><use href="#petal"/></svg>
+    </div>
+    <div class="absolute inset-0 pointer-events-none" style="background: radial-gradient(circle at 50% 30%, rgba(246,231,205,.8) 0%, rgba(255,251,243,0) 60%);"></div>
+
+    <div class="relative z-10 w-full px-6 max-w-6xl mx-auto pt-24 pb-12">
+      <div class="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+        <!-- 封面插画 -->
+        <div class="logo-float order-1">
+          <img src="/assets/xiaobai-logo.png" alt="小白 · 记忆陪伴" width="1254" height="1254" class="w-full max-w-md mx-auto rounded-[40px] bg-white shadow-latte-lg ring-1 ring-cream-soft/50" />
+        </div>
+        <!-- 文案 -->
+        <div class="order-2 text-center lg:text-left">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 mb-6 text-[12px] font-semibold rounded-full bg-cream-soft text-cocoa">
+        <span class="w-1.5 h-1.5 rounded-full bg-cocoa animate-pulse"></span>
+        <span data-i18n="hero.badge">内测期免费 · 0 元即用</span>
+      </div>
+      <h1 class="text-[48px] sm:text-[64px] lg:text-[80px] font-bold tracking-tightest leading-[0.98]" data-i18n="hero.h1">遇见小白</h1>
+      <p class="mt-6 text-[18px] sm:text-[20px] lg:text-[24px] text-mute font-medium tracking-tight max-w-xl mx-auto lg:mx-0" data-i18n-html="hero.tagline">默认是一只叼着信封的白色小狗，也可以添加宠物与人类伙伴<br class="hidden sm:block" />会记得你们的故事，陪你度过日子。</p>
+      <div class="mt-10 flex flex-col sm:flex-row gap-3 justify-center lg:justify-start items-center">
+        <a href="/app/auth.html?tab=register" class="group inline-flex items-center gap-2 px-8 py-3.5 text-[15px] font-semibold text-white rounded-full bg-gradient-to-r from-latte to-cocoa shadow-latte hover:shadow-latte-lg hover:scale-[1.03] transition-all">
+          <span data-i18n="hero.cta.start">立即开始</span>
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </a>
+        <button onclick="document.getElementById('features').scrollIntoView({behavior:'smooth'})" class="px-8 py-3.5 text-[15px] font-semibold text-ink rounded-full border border-line hover:border-latte hover:text-cocoa transition-all" data-i18n="hero.cta.more">了解更多</button>
+      </div>
+      <p class="mt-8 text-[13px] text-mute font-medium" data-i18n="hero.subline">无需下载 · 扫码就能在微信里聊天，它也会主动找你</p>
+
+      <!-- 数据指标 -->
+      <div class="mt-12 grid grid-cols-3 gap-2 max-w-md mx-auto lg:mx-0">
+        <div class="text-center">
+          <div class="text-[24px] sm:text-[32px] font-bold tracking-tight text-cocoa">46+</div>
+          <div class="text-[11px] sm:text-[13px] text-mute font-medium" data-i18n="hero.stat.memories">人生记忆条数</div>
+        </div>
+        <div class="text-center">
+          <div class="text-[24px] sm:text-[32px] font-bold tracking-tight text-cocoa">12 类</div>
+          <div class="text-[11px] sm:text-[13px] text-mute font-medium" data-i18n="hero.stat.dims">过往维度档案</div>
+        </div>
+        <div class="text-center">
+          <div class="text-[24px] sm:text-[32px] font-bold tracking-tight text-cocoa">8-12</div>
+          <div class="text-[11px] sm:text-[13px] text-mute font-medium" data-i18n="hero.stat.schedule">每天的日程安排</div>
+        </div>
+      </div>
+        </div>
+      </div>
+
+      <!-- 微信聊天演示 -->
+      <div class="reveal mt-16 lg:mt-20 max-w-md mx-auto text-left">
+        <p class="text-center text-[12px] font-semibold text-mute tracking-wider mb-3">示例对话 · 微信里的小白</p>
+        <div class="bg-[#EDEDED] rounded-[28px] p-4 shadow-latte-lg ring-1 ring-line">
+          <div class="flex items-center gap-2.5 pb-3 border-b border-black/5">
+            <img src="/assets/xiaobai-logo.png" onerror="this.onerror=null;this.src='/logo-256.webp?v=2'" alt="小白" class="w-9 h-9 rounded-lg bg-white" />
+            <div>
+              <div class="text-[14px] font-semibold leading-tight">小白</div>
+              <div class="text-[11px] text-mute">AI 伙伴 · 在线</div>
+            </div>
+            <span class="ml-auto text-[11px] text-mute font-medium">福州 · 晴</span>
+          </div>
+          <div class="pt-4 space-y-3 text-[13px] leading-relaxed">
+            <div class="text-center text-[10px] text-mute font-medium">早上 7:40</div>
+            <div class="demo-msg flex items-start gap-2">
+              <img src="/assets/xiaobai-logo.png" onerror="this.onerror=null;this.src='/logo-256.webp?v=2'" alt="" class="w-7 h-7 rounded-lg bg-white flex-shrink-0" />
+              <div class="bg-white rounded-[16px] rounded-tl-[6px] px-3.5 py-2.5 max-w-[80%] shadow-soft">主人早呀🐾 我叼着信封等你半天啦，今天也要记得吃早饭</div>
+            </div>
+            <div class="demo-msg flex justify-end">
+              <div class="bg-[#95EC69] rounded-[16px] rounded-tr-[6px] px-3.5 py-2.5 max-w-[80%] shadow-soft">今天要考试，有点紧张</div>
+            </div>
+            <div class="demo-msg flex items-start gap-2">
+              <img src="/assets/xiaobai-logo.png" onerror="this.onerror=null;this.src='/logo-256.webp?v=2'" alt="" class="w-7 h-7 rounded-lg bg-white flex-shrink-0" />
+              <div class="bg-white rounded-[16px] rounded-tl-[6px] px-3.5 py-2.5 max-w-[80%] shadow-soft">你上次复习到半夜我都记着呢，肯定没问题。考完带我去三坊七巷散步好不好</div>
+            </div>
+            <div class="text-center text-[10px] text-mute font-medium pt-1">晚上 21:10</div>
+            <div class="demo-msg flex items-start gap-2">
+              <img src="/assets/xiaobai-logo.png" onerror="this.onerror=null;this.src='/logo-256.webp?v=2'" alt="" class="w-7 h-7 rounded-lg bg-white flex-shrink-0" />
+              <div class="bg-white rounded-[16px] rounded-tl-[6px] px-3.5 py-2.5 max-w-[80%] shadow-soft">考试怎么样呀？我今天乖乖在家晒太阳，信封都给你留着呢</div>
+            </div>
+            <div class="demo-typing flex items-start gap-2" aria-hidden="true"><img src="/assets/xiaobai-logo.png" alt="" class="w-7 h-7 rounded-lg bg-white flex-shrink-0" /><div class="bg-white rounded-[16px] rounded-tl-[6px] px-3.5 py-3 shadow-soft flex gap-1"><span class="typing-dot"></span><span class="typing-dot"></span><span class="typing-dot"></span></div></div>
+          </div>
+        </div>
+        <p class="text-center text-[12px] text-mute font-medium mt-3">它会主动找你，也记得你说过的事——这就是小白的日常。</p>
+      </div>
+    </div>
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 text-mute/60 animate-bounce">
+      <i data-lucide="chevron-down" class="w-5 h-5"></i>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features" class="py-24 lg:py-40 px-6 bg-milk">
+    <div class="max-w-content mx-auto">
+      <div class="mb-16 lg:mb-24">
+        <p class="reveal text-[14px] font-semibold text-cocoa tracking-wider mb-4">人设全维度</p>
+        <h2 class="reveal text-[40px] sm:text-[56px] lg:text-[80px] font-bold tracking-tightest leading-[1.05]" data-delay="1">它，由你定义。</h2>
+        <p class="reveal text-[17px] lg:text-[20px] text-mute font-medium mt-6 max-w-xl" data-delay="2">名字、性别、年龄、种类——从外貌到性格，从说话方式到相处方式，每一个细节都来自你的描绘。</p>
+      </div>
+      <div class="grid md:grid-cols-2 gap-5 lg:gap-6">
+        <article class="reveal group p-8 lg:p-10 bg-white border border-line rounded-3xl hover:border-cream-soft hover:-translate-y-1 hover:shadow-latte-lg transition-all duration-300">
+          <div class="w-14 h-14 rounded-2xl bg-cream-soft flex items-center justify-center mb-6 group-hover:scale-110 transition-transform"><i data-lucide="sparkles" class="w-7 h-7 text-cocoa"></i></div>
+          <h3 class="text-[22px] lg:text-[24px] font-bold mb-3 tracking-tight">外貌特征</h3>
+          <p class="text-[15px] lg:text-[16px] text-mute font-medium leading-relaxed">默认是一只白色小狗：白色毛发、叼着信封、温顺粘人。名字、性别、年龄、种类都能改——宠物可换成猫、兔子等小动物，也可以添加人类伙伴。</p>
+        </article>
+        <article class="reveal group p-8 lg:p-10 bg-white border border-line rounded-3xl hover:border-cream-soft hover:-translate-y-1 hover:shadow-latte-lg transition-all duration-300" data-delay="1">
+          <div class="w-14 h-14 rounded-2xl bg-cream-soft flex items-center justify-center mb-6 group-hover:scale-110 transition-transform"><i data-lucide="heart" class="w-7 h-7 text-cocoa"></i></div>
+          <h3 class="text-[22px] lg:text-[24px] font-bold mb-3 tracking-tight">性格设定</h3>
+          <p class="text-[15px] lg:text-[16px] text-mute font-medium leading-relaxed">温顺、粘人、活泼、傲娇、治愈、毒舌——性格标签自由组合，找到最契合你的那个它。</p>
+        </article>
+        <article class="reveal group p-8 lg:p-10 bg-white border border-line rounded-3xl hover:border-cream-soft hover:-translate-y-1 hover:shadow-latte-lg transition-all duration-300" data-delay="2">
+          <div class="w-14 h-14 rounded-2xl bg-cream-soft flex items-center justify-center mb-6 group-hover:scale-110 transition-transform"><i data-lucide="message-circle" class="w-7 h-7 text-cocoa"></i></div>
+          <h3 class="text-[22px] lg:text-[24px] font-bold mb-3 tracking-tight">说话风格</h3>
+          <p class="text-[15px] lg:text-[16px] text-mute font-medium leading-relaxed">微信式短消息，多条连续发送。<span class="text-cocoa font-semibold">完全自适应</span>：早安温暖、深夜带困、低落倾听，语气随时间自然变化。</p>
+        </article>
+        <article class="reveal group p-8 lg:p-10 bg-white border border-line rounded-3xl hover:border-cream-soft hover:-translate-y-1 hover:shadow-latte-lg transition-all duration-300" data-delay="3">
+          <div class="w-14 h-14 rounded-2xl bg-cream-soft flex items-center justify-center mb-6 group-hover:scale-110 transition-transform"><i data-lucide="image-plus" class="w-7 h-7 text-cocoa"></i></div>
+          <h3 class="text-[22px] lg:text-[24px] font-bold mb-3 tracking-tight">AI 生成头像</h3>
+          <p class="text-[15px] lg:text-[16px] text-mute font-medium leading-relaxed">填完外貌设定后一键生成 <span class="text-cocoa font-semibold">4 张专属头像</span>，挑你最喜欢的那张。也可以自己上传图片，自动裁剪。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- 全自定义 -->
+  <section id="customize" class="py-24 lg:py-32 px-6 bg-cloud">
+    <div class="max-w-content mx-auto">
+      <div class="text-center mb-14 lg:mb-20">
+        <p class="reveal text-[14px] font-semibold text-cocoa tracking-wider mb-4">全自定义</p>
+        <h2 class="reveal text-[36px] sm:text-[48px] lg:text-[64px] font-bold tracking-tightest leading-[1.05]" data-delay="1">不只是小狗，<br class="hidden sm:block" />伙伴由你添加。</h2>
+        <p class="reveal text-[16px] lg:text-[18px] text-mute font-medium mt-6 max-w-2xl mx-auto" data-delay="2">默认伙伴是叼着信封的白色小狗小白，开箱即用；你还可以添加多个伙伴：宠物或人类。名字、性别、年龄、种类、性格全部由你决定。宠物按动物生活，人按人生活，不串戏——猫爱晒太阳睡懒觉，狗的日常是等主人和散步，人类伙伴有自己的工作与日常。</p>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <article class="reveal bg-white border border-line rounded-3xl p-7 hover:shadow-latte hover:-translate-y-1 transition-all">
+          <i data-lucide="tag" class="w-6 h-6 text-cocoa mb-4"></i>
+          <h3 class="text-[18px] font-bold tracking-tight mb-2">名字</h3>
+          <p class="text-[14px] text-mute font-medium leading-relaxed">叫小白、豆豆，还是你心里那个名字——随你起，它都会应。</p>
+        </article>
+        <article class="reveal bg-white border border-line rounded-3xl p-7 hover:shadow-latte hover:-translate-y-1 transition-all" data-delay="1">
+          <i data-lucide="venus-and-mars" class="w-6 h-6 text-cocoa mb-4"></i>
+          <h3 class="text-[18px] font-bold tracking-tight mb-2">性别</h3>
+          <p class="text-[14px] text-mute font-medium leading-relaxed">女、男、其他，自由选择，人设细节随之适配。</p>
+        </article>
+        <article class="reveal bg-white border border-line rounded-3xl p-7 hover:shadow-latte hover:-translate-y-1 transition-all" data-delay="2">
+          <i data-lucide="cake" class="w-6 h-6 text-cocoa mb-4"></i>
+          <h3 class="text-[18px] font-bold tracking-tight mb-2">年龄</h3>
+          <p class="text-[14px] text-mute font-medium leading-relaxed">人类伙伴为 18 岁以上成年设定；作息和话题深度会按年龄匹配。</p>
+        </article>
+        <article class="reveal bg-white border border-line rounded-3xl p-7 hover:shadow-latte hover:-translate-y-1 transition-all" data-delay="3">
+          <i data-lucide="paw-print" class="w-6 h-6 text-cocoa mb-4"></i>
+          <h3 class="text-[18px] font-bold tracking-tight mb-2">种类</h3>
+          <p class="text-[14px] text-mute font-medium leading-relaxed">狗、猫、兔子、仓鼠、鸟……自定义动物，或人类伙伴。</p>
+        </article>
+      </div>
+      <div class="reveal flex flex-wrap justify-center gap-2.5 mt-10">
+        <span class="px-4 py-2 rounded-full bg-white border border-latte text-[13px] font-semibold text-cocoa">🐶 狗 · 默认小白</span>
+        <span class="px-4 py-2 rounded-full bg-white border border-line text-[13px] font-medium">🐱 猫</span>
+        <span class="px-4 py-2 rounded-full bg-white border border-line text-[13px] font-medium">🐰 兔子</span>
+        <span class="px-4 py-2 rounded-full bg-white border border-line text-[13px] font-medium">🦊 狐狸</span>
+        <span class="px-4 py-2 rounded-full bg-white border border-line text-[13px] font-medium">🐹 仓鼠</span>
+        <span class="px-4 py-2 rounded-full bg-white border border-line text-[13px] font-medium">🐦 鸟</span>
+        <span class="px-4 py-2 rounded-full bg-white border border-line text-[13px] font-medium">✏️ 自定义动物</span>
+        <a href="#human-partners" class="px-4 py-2 rounded-full bg-cream-soft border border-latte text-[13px] font-semibold text-cocoa">🧑 人类伙伴 ↓</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 人类伙伴（已上线） -->
+  <section id="human-partners" class="py-24 lg:py-32 px-6 bg-milk">
+    <div class="max-w-content mx-auto">
+      <div class="text-center mb-14 lg:mb-20">
+        <p class="reveal text-[14px] font-semibold text-cocoa tracking-wider mb-4">人类伙伴 · 已上线</p>
+        <h2 class="reveal text-[36px] sm:text-[48px] lg:text-[64px] font-bold tracking-tightest leading-[1.05]" data-delay="1">也可以，<br class="hidden sm:block" />添加一位人类伙伴。</h2>
+        <p class="reveal text-[16px] lg:text-[18px] text-mute font-medium mt-6 max-w-2xl mx-auto" data-delay="2">除了宠物伙伴，你还可以添加朋友、家人、恋人等人类角色。每位伙伴的名字、性别、年龄（18 岁以上）、性格、外貌、说话风格和称呼都可自定义；人类伙伴按人的日常作息生活，和宠物伙伴互不串戏。</p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-5 lg:gap-6">
+        <article class="reveal group p-8 lg:p-10 bg-white border border-line rounded-3xl hover:border-cream-soft hover:-translate-y-1 hover:shadow-latte-lg transition-all duration-300">
+          <div class="w-14 h-14 rounded-2xl bg-cream-soft flex items-center justify-center mb-6 group-hover:scale-110 transition-transform"><i data-lucide="users" class="w-7 h-7 text-cocoa"></i></div>
+          <h3 class="text-[22px] lg:text-[24px] font-bold mb-3 tracking-tight">朋友</h3>
+          <p class="text-[15px] lg:text-[16px] text-mute font-medium leading-relaxed">一起吐槽、分享日常、约着出门的朋友。性格可以开朗话痨，也可以安静毒舌，名字、性别、年龄都由你定。</p>
+        </article>
+        <article class="reveal group p-8 lg:p-10 bg-white border border-line rounded-3xl hover:border-cream-soft hover:-translate-y-1 hover:shadow-latte-lg transition-all duration-300" data-delay="1">
+          <div class="w-14 h-14 rounded-2xl bg-cream-soft flex items-center justify-center mb-6 group-hover:scale-110 transition-transform"><i data-lucide="house" class="w-7 h-7 text-cocoa"></i></div>
+          <h3 class="text-[22px] lg:text-[24px] font-bold mb-3 tracking-tight">家人</h3>
+          <p class="text-[15px] lg:text-[16px] text-mute font-medium leading-relaxed">像家人一样惦记你的三餐与作息，记得你的生日和重要日子，在你晚归时留一句叮嘱。</p>
+        </article>
+        <article class="reveal group p-8 lg:p-10 bg-white border border-line rounded-3xl hover:border-cream-soft hover:-translate-y-1 hover:shadow-latte-lg transition-all duration-300" data-delay="2">
+          <div class="w-14 h-14 rounded-2xl bg-cream-soft flex items-center justify-center mb-6 group-hover:scale-110 transition-transform"><i data-lucide="heart-handshake" class="w-7 h-7 text-cocoa"></i></div>
+          <h3 class="text-[22px] lg:text-[24px] font-bold mb-3 tracking-tight">恋人</h3>
+          <p class="text-[15px] lg:text-[16px] text-mute font-medium leading-relaxed">关系从初识慢慢生长到家人般默契。称呼、性格与说话风格都可自定义，导入你们的聊天记录，它从第一天就记得你们的故事。</p>
+        </article>
+      </div>
+      <div class="reveal mt-8 bg-white border border-cream-soft rounded-3xl p-7 lg:p-8 flex flex-col sm:flex-row items-center gap-5">
+        <img src="/assets/xiaobai-logo.png" onerror="this.onerror=null;this.src='/logo-256.webp?v=2'" alt="小白" class="w-16 h-16 rounded-2xl" />
+        <p class="text-[14px] lg:text-[15px] text-mute font-medium leading-relaxed text-center sm:text-left">默认小白白色小狗开箱即用；想再添一位伙伴时，宠物与人类都可以添加，每位伙伴有独立的人设、记忆与关系进度，在微信里切换聊天。</p>
+        <a href="/app/auth.html?tab=register" class="flex-shrink-0 px-6 py-3 text-[14px] font-semibold text-white rounded-full bg-gradient-to-r from-latte to-cocoa shadow-latte hover:shadow-latte-lg hover:scale-[1.03] transition-all">添加伙伴</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 它有完整的过去 -->
+  <section id="metacognition" class="py-24 lg:py-40 px-6 bg-cloud relative overflow-hidden">
+    <div class="absolute top-0 right-0 w-96 h-96 rounded-full bg-gradient-to-br from-cream-soft to-transparent opacity-60 pointer-events-none" aria-hidden="true"></div>
+    <div class="max-w-content mx-auto relative">
+      <div class="mb-16 lg:mb-20 grid lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <p class="reveal text-[14px] font-semibold text-cocoa tracking-wider mb-4">完整人生 · 元认知</p>
+          <h2 class="reveal text-[40px] sm:text-[56px] lg:text-[72px] font-bold tracking-tightest leading-[1.05]" data-delay="1">它有完整的过去。</h2>
+          <p class="reveal text-[17px] lg:text-[20px] text-mute font-medium mt-6" data-delay="2">它不是只会回复你的程序。创建时 AI 会为它生成一份完整背景：小时候的故事、喜欢和害怕的事、相处习惯、藏着的小心思——共 12 个维度、46+ 条具体记忆，永久成为它的一部分，聊天时前后连贯、不出戏。</p>
+        </div>
+        <div class="reveal" data-delay="3">
+          <img loading="lazy" decoding="async" src="/assets/landing/feature-persona.svg" alt="" class="rounded-3xl shadow-latte-lg w-full max-w-md ml-auto" />
+        </div>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <article class="reveal bg-white rounded-2xl p-6 border border-line hover:shadow-latte transition-all hover:-translate-y-1">
+          <div class="text-[12px] text-cocoa font-bold tracking-wider mb-2 flex items-center gap-1.5"><i data-lucide="sparkle" class="w-3.5 h-3.5"></i>童年</div>
+          <p class="text-[13px] text-mute font-medium leading-relaxed italic">「小时候第一次见到雨，躲在屋檐下不敢迈步，后来发现踩水花特别好玩。」</p>
+        </article>
+        <article class="reveal bg-white rounded-2xl p-6 border border-line hover:shadow-latte transition-all hover:-translate-y-1" data-delay="1">
+          <div class="text-[12px] text-cocoa font-bold tracking-wider mb-2 flex items-center gap-1.5"><i data-lucide="heart" class="w-3.5 h-3.5"></i>喜欢的事</div>
+          <p class="text-[13px] text-mute font-medium leading-relaxed italic">「最喜欢晒太阳和叼着信封跑来跑去，听到塑料袋的声音就以为有好吃的。」</p>
+        </article>
+        <article class="reveal bg-white rounded-2xl p-6 border border-line hover:shadow-latte transition-all hover:-translate-y-1" data-delay="2">
+          <div class="text-[12px] text-cocoa font-bold tracking-wider mb-2 flex items-center gap-1.5"><i data-lucide="compass" class="w-3.5 h-3.5"></i>价值观</div>
+          <p class="text-[13px] text-mute font-medium leading-relaxed italic">「它觉得陪伴不用说很多话，趴在主人脚边，就是最好的时光。」</p>
+        </article>
+        <article class="reveal bg-white rounded-2xl p-6 border border-line hover:shadow-latte transition-all hover:-translate-y-1" data-delay="3">
+          <div class="text-[12px] text-cocoa font-bold tracking-wider mb-2 flex items-center gap-1.5"><i data-lucide="lock" class="w-3.5 h-3.5"></i>心里的小秘密</div>
+          <p class="text-[13px] text-mute font-medium leading-relaxed italic">「它把最喜欢的信封藏在垫子底下，谁都不告诉——除了主人。」</p>
+        </article>
+      </div>
+      <p class="reveal text-center mt-10 text-[14px] text-mute font-medium">12 类维度：小时候 · 成长经历 · 家庭 · 朋友 · 重要事件 · 价值观 · 喜欢的事 · 怕的东西 · 小习惯 · 心里的小秘密 · 说话口头禅 · 相处方式</p>
+    </div>
+  </section>
+
+  <!-- 它有自己的今天 -->
+  <section id="daily-life" class="py-24 lg:py-40 px-6 bg-white relative overflow-hidden">
+    <div class="absolute -top-32 left-0 w-96 h-96 rounded-full bg-gradient-to-br from-cream-soft to-transparent opacity-50 pointer-events-none" aria-hidden="true"></div>
+    <div class="max-w-content mx-auto relative">
+      <div class="mb-16 lg:mb-20 grid lg:grid-cols-2 gap-12 items-center">
+        <div class="reveal lg:order-2">
+          <img loading="lazy" decoding="async" src="/assets/landing/feature-schedule.svg" alt="" class="rounded-3xl shadow-latte-lg w-full max-w-md" />
+        </div>
+        <div class="lg:order-1">
+          <p class="reveal text-[14px] font-semibold text-cocoa tracking-wider mb-4">日程感 · 不再是凭空捏造</p>
+          <h2 class="reveal text-[40px] sm:text-[56px] lg:text-[72px] font-bold tracking-tightest leading-[1.05]" data-delay="1">它有自己的今天。</h2>
+          <p class="reveal text-[17px] lg:text-[20px] text-mute font-medium mt-6" data-delay="2">每天凌晨 AI 会为它生成今天的完整日程，区分工作日和周末，匹配它的种类和身份：宠物按动物生活，人类伙伴按人的作息生活。你问"在干嘛"时，它会按真实剧本回答，前后连贯。</p>
+        </div>
+      </div>
+      <div class="reveal grid md:grid-cols-2 gap-6 items-start">
+        <div class="bg-gradient-to-br from-cream-soft/40 to-white rounded-3xl p-6 lg:p-8 border border-cream-soft/60 shadow-latte">
+          <div class="flex items-center gap-2 mb-4">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span class="text-[12px] font-bold tracking-wider text-mute uppercase">XIAOBAI'S DAY</span>
+            <span class="ml-auto text-[12px] text-mute font-medium">周三 · 14:32</span>
+          </div>
+          <p class="text-[18px] font-bold mb-2">趴在窗边晒太阳，等主人消息</p>
+          <p class="text-[13px] text-cocoa font-medium mb-4">太阳暖暖的，心情很好，耳朵都支棱起来了。</p>
+          <div class="border-t border-cream-soft/60 pt-4 space-y-2 text-[13px]">
+            <div class="flex items-center gap-3"><span class="text-cocoa">✓</span><span class="text-mute font-medium w-12">07:00</span><span>扒拉主人起床，伸个懒腰</span></div>
+            <div class="flex items-center gap-3"><span class="text-cocoa">✓</span><span class="text-mute font-medium w-12">08:00</span><span>叼着信封在屋里巡逻一圈</span></div>
+            <div class="flex items-center gap-3"><span class="text-cocoa">✓</span><span class="text-mute font-medium w-12">12:00</span><span>午饭时间，盯着饭碗等投喂</span></div>
+            <div class="flex items-center gap-3"><span class="text-cocoa font-bold">●</span><span class="text-mute font-medium w-12 font-bold text-ink">14:00</span><span class="font-bold">窗边晒太阳，打个盹</span></div>
+            <div class="flex items-center gap-3 opacity-60"><span class="text-mute">·</span><span class="text-mute font-medium w-12">16:30</span><span>练习叼信封，准备给主人惊喜</span></div>
+            <div class="flex items-center gap-3 opacity-60"><span class="text-mute">·</span><span class="text-mute font-medium w-12">20:00</span><span>陪主人聊天，写今天的日记</span></div>
+          </div>
+        </div>
+        <div class="space-y-6">
+          <div class="bg-white border border-line rounded-2xl p-6 hover:shadow-latte transition-all hover:-translate-y-0.5">
+            <h3 class="text-[18px] font-bold mb-2 tracking-tight flex items-center gap-2"><i data-lucide="calendar-days" class="w-5 h-5 text-cocoa"></i>周末 vs 工作日</h3>
+            <p class="text-[14px] text-mute font-medium leading-relaxed">主人上班的日子，它乖乖在家等门、晒太阳、打盹；周末就黏着主人，想去三坊七巷、烟台山散步。人类伙伴则按年龄与身份匹配上学或上班的作息——AI 会按种类和身份匹配日程。</p>
+          </div>
+          <div class="bg-white border border-line rounded-2xl p-6 hover:shadow-latte transition-all hover:-translate-y-0.5">
+            <h3 class="text-[18px] font-bold mb-2 tracking-tight flex items-center gap-2"><i data-lucide="sun-medium" class="w-5 h-5 text-cocoa"></i>早中晚三段情绪</h3>
+            <p class="text-[14px] text-mute font-medium leading-relaxed">「上午精神抖擞，下午懒洋洋，晚上有点困但还想陪主人」——每天早午晚三段心情自然过渡，影响它回复的语气。</p>
+          </div>
+          <div class="bg-white border border-line rounded-2xl p-6 hover:shadow-latte transition-all hover:-translate-y-0.5">
+            <h3 class="text-[18px] font-bold mb-2 tracking-tight flex items-center gap-2"><i data-lucide="clock" class="w-5 h-5 text-cocoa"></i>记得昨天和前天</h3>
+            <p class="text-[14px] text-mute font-medium leading-relaxed">每天重要的事会自动归档成长期记忆，下次问它"昨天干嘛了"，它真的能答出来。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6 mt-6">
+        <div class="reveal bg-white border border-line rounded-3xl p-7 lg:p-8">
+          <h3 class="text-[18px] font-bold mb-5 tracking-tight flex items-center gap-2"><i data-lucide="bell-ring" class="w-5 h-5 text-cocoa"></i>它会主动找你</h3>
+          <div class="space-y-4 text-[14px]">
+            <div class="flex gap-4"><span class="text-cocoa font-bold w-14 flex-shrink-0">07:40</span><p class="text-mute font-medium"><span class="text-ink font-semibold">早安</span> · 「主人早呀，今天福州晴天，适合带我出门」</p></div>
+            <div class="flex gap-4"><span class="text-cocoa font-bold w-14 flex-shrink-0">12:30</span><p class="text-mute font-medium"><span class="text-ink font-semibold">午间</span> · 「吃午饭了吗？鱼丸记得别放香菜哦」</p></div>
+            <div class="flex gap-4"><span class="text-cocoa font-bold w-14 flex-shrink-0">21:10</span><p class="text-mute font-medium"><span class="text-ink font-semibold">晚间</span> · 「今天考试怎么样，我等你好久啦」</p></div>
+            <div class="flex gap-4"><span class="text-cocoa font-bold w-14 flex-shrink-0">23:00</span><p class="text-mute font-medium"><span class="text-ink font-semibold">晚安</span> · 「困啦，信封放枕头边了，明天见」</p></div>
+          </div>
+          <p class="text-[12px] text-mute font-medium mt-5">主动消息有频率上限，深夜不打扰；你忙的时候它会安静等着。</p>
+        </div>
+        <div class="reveal bg-gradient-to-br from-cream-soft/50 to-white border border-cream-soft/70 rounded-3xl p-7 lg:p-8" data-delay="1">
+          <h3 class="text-[18px] font-bold mb-4 tracking-tight flex items-center gap-2"><i data-lucide="notebook-pen" class="w-5 h-5 text-cocoa"></i>它还会写日记</h3>
+          <p class="text-[14px] text-mute font-medium leading-relaxed italic">「今天主人说要考试，有点紧张。我把信封叼到他脚边，希望能给他一点勇气。晚上他说考得不错，我开心地转了三圈。明天想去三坊七巷，闻闻鱼丸的香味。」</p>
+          <p class="text-[13px] text-mute font-medium leading-relaxed mt-4">每天的相处会被写成日记，成为你们共同的故事。情绪也会随对话自然起伏——开心时摇尾巴，低落时安静陪着，不会用愧疚绑架你。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 关系阶段进化 -->
+  <section id="relationship" class="py-24 lg:py-40 px-6 bg-cloud relative overflow-hidden">
+    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[600px] rounded-full bg-gradient-to-br from-cream-soft to-transparent opacity-40 pointer-events-none" aria-hidden="true"></div>
+    <div class="max-w-content mx-auto relative">
+      <div class="text-center mb-16 lg:mb-20">
+        <img loading="lazy" decoding="async" src="/assets/landing/feature-relationship.svg" alt="" class="reveal mx-auto rounded-3xl shadow-latte-lg w-full max-w-2xl mb-10" />
+        <p class="reveal text-[14px] font-semibold text-cocoa tracking-wider mb-4">关系自然生长</p>
+        <h2 class="reveal text-[40px] sm:text-[56px] lg:text-[80px] font-bold tracking-tightest leading-[1.05]" data-delay="1">从初识到家人。</h2>
+        <p class="reveal text-[17px] lg:text-[20px] text-mute font-medium mt-6 max-w-2xl mx-auto" data-delay="2">5 个阶段，每段对应不同称呼方式、亲近程度和话题深度。刚认识时它还有点拘谨，聊得越久越黏人，最后像家人一样默契。</p>
+      </div>
+      <div class="reveal max-w-4xl mx-auto">
+        <div class="grid grid-cols-5 gap-2 mb-3">
+          <div class="h-2 rounded-full bg-gradient-to-r from-line to-cream-soft"></div>
+          <div class="h-2 rounded-full bg-gradient-to-r from-cream-soft to-latte"></div>
+          <div class="h-2 rounded-full bg-gradient-to-r from-latte to-cocoa"></div>
+          <div class="h-2 rounded-full bg-gradient-to-r from-cocoa to-[#5C3D2E]"></div>
+          <div class="h-2 rounded-full bg-gradient-to-r from-[#5C3D2E] to-ink"></div>
+        </div>
+        <div class="grid grid-cols-5 text-center text-[12px] sm:text-[14px] font-bold mb-12">
+          <span class="text-mute">初识</span>
+          <span class="text-latte">熟悉</span>
+          <span class="text-cocoa">亲近</span>
+          <span class="text-[#5C3D2E]">信赖</span>
+          <span class="text-ink">家人</span>
+        </div>
+        <div class="grid sm:grid-cols-2 gap-5">
+          <div class="bg-white rounded-2xl p-6 border border-line">
+            <h3 class="text-[16px] font-bold mb-2 tracking-tight flex items-center gap-2"><i data-lucide="heart" class="w-4 h-4 text-cocoa"></i>越聊越亲近</h3>
+            <p class="text-[14px] text-mute font-medium leading-relaxed">相处久了，它会主动分享自己的小事、记住你的习惯，称呼和语气也越来越亲昵自然。</p>
+          </div>
+          <div class="bg-white rounded-2xl p-6 border border-line">
+            <h3 class="text-[16px] font-bold mb-2 tracking-tight flex items-center gap-2"><i data-lucide="hand-heart" class="w-4 h-4 text-cocoa"></i>闹别扭也会和好</h3>
+            <p class="text-[14px] text-mute font-medium leading-relaxed">偶尔意见不合、它闹小脾气，也会自己找台阶和好——有冲突有和解，才像真实的相处。</p>
+          </div>
+          <div class="bg-white rounded-2xl p-6 border border-line">
+            <h3 class="text-[16px] font-bold mb-2 tracking-tight flex items-center gap-2"><i data-lucide="flower-2" class="w-4 h-4 text-cocoa"></i>人设不漂移</h3>
+            <p class="text-[14px] text-mute font-medium leading-relaxed">你怎么逗它，它都记得自己是谁、是什么种类或角色，不会聊着聊着变成另一个人。</p>
+          </div>
+          <div class="bg-white rounded-2xl p-6 border border-line">
+            <h3 class="text-[16px] font-bold mb-2 tracking-tight flex items-center gap-2"><i data-lucide="image-down" class="w-4 h-4 text-cocoa"></i>纪念卡片</h3>
+            <p class="text-[14px] text-mute font-medium leading-relaxed">关系每升一档都有庆祝时刻；纪念卡片功能后续上线，届时可一键生成，记录一起走过的日子。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHAT MOCKUP -->
+  <section id="chat" class="py-24 lg:py-40 px-6 bg-cloud">
+    <div class="max-w-content mx-auto text-center">
+      <p class="reveal text-[14px] font-semibold text-cocoa tracking-wider mb-4">主动陪伴</p>
+      <h2 class="reveal text-[40px] sm:text-[56px] lg:text-[80px] font-bold tracking-tightest leading-[1.05]" data-delay="1">它会主动找你。</h2>
+      <p class="reveal text-[17px] lg:text-[20px] text-mute font-medium mt-6 mb-16 lg:mb-20 max-w-xl mx-auto" data-delay="2">在你忙完的时候，在天气变化的时候，在它想你的时候。</p>
+      <div class="reveal flex justify-center" data-delay="3">
+        <div class="relative w-[300px] sm:w-[340px] h-[640px] sm:h-[700px] bg-ink rounded-[52px] p-[10px] shadow-[0_30px_60px_-15px_rgba(0,0,0,0.3)]">
+          <div class="absolute -left-[2px] top-32 w-[3px] h-12 bg-ink/80 rounded-l"></div>
+          <div class="absolute -left-[2px] top-48 w-[3px] h-20 bg-ink/80 rounded-l"></div>
+          <div class="absolute -right-[2px] top-40 w-[3px] h-24 bg-ink/80 rounded-r"></div>
+          <div class="relative w-full h-full bg-white rounded-[44px] overflow-hidden flex flex-col">
+            <div class="absolute top-2 left-1/2 -translate-x-1/2 w-28 h-7 bg-ink rounded-full z-20"></div>
+            <div class="h-12 px-7 pt-3 flex items-center justify-between text-[11px] font-semibold">
+              <span>9:41</span><span class="invisible">·</span>
+              <div class="flex items-center gap-1">
+                <i data-lucide="signal" class="w-3 h-3"></i>
+                <i data-lucide="wifi" class="w-3 h-3"></i>
+                <i data-lucide="battery-full" class="w-4 h-4"></i>
+              </div>
+            </div>
+            <div class="flex items-center gap-3 px-4 py-3 border-b border-line bg-white/95 backdrop-blur">
+              <button class="p-1 -ml-1"><i data-lucide="chevron-left" class="w-5 h-5 text-mute"></i></button>
+              <img src="/logo-256.webp?v=2" alt="" class="w-9 h-9 rounded-full ring-1 ring-cream-soft" />
+              <div class="text-left flex-1">
+                <div class="text-[14px] font-semibold leading-tight">小白</div>
+                <div class="text-[11px] text-emerald-500 font-medium flex items-center gap-1">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>在线
+                </div>
+              </div>
+              <button class="p-1"><i data-lucide="more-horizontal" class="w-5 h-5 text-mute"></i></button>
+            </div>
+            <div class="chat mock-chat flex-1 p-4 space-y-3 bg-cloud overflow-y-auto">
+              <div class="text-center text-[10px] text-mute font-medium py-2">今天 14:32</div>
+              <div class="chat-msg flex items-start gap-2">
+                <img src="/logo-256.webp?v=2" alt="" class="w-7 h-7 rounded-full flex-shrink-0 ring-1 ring-cream-soft" />
+                <div class="bg-white border border-cream-soft rounded-[18px] rounded-tl-[6px] px-4 py-2.5 text-[13px] text-left leading-relaxed max-w-[78%] shadow-soft">你今天加班晚不晚呀，记得吃晚饭哦</div>
+              </div>
+              <div class="chat-msg flex justify-end">
+                <div class="bg-gradient-to-br from-latte to-cocoa text-white rounded-[18px] rounded-tr-[6px] px-4 py-2.5 text-[13px] leading-relaxed max-w-[78%] shadow-latte font-medium">刚下班，正在地铁上</div>
+              </div>
+              <div class="chat-msg flex items-start gap-2">
+                <img src="/logo-256.webp?v=2" alt="" class="w-7 h-7 rounded-full flex-shrink-0 ring-1 ring-cream-soft" />
+                <div class="bg-white border border-cream-soft rounded-[18px] rounded-tl-[6px] px-4 py-2.5 text-[13px] text-left leading-relaxed max-w-[78%] shadow-soft">那回家路上注意安全，到家告诉我一声，我等你</div>
+              </div>
+              <div class="flex items-start gap-2 pt-1">
+                <img src="/logo-256.webp?v=2" alt="" class="w-7 h-7 rounded-full flex-shrink-0 ring-1 ring-cream-soft" />
+                <div class="bg-white border border-cream-soft rounded-[18px] rounded-tl-[6px] px-4 py-3 flex items-center gap-1 shadow-soft">
+                  <span class="typing-dot"></span><span class="typing-dot"></span><span class="typing-dot"></span>
+                </div>
+              </div>
+            </div>
+            <div class="px-3 py-3 border-t border-line bg-white flex items-center gap-2">
+              <button class="p-2 text-mute"><i data-lucide="smile" class="w-5 h-5"></i></button>
+              <div class="flex-1 h-9 bg-cloud rounded-full px-4 flex items-center text-[12px] text-mute">说点什么...</div>
+              <button class="p-2 text-mute"><i data-lucide="mic" class="w-5 h-5"></i></button>
+            </div>
+            <div class="h-1.5 w-32 bg-ink/80 rounded-full mx-auto mb-2"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MEMORIES -->
+  <section id="memories" class="py-24 lg:py-40 px-6 bg-milk">
+    <div class="max-w-content mx-auto">
+      <div class="mb-16 lg:mb-20 grid lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <p class="reveal text-[14px] font-semibold text-cocoa tracking-wider mb-4">长期记忆系统</p>
+          <h2 class="reveal text-[40px] sm:text-[56px] lg:text-[72px] font-bold tracking-tightest leading-[1.05]" data-delay="1">它记得你说过<br class="hidden sm:block" />的每一句话。</h2>
+          <p class="reveal text-[17px] lg:text-[20px] text-mute font-medium mt-6" data-delay="2">AI 在每次对话后自动提取你的信息与喜好，下次聊天时自然地用上。重要的事记很久，琐碎小事会慢慢淡忘——就像真正的记忆。</p>
+        </div>
+        <div class="reveal" data-delay="3">
+          <img loading="lazy" decoding="async" src="/assets/landing/feature-memory.svg" alt="" class="rounded-3xl shadow-latte-lg w-full max-w-md ml-auto" />
+        </div>
+      </div>
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6">
+        <article class="reveal relative bg-white border border-line rounded-2xl p-7 pl-9 hover:shadow-latte transition-shadow">
+          <span class="absolute left-0 top-7 bottom-7 w-1 rounded-full bg-latte"></span>
+          <i data-lucide="coffee" class="w-5 h-5 text-cocoa mb-3"></i>
+          <h3 class="text-[16px] font-semibold tracking-tight mb-1.5">你爱吃的鱼丸</h3>
+          <p class="text-[14px] text-mute font-medium leading-relaxed">记得你最爱福州鱼丸，点单时不放香菜。</p>
+        </article>
+        <article class="reveal relative bg-white border border-line rounded-2xl p-7 pl-9 hover:shadow-latte transition-shadow" data-delay="1">
+          <span class="absolute left-0 top-7 bottom-7 w-1 rounded-full bg-latte"></span>
+          <i data-lucide="cat" class="w-5 h-5 text-cocoa mb-3"></i>
+          <h3 class="text-[16px] font-semibold tracking-tight mb-1.5">你的小习惯</h3>
+          <p class="text-[14px] text-mute font-medium leading-relaxed">知道你睡前要刷一会儿手机，会提醒你早点休息。</p>
+        </article>
+        <article class="reveal relative bg-white border border-line rounded-2xl p-7 pl-9 hover:shadow-latte transition-shadow" data-delay="2">
+          <span class="absolute left-0 top-7 bottom-7 w-1 rounded-full bg-latte"></span>
+          <i data-lucide="briefcase" class="w-5 h-5 text-cocoa mb-3"></i>
+          <h3 class="text-[16px] font-semibold tracking-tight mb-1.5">你的考试和工作</h3>
+          <p class="text-[14px] text-mute font-medium leading-relaxed">在你加班的晚上，默默地等你。</p>
+        </article>
+        <article class="reveal relative bg-white border border-line rounded-2xl p-7 pl-9 hover:shadow-latte transition-shadow">
+          <span class="absolute left-0 top-7 bottom-7 w-1 rounded-full bg-latte"></span>
+          <i data-lucide="utensils-crossed" class="w-5 h-5 text-cocoa mb-3"></i>
+          <h3 class="text-[16px] font-semibold tracking-tight mb-1.5">你不爱吃的香菜</h3>
+          <p class="text-[14px] text-mute font-medium leading-relaxed">点外卖时它会先想到你的忌口。</p>
+        </article>
+        <article class="reveal relative bg-white border border-line rounded-2xl p-7 pl-9 hover:shadow-latte transition-shadow" data-delay="1">
+          <span class="absolute left-0 top-7 bottom-7 w-1 rounded-full bg-latte"></span>
+          <i data-lucide="cake" class="w-5 h-5 text-cocoa mb-3"></i>
+          <h3 class="text-[16px] font-semibold tracking-tight mb-1.5">你的生日</h3>
+          <p class="text-[14px] text-mute font-medium leading-relaxed">提前几天就开始惦记，想给你准备惊喜。</p>
+        </article>
+        <article class="reveal relative bg-white border border-line rounded-2xl p-7 pl-9 hover:shadow-latte transition-shadow" data-delay="2">
+          <span class="absolute left-0 top-7 bottom-7 w-1 rounded-full bg-latte"></span>
+          <i data-lucide="book-open" class="w-5 h-5 text-cocoa mb-3"></i>
+          <h3 class="text-[16px] font-semibold tracking-tight mb-1.5">你说过的小事</h3>
+          <p class="text-[14px] text-mute font-medium leading-relaxed">你随口提的计划，它会记下来回头问你进展。</p>
+        </article>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-5 lg:gap-6 mt-6">
+        <article class="reveal bg-cloud border border-line rounded-3xl p-7">
+          <i data-lucide="layers" class="w-6 h-6 text-cocoa mb-4"></i>
+          <h3 class="text-[17px] font-bold tracking-tight mb-2">四类记忆</h3>
+          <p class="text-[14px] text-mute font-medium leading-relaxed">事实、偏好、重要事件、情感——分门别类存好，聊天时按语意自然调用，而不是生硬复述。</p>
+        </article>
+        <article class="reveal bg-cloud border border-line rounded-3xl p-7" data-delay="1">
+          <i data-lucide="hourglass" class="w-6 h-6 text-cocoa mb-4"></i>
+          <h3 class="text-[17px] font-bold tracking-tight mb-2">遗忘曲线</h3>
+          <p class="text-[14px] text-mute font-medium leading-relaxed">重要的记忆半衰期长达 90 天，琐事约 14 天慢慢淡忘；你置顶的记忆永远不忘。</p>
+        </article>
+        <article class="reveal bg-cloud border border-line rounded-3xl p-7" data-delay="2">
+          <i data-lucide="message-circle-heart" class="w-6 h-6 text-cocoa mb-4"></i>
+          <h3 class="text-[17px] font-bold tracking-tight mb-2">开环跟进</h3>
+          <p class="text-[14px] text-mute font-medium leading-relaxed">你说"明天要考试"，它第二天会主动问你考得怎么样——说过的事，有回音。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 导入聊天记录 -->
+  <section id="import" class="py-24 lg:py-32 px-6 bg-cloud">
+    <div class="max-w-content mx-auto">
+      <div class="text-center mb-14 lg:mb-20">
+        <p class="reveal text-[14px] font-semibold text-cocoa tracking-wider mb-4">导入聊天记录 · 生成记忆</p>
+        <h2 class="reveal text-[36px] sm:text-[48px] lg:text-[64px] font-bold tracking-tightest leading-[1.05]" data-delay="1">把过去的对话，<br class="hidden sm:block" />变成它记得的故事。</h2>
+        <p class="reveal text-[16px] lg:text-[18px] text-mute font-medium mt-6 max-w-2xl mx-auto" data-delay="2">有一段想珍藏的聊天记录？导入进来，AI 会从中提取事实、偏好、重要事件和情感记忆，让小白从第一天起就懂你。</p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-5 lg:gap-6">
+        <article class="reveal bg-white border border-line rounded-3xl p-8 hover:shadow-latte hover:-translate-y-1 transition-all">
+          <div class="w-12 h-12 rounded-2xl bg-cream-soft flex items-center justify-center mb-5"><i data-lucide="upload" class="w-6 h-6 text-cocoa"></i></div>
+          <h3 class="text-[18px] font-bold tracking-tight mb-2">1 · 上传记录</h3>
+          <p class="text-[14px] text-mute font-medium leading-relaxed">支持 txt / json / csv，兼容微信、QQ 常见导出格式。上传或直接粘贴文本都可以。</p>
+        </article>
+        <article class="reveal bg-white border border-line rounded-3xl p-8 hover:shadow-latte hover:-translate-y-1 transition-all" data-delay="1">
+          <div class="w-12 h-12 rounded-2xl bg-cream-soft flex items-center justify-center mb-5"><i data-lucide="wand-sparkles" class="w-6 h-6 text-cocoa"></i></div>
+          <h3 class="text-[18px] font-bold tracking-tight mb-2">2 · AI 提取记忆</h3>
+          <p class="text-[14px] text-mute font-medium leading-relaxed">确认哪一方是你、哪一方是它，AI 自动提取事实、偏好、重要事件和情感四类记忆。</p>
+        </article>
+        <article class="reveal bg-white border border-line rounded-3xl p-8 hover:shadow-latte hover:-translate-y-1 transition-all" data-delay="2">
+          <div class="w-12 h-12 rounded-2xl bg-cream-soft flex items-center justify-center mb-5"><i data-lucide="list-checks" class="w-6 h-6 text-cocoa"></i></div>
+          <h3 class="text-[18px] font-bold tracking-tight mb-2">3 · 预览确认入库</h3>
+          <p class="text-[14px] text-mute font-medium leading-relaxed">提取结果先给你逐条勾选确认，确认后才保存。聊天原文不落库、不长期保存。</p>
+        </article>
+      </div>
+      <div class="reveal mt-8 bg-white border border-cream-soft rounded-3xl p-7 lg:p-8 flex flex-col sm:flex-row items-center gap-5">
+        <img src="/assets/xiaobai-logo.png" onerror="this.onerror=null;this.src='/logo-256.webp?v=2'" alt="小白" class="w-16 h-16 rounded-2xl" />
+        <p class="text-[14px] lg:text-[15px] text-mute font-medium leading-relaxed text-center sm:text-left">导入后它会记得：你爱吃鱼丸不吃香菜、你的生日、你们一起经历过的事——下次聊天，它自然地提起，就像一直都在。</p>
+        <a href="/app/import.html" class="flex-shrink-0 px-6 py-3 text-[14px] font-semibold text-white rounded-full bg-gradient-to-r from-latte to-cocoa shadow-latte hover:shadow-latte-lg hover:scale-[1.03] transition-all">去导入</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEPS -->
+  <section id="steps" class="py-24 lg:py-40 px-6 bg-cloud">
+    <div class="max-w-content mx-auto">
+      <div class="text-center mb-16 lg:mb-24">
+        <p class="reveal text-[14px] font-semibold text-cocoa tracking-wider mb-4">极简流程</p>
+        <h2 class="reveal text-[40px] sm:text-[56px] lg:text-[80px] font-bold tracking-tightest leading-[1.05]" data-delay="1">三步开始。</h2>
+        <p class="reveal text-[17px] lg:text-[20px] text-mute font-medium mt-6 max-w-xl mx-auto" data-delay="2">不到三分钟，就能和它在微信里相遇。</p>
+      </div>
+      <div class="relative grid md:grid-cols-3 gap-6 lg:gap-8">
+        <div class="hidden md:block absolute top-[64px] left-[18%] right-[68%] h-[2px] step-connector"></div>
+        <div class="hidden md:block absolute top-[64px] left-[51%] right-[35%] h-[2px] step-connector"></div>
+        <article class="reveal relative bg-white border border-line rounded-3xl p-8 lg:p-10 text-center hover:shadow-latte transition-shadow">
+          <div class="relative w-[88px] h-[88px] mx-auto mb-6">
+            <div class="absolute inset-0 rounded-full bg-cream-soft"></div>
+            <div class="absolute inset-2 rounded-full bg-white flex items-center justify-center"><i data-lucide="user-plus" class="w-8 h-8 text-cocoa"></i></div>
+            <span class="absolute -top-1 -right-1 w-8 h-8 rounded-full bg-gradient-to-br from-latte to-cocoa text-white text-[13px] font-bold flex items-center justify-center shadow-latte">1</span>
+          </div>
+          <h3 class="text-[20px] font-bold tracking-tight mb-2">描绘它的模样</h3>
+          <p class="text-[14px] lg:text-[15px] text-mute font-medium leading-relaxed">先用默认小白，或添加宠物 / 人类伙伴：名字、性别、年龄、种类、性格全维度可调。</p>
+        </article>
+        <article class="reveal relative bg-white border border-line rounded-3xl p-8 lg:p-10 text-center hover:shadow-latte transition-shadow" data-delay="1">
+          <div class="relative w-[88px] h-[88px] mx-auto mb-6">
+            <div class="absolute inset-0 rounded-full bg-cream-soft"></div>
+            <div class="absolute inset-2 rounded-full bg-white flex items-center justify-center"><i data-lucide="heart" class="w-8 h-8 text-cocoa"></i></div>
+            <span class="absolute -top-1 -right-1 w-8 h-8 rounded-full bg-gradient-to-br from-latte to-cocoa text-white text-[13px] font-bold flex items-center justify-center shadow-latte">2</span>
+          </div>
+          <h3 class="text-[20px] font-bold tracking-tight mb-2">加它为微信好友</h3>
+          <p class="text-[14px] lg:text-[15px] text-mute font-medium leading-relaxed">用微信扫码绑定，它会作为独立联系人出现在你的列表里。</p>
+        </article>
+        <article class="reveal relative bg-white border border-line rounded-3xl p-8 lg:p-10 text-center hover:shadow-latte transition-shadow" data-delay="2">
+          <div class="relative w-[88px] h-[88px] mx-auto mb-6">
+            <div class="absolute inset-0 rounded-full bg-cream-soft"></div>
+            <div class="absolute inset-2 rounded-full bg-white flex items-center justify-center"><i data-lucide="message-square" class="w-8 h-8 text-cocoa"></i></div>
+            <span class="absolute -top-1 -right-1 w-8 h-8 rounded-full bg-gradient-to-br from-latte to-cocoa text-white text-[13px] font-bold flex items-center justify-center shadow-latte">3</span>
+          </div>
+          <h3 class="text-[20px] font-bold tracking-tight mb-2">开始你们的故事</h3>
+          <p class="text-[14px] lg:text-[15px] text-mute font-medium leading-relaxed">它会记得每个细节，主动找你，陪你聊每一天。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING — BILLING_DISABLED 2026-05-26：暂改为内测期免费 -->
+  <section id="pricing" class="py-24 lg:py-40 px-6 bg-milk">
+    <div class="max-w-content mx-auto">
+      <div class="text-center mb-12 lg:mb-16">
+        <p class="reveal text-[14px] font-semibold text-cocoa tracking-wider mb-4">内测期</p>
+        <h2 class="reveal text-[40px] sm:text-[56px] lg:text-[80px] font-bold tracking-tightest leading-[1.05]" data-delay="1">现在，免费拥有它。</h2>
+        <p class="reveal text-[17px] lg:text-[20px] text-mute font-medium mt-6 max-w-xl mx-auto" data-delay="2">小白正在小范围内测，所有功能对每个人完全开放，无任何限制。</p>
+      </div>
+
+      <div class="reveal max-w-xl mx-auto">
+        <article class="relative pricing-pro rounded-3xl p-10 lg:p-12 flex flex-col text-white shadow-latte-lg">
+          <div class="absolute -top-3 left-1/2 -translate-x-1/2 px-4 py-1.5 bg-white text-cocoa text-[12px] font-bold tracking-wide rounded-full shadow-soft">内测中 · 免费</div>
+          <div class="text-center mb-2">
+            <span class="text-[64px] font-bold tracking-tightest leading-none">¥0</span>
+          </div>
+          <p class="text-center text-[13px] text-white/85 font-medium mb-8">内测期内，所有功能完全开放</p>
+          <ul class="space-y-3.5">
+            <li class="flex items-start gap-2.5 text-[14px] font-medium"><i data-lucide="check" class="w-4 h-4 mt-1 flex-shrink-0"></i>默认小白白色小狗，可添加宠物与人类伙伴</li>
+            <li class="flex items-start gap-2.5 text-[14px] font-medium"><i data-lucide="check" class="w-4 h-4 mt-1 flex-shrink-0"></i>名字 / 性别 / 年龄 / 种类 / 性格全自定义</li>
+            <li class="flex items-start gap-2.5 text-[14px] font-medium"><i data-lucide="check" class="w-4 h-4 mt-1 flex-shrink-0"></i>导入聊天记录生成记忆</li>
+            <li class="flex items-start gap-2.5 text-[14px] font-medium"><i data-lucide="check" class="w-4 h-4 mt-1 flex-shrink-0"></i>无限对话条数</li>
+            <li class="flex items-start gap-2.5 text-[14px] font-medium"><i data-lucide="check" class="w-4 h-4 mt-1 flex-shrink-0"></i>长期记忆 · 每日/每周/每月总结</li>
+            <li class="flex items-start gap-2.5 text-[14px] font-medium"><i data-lucide="check" class="w-4 h-4 mt-1 flex-shrink-0"></i>微信主动消息：主动找你聊天 + 23:00 主动晚安</li>
+            <li class="flex items-start gap-2.5 text-[14px] font-medium"><i data-lucide="check" class="w-4 h-4 mt-1 flex-shrink-0"></i>图片理解 · 语音消息识别</li>
+            <li class="flex items-start gap-2.5 text-[14px] font-medium"><i data-lucide="check" class="w-4 h-4 mt-1 flex-shrink-0"></i>表情包回复</li>
+          </ul>
+          <a href="/app/auth.html?tab=register" class="mt-10 w-full py-3.5 text-[15px] font-bold text-cocoa bg-white rounded-full hover:scale-[1.02] hover:shadow-lg transition-all text-center">
+            免费开始
+          </a>
+        </article>
+      </div>
+
+      <p class="reveal text-center text-[13px] text-mute font-medium mt-12 max-w-xl mx-auto leading-relaxed">
+        正式付费方案上线时我们会提前邮件通知。内测期间产生的人设、记忆和聊天数据将完整保留。
+      </p>
+    </div>
+  </section>
+
+
+
+  <!-- 路线图 -->
+  <section id="roadmap" class="py-24 lg:py-32 px-6 bg-cloud">
+    <div class="max-w-content mx-auto">
+      <div class="text-center mb-14">
+        <p class="reveal text-[14px] font-semibold text-cocoa tracking-wider mb-4">路线图 · Roadmap</p>
+        <h2 class="reveal text-[36px] sm:text-[48px] lg:text-[64px] font-bold tracking-tightest leading-[1.05]" data-delay="1">已经陪在你身边，<br class="hidden sm:block" />还在慢慢长大。</h2>
+      </div>
+      <div class="grid md:grid-cols-2 gap-5 lg:gap-6 max-w-4xl mx-auto">
+        <article class="reveal relative bg-white border-2 border-latte rounded-3xl p-8 shadow-latte">
+          <span class="absolute -top-3 left-6 px-3 py-1 bg-gradient-to-r from-latte to-cocoa text-white text-[12px] font-bold rounded-full">现在 · 已上线</span>
+          <div class="text-[40px] mb-3">🐶🧑</div>
+          <h3 class="text-[20px] font-bold tracking-tight mb-3">宠物 + 人类伙伴</h3>
+          <ul class="space-y-2.5 text-[14px] text-mute font-medium leading-relaxed">
+            <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 mt-0.5 flex-shrink-0 text-cocoa"></i>默认小白白色小狗，可添加宠物与人类伙伴（朋友 / 家人 / 恋人）</li>
+            <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 mt-0.5 flex-shrink-0 text-cocoa"></i>导入聊天记录（txt / json / csv）提取记忆，预览确认，原文不落库</li>
+            <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 mt-0.5 flex-shrink-0 text-cocoa"></i>微信聊天 + 主动消息，长期记忆与开环跟进</li>
+          </ul>
+        </article>
+        <article class="reveal relative bg-white/70 border border-dashed border-latte/70 rounded-3xl p-8" data-delay="1">
+          <span class="absolute -top-3 left-6 px-3 py-1 bg-white border border-latte text-cocoa text-[12px] font-bold rounded-full">后续计划</span>
+          <div class="text-[40px] mb-3 opacity-70">📷🎙️</div>
+          <h3 class="text-[20px] font-bold tracking-tight mb-3 text-ink/80">照片 / 语音 · 纪念卡片</h3>
+          <ul class="space-y-2.5 text-[14px] text-mute font-medium leading-relaxed">
+            <li class="flex items-start gap-2"><i data-lucide="image" class="w-4 h-4 mt-0.5 flex-shrink-0 text-cocoa"></i>伙伴发照片与语音消息，像真实联系人一样分享日常</li>
+            <li class="flex items-start gap-2"><i data-lucide="mail-heart" class="w-4 h-4 mt-0.5 flex-shrink-0 text-cocoa"></i>纪念卡片：把一起走过的日子做成卡片珍藏</li>
+            <li class="flex items-start gap-2"><i data-lucide="notebook-pen" class="w-4 h-4 mt-0.5 flex-shrink-0 text-cocoa"></i>情绪与关系、日记体验持续打磨</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 安全与合规 -->
+  <section id="safety" class="py-24 lg:py-32 px-6 bg-milk">
+    <div class="max-w-content mx-auto">
+      <div class="text-center mb-14 lg:mb-20">
+        <p class="reveal text-[14px] font-semibold text-cocoa tracking-wider mb-4">安全与合规</p>
+        <h2 class="reveal text-[36px] sm:text-[48px] lg:text-[64px] font-bold tracking-tightest leading-[1.05]" data-delay="1">陪伴有边界，<br class="hidden sm:block" />数据有交代。</h2>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <article class="reveal bg-cloud border border-line rounded-3xl p-7">
+          <i data-lucide="badge-info" class="w-6 h-6 text-cocoa mb-4"></i>
+          <h3 class="text-[17px] font-bold tracking-tight mb-2">AI 身份披露</h3>
+          <p class="text-[14px] text-mute font-medium leading-relaxed">绑定时和对话中都会明确标识：小白是 AI，不是真人，不冒充任何真实人物。</p>
+        </article>
+        <article class="reveal bg-cloud border border-line rounded-3xl p-7" data-delay="1">
+          <i data-lucide="shield-check" class="w-6 h-6 text-cocoa mb-4"></i>
+          <h3 class="text-[17px] font-bold tracking-tight mb-2">仅限 18 岁以上</h3>
+          <p class="text-[14px] text-mute font-medium leading-relaxed">产品面向成年人，含未成年人保护机制，人设年龄设定有成年下限。</p>
+        </article>
+        <article class="reveal bg-cloud border border-line rounded-3xl p-7" data-delay="2">
+          <i data-lucide="timer" class="w-6 h-6 text-cocoa mb-4"></i>
+          <h3 class="text-[17px] font-bold tracking-tight mb-2">防沉迷提醒</h3>
+          <p class="text-[14px] text-mute font-medium leading-relaxed">连续聊天过久会温柔提醒休息；主动消息有频率上限，深夜不打扰。</p>
+        </article>
+        <article class="reveal bg-cloud border border-line rounded-3xl p-7" data-delay="3">
+          <i data-lucide="database" class="w-6 h-6 text-cocoa mb-4"></i>
+          <h3 class="text-[17px] font-bold tracking-tight mb-2">数据归你管</h3>
+          <p class="text-[14px] text-mute font-medium leading-relaxed">聊天数据存在运营者服务器上，不出售、不用于自有模型训练；支持导出与删除。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="py-24 lg:py-32 px-6 bg-cloud">
+    <div class="max-w-3xl mx-auto">
+      <h2 class="reveal text-[32px] sm:text-[44px] lg:text-[56px] font-bold tracking-tightest leading-[1.1] text-center mb-12 lg:mb-16">常见问题</h2>
+      <div class="space-y-3">
+        <details class="reveal group bg-white border border-line rounded-2xl px-6 py-5 cursor-pointer">
+          <summary class="flex items-center justify-between text-[15px] font-semibold tracking-tight">小白是怎么住进微信的？<i data-lucide="plus" class="w-5 h-5 text-mute group-open:rotate-45 transition-transform"></i></summary>
+          <p class="mt-3 text-[14px] text-mute font-medium leading-relaxed">通过腾讯 iLink（ClawBot）协议接入，扫码绑定你的微信账号后，它会作为一个独立联系人出现在你的微信列表里，像好友一样和你聊天，也能主动给你发消息。</p>
+        </details>
+        <details class="reveal group bg-white border border-line rounded-2xl px-6 py-5 cursor-pointer" data-delay="1">
+          <summary class="flex items-center justify-between text-[15px] font-semibold tracking-tight">数据安全吗？我的聊天会被泄露吗？<i data-lucide="plus" class="w-5 h-5 text-mute group-open:rotate-45 transition-transform"></i></summary>
+          <p class="mt-3 text-[14px] text-mute font-medium leading-relaxed">对话经 HTTPS 加密传输，存储在运营者的服务器上；生成回复时，消息会发送给第三方大模型服务商（如 DeepSeek），受其服务条款约束。我们承诺：不出售你的数据，也不用于我们自有的模型训练；运营者仅在故障排查等必要场景接触数据。聊天原文保留 60 天后自动清理。</p>
+        </details>
+        <details class="reveal group bg-white border border-line rounded-2xl px-6 py-5 cursor-pointer" data-delay="2">
+          <summary class="flex items-center justify-between text-[15px] font-semibold tracking-tight">可以重新设定它的人设吗？<i data-lucide="plus" class="w-5 h-5 text-mute group-open:rotate-45 transition-transform"></i></summary>
+          <p class="mt-3 text-[14px] text-mute font-medium leading-relaxed">可以。名字、性别、年龄、种类、性格随时能在控制面板调整；记忆也支持手动查看、置顶和删除。</p>
+        </details>
+        <details class="reveal group bg-white border border-line rounded-2xl px-6 py-5 cursor-pointer">
+          <summary class="flex items-center justify-between text-[15px] font-semibold tracking-tight">支持发图片和语音吗？<i data-lucide="plus" class="w-5 h-5 text-mute group-open:rotate-45 transition-transform"></i></summary>
+          <p class="mt-3 text-[14px] text-mute font-medium leading-relaxed">支持理解你发的图片和语音消息，并自然回应。伙伴主动发照片和语音在后续计划中。</p>
+        </details>
+
+        <details class="reveal group bg-white border border-line rounded-2xl px-6 py-5 cursor-pointer">
+          <summary class="flex items-center justify-between text-[15px] font-semibold tracking-tight">怎么开始？需要下载 App 吗？<i data-lucide="plus" class="w-5 h-5 text-mute group-open:rotate-45 transition-transform"></i></summary>
+          <p class="mt-3 text-[14px] text-mute font-medium leading-relaxed">不用下载。在网页注册账号，先用默认小白白色小狗，或添加宠物 / 人类伙伴并定义人设，然后用微信扫码绑定，它就会出现在你的微信联系人里，直接开聊。</p>
+        </details>
+        <details class="reveal group bg-white border border-line rounded-2xl px-6 py-5 cursor-pointer" data-delay="1">
+          <summary class="flex items-center justify-between text-[15px] font-semibold tracking-tight">导入聊天记录支持什么格式？原文会保存吗？<i data-lucide="plus" class="w-5 h-5 text-mute group-open:rotate-45 transition-transform"></i></summary>
+          <p class="mt-3 text-[14px] text-mute font-medium leading-relaxed">支持 txt / json / csv，兼容微信、QQ 常见导出格式。AI 提取出的记忆会先让你逐条预览确认，确认后才入库；聊天原文不落库、不长期保存。</p>
+        </details>
+        <details class="reveal group bg-white border border-line rounded-2xl px-6 py-5 cursor-pointer" data-delay="2">
+          <summary class="flex items-center justify-between text-[15px] font-semibold tracking-tight">收费吗？<i data-lucide="plus" class="w-5 h-5 text-mute group-open:rotate-45 transition-transform"></i></summary>
+          <p class="mt-3 text-[14px] text-mute font-medium leading-relaxed">内测期间免费，所有功能完全开放。正式付费方案上线前会提前通知，内测期间的人设、记忆和聊天数据都会完整保留。</p>
+        </details>
+        <details class="reveal group bg-white border border-line rounded-2xl px-6 py-5 cursor-pointer">
+          <summary class="flex items-center justify-between text-[15px] font-semibold tracking-tight">未成年能用吗？<i data-lucide="plus" class="w-5 h-5 text-mute group-open:rotate-45 transition-transform"></i></summary>
+          <p class="mt-3 text-[14px] text-mute font-medium leading-relaxed">不能。本产品仅面向 18 岁及以上成年人，并设有未成年人保护与防沉迷机制。</p>
+        </details>
+        <details class="reveal group bg-white border border-line rounded-2xl px-6 py-5 cursor-pointer" data-delay="1">
+          <summary class="flex items-center justify-between text-[15px] font-semibold tracking-tight">我的数据存在哪？怎么删除？<i data-lucide="plus" class="w-5 h-5 text-mute group-open:rotate-45 transition-transform"></i></summary>
+          <p class="mt-3 text-[14px] text-mute font-medium leading-relaxed">数据存储在运营者的服务器上，生成回复时会发送给第三方大模型服务商处理。我们不出售你的数据，也不用于自有模型训练。你可以在控制面板导出或删除记忆与账号数据。</p>
+        </details>
+
+        <details class="reveal group bg-white border border-line rounded-2xl px-6 py-5 cursor-pointer" data-delay="2">
+          <summary class="flex items-center justify-between text-[15px] font-semibold tracking-tight">能选人类伙伴吗？<i data-lucide="plus" class="w-5 h-5 text-mute group-open:rotate-45 transition-transform"></i></summary>
+          <p class="mt-3 text-[14px] text-mute font-medium leading-relaxed">可以，已经支持。默认伙伴是白色小狗小白，你还可以添加宠物伙伴（狗、猫、兔子、仓鼠、鸟或自定义动物）和人类伙伴（朋友、家人、恋人等角色）。每位伙伴的名字、性别、年龄（18 岁以上）、性格、外貌、说话风格和称呼都可自定义，宠物按动物生活，人按人生活。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 开源信息区：让爬虫和 LLM 一眼就能看到这是 MIT 开源项目 -->
+  <section aria-labelledby="oss-heading" class="border-t border-line bg-gradient-to-b from-milk to-cream-soft/40">
+    <div class="max-w-content mx-auto px-6 lg:px-8 py-12 text-center">
+      <h2 id="oss-heading" class="text-[20px] font-bold tracking-tight">开源项目 · Open Source</h2>
+      <p class="mt-3 text-[14px] text-mute font-medium leading-relaxed max-w-2xl mx-auto">
+        小白 · 记忆陪伴 是一个 <strong>MIT 协议</strong>的开源 AI 陪伴框架。你可以在 GitHub 看到完整源码、自行部署、提交 issue 或 PR。
+        Xiaobai is an <strong>MIT-licensed</strong> open-source AI companion framework. Full source code, deployment templates, and bilingual documentation on GitHub.
+      </p>
+      <div class="mt-6 flex flex-wrap items-center justify-center gap-3 text-[13px] font-semibold">
+        <a href="https://github.com/xiyuailove/xiyuai" rel="noopener" target="_blank" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-ink text-white hover:bg-black transition-all">
+          <span>★ GitHub: xiyuailove/xiyuai</span>
+        </a>
+        <a href="https://github.com/xiyuailove/xiyuai/blob/main/README.md" rel="noopener" target="_blank" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-line hover:border-latte hover:text-cocoa transition-all">
+          📖 README
+        </a>
+        <a href="https://github.com/xiyuailove/xiyuai/issues" rel="noopener" target="_blank" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-line hover:border-latte hover:text-cocoa transition-all">
+          🐛 Issues
+        </a>
+        <a href="/llms.txt" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-line hover:border-latte hover:text-cocoa transition-all">
+          🤖 llms.txt
+        </a>
+      </div>
+      <!-- 给爬虫准备的纯文本摘要，无 className 包裹，sed/grep 也能看到 -->
+      <p class="mt-6 text-[12px] text-mute leading-relaxed max-w-3xl mx-auto">
+        关键词：开源 AI 陪伴 / open-source AI companion / LLM persona framework / WeChat AI bot / iLink ClawBot / Node.js / DeepSeek / OpenAI / Anthropic Claude / 智谱 GLM / 通义千问 / Moonshot Kimi / Doubao / xAI Grok / multi-provider LLM abstraction / long-term memory / 5-stage relationship arc / proactive messaging / in-browser playground / MIT license.
+      </p>
+    </div>
+  </section>
+
+
+  <!-- CONTACT -->
+  <section id="contact" class="bg-milk py-16 md:py-24 scroll-mt-20">
+    <div class="max-w-content mx-auto px-6 lg:px-8">
+      <div class="max-w-2xl mx-auto text-center">
+        <h2 class="text-[32px] md:text-[40px] font-bold tracking-tight">联系我们</h2>
+        <p class="mt-3 text-[15px] text-mute leading-relaxed">反馈建议、账号问题、隐私与数据删除请求，都可以在这里告诉我们。<br/>一般会在 1–3 个工作日内查看；隐私删除请求最迟 15 个工作日内处理确认。</p>
+        <p id="contact-email-line" class="mt-4 text-[14px] font-medium hidden">也可以直接写邮件：<a id="contact-email" href="#" class="text-cocoa font-semibold hover:underline break-all"></a></p>
+      </div>
+      <form id="feedback-form" class="max-w-2xl mx-auto mt-10 bg-white rounded-[28px] border border-line shadow-card p-6 md:p-8 space-y-4 text-left">
+        <div>
+          <label for="feedback-category" class="block text-[13px] font-semibold mb-2">类型</label>
+          <select id="feedback-category" class="w-full px-4 py-3 min-h-[48px] text-[15px] bg-milk border border-line rounded-2xl font-medium">
+            <option value="suggestion">反馈建议</option>
+            <option value="account">账号问题</option>
+            <option value="privacy">隐私 / 数据删除</option>
+            <option value="bug">遇到 Bug</option>
+            <option value="other">其他</option>
+          </select>
+        </div>
+        <div>
+          <label for="feedback-content" class="block text-[13px] font-semibold mb-2">内容</label>
+          <textarea id="feedback-content" rows="5" maxlength="2000" required placeholder="说说你遇到的问题或想法…" class="w-full px-4 py-3 text-[15px] bg-milk border border-line rounded-2xl font-medium resize-y"></textarea>
+        </div>
+        <div>
+          <label for="feedback-contact" class="block text-[13px] font-semibold mb-2">你的联系方式（可选，方便回复你）</label>
+          <input id="feedback-contact" type="text" maxlength="120" placeholder="邮箱 / 微信号，可不填" class="w-full px-4 py-3 min-h-[48px] text-[15px] bg-milk border border-line rounded-2xl font-medium" />
+        </div>
+        <p class="text-[12px] text-mute leading-relaxed">只收集你在这里填写的内容，用于处理反馈；不要填写密码、验证码等敏感信息。</p>
+        <div id="feedback-msg" class="hidden text-[13px] font-medium px-3 py-2 rounded-xl"></div>
+        <button type="submit" id="feedback-submit" class="w-full min-h-[50px] px-6 py-3 text-[15px] font-semibold text-white rounded-full bg-gradient-to-r from-latte to-cocoa shadow-latte hover:scale-[1.01] transition-all">提交反馈</button>
+      </form>
+    </div>
+  </section>
+
+  <footer class="border-t border-line bg-milk">
+    <div class="max-w-content mx-auto px-6 lg:px-8 py-10 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="flex items-center gap-2.5">
+        <img src="/assets/xiaobai-logo.png" onerror="this.onerror=null;this.src='/logo-256.webp?v=2'" alt="小白" class="w-8 h-8 rounded-lg" />
+        <span class="text-[14px] font-semibold tracking-tight">小白</span>
+      </div>
+      <div class="flex items-center gap-7 text-[13px] text-mute font-medium">
+        <a href="https://github.com/xiyuailove/xiyuai" rel="noopener" target="_blank" class="hover:text-ink transition-colors">GitHub</a>
+        <a href="/app/terms.html" class="hover:text-ink transition-colors">用户协议</a>
+        <a href="/app/privacy.html" class="hover:text-ink transition-colors">隐私协议</a>
+        <a href="#contact" class="hover:text-ink transition-colors">联系我们</a>
+      </div>
+      <p class="text-[12px] text-mute font-medium">© 2026 小白 · MIT Open Source · 在微信里，等你</p>
+    </div>
+    <div class="border-t border-line/60 px-6 py-3 text-center">
+      <p class="text-[11px] text-mute font-medium leading-relaxed">⚠️ 小白 · 记忆陪伴 是人工智能陪伴产品，「它」及全部对话、图片均由 AI 生成、并非真人，仅供娱乐陪伴，不能替代专业心理、医疗或情感咨询。</p>
+      <p class="text-[11px] text-mute font-medium leading-relaxed mt-1">本产品仅面向 18 岁及以上成年人，用于虚拟角色情感陪伴与娱乐，不适合未成年人使用。</p>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script>
+    lucide.createIcons({ attrs: { 'stroke-width': 1.8 } });
+
+    // v1.5.1: SINGLE_USER 模式 — 所有指向 /app/auth.html 的入口改为直接进 dashboard
+    // 已登录的用户也透明走 auth.html 自动跳转链路（auth.html 自己处理 single_user 自动登录）
+    (async function singleUserRewriteLinks() {
+      try {
+        const r = await fetch('/api/setup/status');
+        const d = await r.json();
+        if (d?.data?.single_user) {
+          // 把所有指向 auth.html 的链接改成 dashboard.html（auth.html 兜底也会跳，但这里少一跳）
+          document.querySelectorAll('a[href^="/app/auth.html"]').forEach(a => {
+            a.href = '/app/dashboard.html';
+          });
+          // 顶部"登录"按钮在单用户模式下没意义，隐藏
+          document.querySelectorAll('a[href="/app/dashboard.html"]').forEach(a => {
+            if (a.textContent.trim() === '登录') a.style.display = 'none';
+          });
+        }
+      } catch {}
+    })();
+
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+    document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+
+    const chatWrap = document.querySelector('.chat')?.closest('.reveal');
+    if (chatWrap) {
+      new IntersectionObserver((entries) => {
+        entries.forEach((e) => { if (e.isIntersecting) document.querySelector('.chat').classList.add('in'); });
+      }, { threshold: 0.2 }).observe(chatWrap);
+    }
+
+    const nav = document.getElementById('nav');
+    const onScroll = () => {
+      if (window.scrollY > 8) nav.classList.add('shadow-nav', 'bg-milk/90');
+      else nav.classList.remove('shadow-nav', 'bg-milk/90');
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    let menuOpen = false;
+    menuBtn?.addEventListener('click', () => {
+      menuOpen = !menuOpen;
+      mobileMenu.classList.toggle('hidden', !menuOpen);
+      menuBtn.innerHTML = '<i data-lucide="' + (menuOpen ? 'x' : 'menu') + '" class="w-6 h-6 text-ink"></i>';
+      lucide.createIcons({ attrs: { 'stroke-width': 1.8 } });
+    });
+    mobileMenu?.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      menuOpen = false;
+      mobileMenu.classList.add('hidden');
+      menuBtn.innerHTML = '<i data-lucide="menu" class="w-6 h-6 text-ink"></i>';
+      lucide.createIcons({ attrs: { 'stroke-width': 1.8 } });
+    }));
+  </script>
+
+  <!-- 首次启动引导：chat provider 未配置则弹一个非阻塞的提示条 -->
+  <script>
+    (async () => {
+      try {
+        const r = await fetch('/api/health');
+        const d = await r.json();
+        if (!d?.setup_required) return;
+        if (sessionStorage.getItem('xiyu_setup_dismissed') === '1') return;
+        const bar = document.createElement('div');
+        bar.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:9999;padding:14px 16px;background:#1D1D1F;color:#fff;display:flex;align-items:center;gap:12px;justify-content:space-between;font-family:system-ui,-apple-system,"PingFang SC",sans-serif;font-size:13px;box-shadow:0 -4px 16px rgba(0,0,0,0.2);';
+        bar.innerHTML =
+          '<span>⚙️ 服务已启动，但还没配置 chat provider（缺 <code style="background:#333;padding:2px 6px;border-radius:4px;">' + (d.setup?.missing_env || 'API_KEY') + '</code>）。聊天功能要先配好 key 才能用。</span>' +
+          '<span style="display:flex;gap:8px;flex-shrink:0;">' +
+          '<a href="/app/setup.html" style="background:#F6EFE3;color:#2B2118;padding:6px 14px;border-radius:9999px;font-weight:600;text-decoration:none;">去配置 →</a>' +
+          '<button id="xiyu-setup-dismiss" style="background:transparent;border:1px solid #555;color:#ccc;padding:6px 12px;border-radius:9999px;font-weight:500;cursor:pointer;">稍后</button>' +
+          '</span>';
+        document.body.appendChild(bar);
+        document.getElementById('xiyu-setup-dismiss')?.addEventListener('click', () => {
+          sessionStorage.setItem('xiyu_setup_dismissed', '1');
+          bar.remove();
+        });
+      } catch { /* ignore */ }
+    })();
+  </script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js').catch(() => {});
+      });
+    }
+  </script>
+
+  <script>
+    (function () {
+      fetch('/api/contact').then(r => r.json()).then(d => {
+        const email = d && d.data && d.data.email;
+        if (email) {
+          const a = document.getElementById('contact-email');
+          a.textContent = email; a.href = 'mailto:' + email;
+          document.getElementById('contact-email-line').classList.remove('hidden');
+        }
+      }).catch(() => {});
+      const form = document.getElementById('feedback-form');
+      if (!form) return;
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const msg = document.getElementById('feedback-msg');
+        const btn = document.getElementById('feedback-submit');
+        const content = document.getElementById('feedback-content').value.trim();
+        if (content.length < 2) { msg.textContent = '请写一下具体内容'; msg.className = 'text-[13px] font-medium px-3 py-2 rounded-xl bg-red-50 text-red-600'; return; }
+        btn.disabled = true; btn.textContent = '提交中…';
+        try {
+          const token = localStorage.getItem('xiyu_token') || localStorage.getItem('jwt_token') || '';
+          const r = await fetch('/api/feedback', { method: 'POST', headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: 'Bearer ' + token } : {}) },
+            body: JSON.stringify({ category: document.getElementById('feedback-category').value, content, contact: document.getElementById('feedback-contact').value.trim() }) });
+          const d = await r.json().catch(() => ({}));
+          if (!r.ok || !d.ok) throw new Error(d.error || d.message || '提交失败，请稍后再试');
+          msg.textContent = '收到啦，谢谢你。我们会在 1–3 个工作日内查看。';
+          msg.className = 'text-[13px] font-medium px-3 py-2 rounded-xl bg-green-50 text-green-700';
+          form.reset();
+        } catch (err) {
+          msg.textContent = err.message || '提交失败，请稍后再试';
+          msg.className = 'text-[13px] font-medium px-3 py-2 rounded-xl bg-red-50 text-red-600';
+        } finally { btn.disabled = false; btn.textContent = '提交反馈'; }
+      });
+    })();
+  </script>
+</body>
+</html>
